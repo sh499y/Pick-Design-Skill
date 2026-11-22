@@ -8,8 +8,8 @@ One model drives every output. The web page (CSS), the Penpot file (tokens, guid
 
 | Path | What it is |
 |---|---|
-| `grid_system/book.md`, `grid_system/images/` | OCR of the book with page scans |
-| `knowledge/cleaned/book-en.md` | Cleaned English text |
+| `grid_system/book.md`, `grid_system/images/` | OCR of the book with page scans (local only, not in git) |
+| `knowledge/cleaned/book-en.md` | Cleaned English text (local only, not in git) |
 | `knowledge/grid-presets.json` | The book's grids (8, 12, 16, 20, 32 fields, ibm-21, wide-narrow…), measured from the diagrams |
 | `knowledge/formulas.json` | Pitch model, CSS mapping, image alignment |
 | `knowledge/typefaces.json` | The book's typefaces, free Google Fonts substitutes, cap heights, pairing rules |
@@ -172,6 +172,14 @@ Rules the skill follows:
 - Fonts are Google Fonts substitutes only. The book's originals are commercial.
 
 Verified Penpot API facts and the audit rule table are in `.cursor/skills/swiss-penpot/reference.md`.
+
+## Book source (local only)
+
+The book is copyrighted, so its text and scans are git-ignored. The skills and scripts work without them, because they read `knowledge/*.json` and `knowledge/packs/`. To work with the source text, put your own OCR of the book at `grid_system/book.md` (with `<!-- page N -->` markers and images in `grid_system/images/`) and regenerate the cleaned extract:
+
+```bash
+node scripts/ocr-clean-extract.mjs   # writes knowledge/cleaned/book-en.md
+```
 
 ## Requirements
 

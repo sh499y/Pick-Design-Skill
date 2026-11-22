@@ -1,0 +1,148 @@
+{
+  "$schema_comment": "Machine-readable constants from Müller-Brockmann Grid Systems, corrected where OCR is known-bad.",
+  "source": "grid_system/book.md",
+  "cleaned_extract": "knowledge/cleaned/book-en.md",
+  "measure": {
+    "words_per_line_min": 7,
+    "words_per_line_max": 10,
+    "words_per_line_preferred": 10,
+    "reading_distance_cm": [30, 35],
+    "body_size_pt_typical": [8, 12],
+    "avg_word_length_chars_latin": 5,
+    "note": "Book states ~7 words/line as empirical rule and ~10 words/line as easy measure for longer text. Use 7–10 as the acceptance band."
+  },
+  "leading": {
+    "rule": "Too tight causes doubling (reading adjacent lines); too open isolates lines and slows next-line acquisition.",
+    "multi_size": "When 3+ sizes share a page, leadings must be harmonized to a common vertical module.",
+    "long_prose": "Long text needs relatively open leading plus paragraph breaks (empty line, indent, initial, or small caps).",
+    "poetry_short_ads": "Leading may be chosen primarily on aesthetic/psychological grounds; poems often use wider leading."
+  },
+  "type_modules": {
+    "description": "Nested sizes share a vertical module so captions and titles align to the body baseline grid.",
+    "examples": [
+      {
+        "body": { "size_pt": 10, "leading_pt": 2, "line_module_pt": 12 },
+        "caption": { "size_pt": 6, "leading_pt": 0, "lines_per_module": 2, "line_module_pt": 12 },
+        "note": "2 × 6pt solid = 12pt = one body line (10+2)"
+      },
+      {
+        "body": { "size_pt": 10, "leading_pt": 2, "line_module_pt": 12 },
+        "title": { "size_pt": 20, "leading_pt": 4, "line_module_pt": 24 },
+        "body_lines_per_title_line": 2,
+        "note": "20+4 = 24 = 2 × (10+2)"
+      }
+    ],
+    "formula": "line_module = size_pt + leading_pt; child modules must be integer multiples or exact divisors of the body module"
+  },
+  "grid": {
+    "field_height": "integer count of text lines",
+    "field_width": "column width",
+    "vertical_gutter": "1, 2, or more empty lines (whole lines only — never half lines)",
+    "horizontal_gutter": "depends on type size and illustration size",
+    "smallest_illustration": "1 field",
+    "illustration_spans": [1, 2, 3, 4],
+    "quietness_rule": "The fewer the differences in illustration size, the quieter the design.",
+    "core_formula": {
+      "expression": "total_lines = fields * lines_per_field + (fields - 1) * gutter_lines",
+      "constraints": ["all values are integers", "prefer decreasing lines_per_field over fractional lines"],
+      "worked_example": {
+        "draft_total_lines": 57,
+        "fields": 4,
+        "gutter_lines": 1,
+        "gutter_count": 3,
+        "usable_after_gutters": 54,
+        "lines_per_field_raw": 13.5,
+        "lines_per_field": 13,
+        "final_total_lines": 55,
+        "check": "4 * 13 + 3 * 1 = 55"
+      }
+    },
+    "image_alignment": {
+      "top": "align to capital/ascender height of adjacent text lines",
+      "bottom": "align to descenders of adjacent text lines"
+    },
+    "column_systems": {
+      "preferred_subdivisions": [
+        [1],
+        [2, 4, 8, 16],
+        [3, 6],
+        [4, 8, 16]
+      ],
+      "note": "Even systems that subdivide cleanly are preferred. Narrower columns require smaller type to keep words/line in band."
+    },
+    "a4_presets": {
+      "note": "Dimensioned presets live in knowledge/grid-presets.json (from book diagrams). Emit via scripts/emit-css-grid.mjs --preset.",
+      "page_mm": { "width": 210, "height": 297 },
+      "catalog": "knowledge/grid-presets.json",
+      "ids": ["8", "8-caption-1", "8-caption-3", "16", "18", "20", "32", "6"],
+      "field_counts": [8, 20, 32]
+    }
+  },
+  "margins": {
+    "trim_tolerance_mm": [1, 5],
+    "prefer_unequal": true,
+    "equal_margins_warning": "Same-size head/side/foot margins look indecisive and dull.",
+    "book_spread_hints": {
+      "foot_deeper_than_head": true,
+      "inner_gutter_wider_for_thick_books": true
+    },
+    "golden_section": {
+      "phi": 1.6180339887,
+      "note": "Classic option for type-area placement; book cites Golden Section among historical margin recipes."
+    },
+    "folio": {
+      "offset_empty_lines_min": 1,
+      "beside_type_area_distance": "approximately equal to column gutter",
+      "outer_placement": "dynamic",
+      "center_placement": "static",
+      "side_folios_align_to_text_line": true,
+      "size": "usually ≈ body size"
+    }
+  },
+  "typography_mixing": {
+    "prefer_one_family": true,
+    "never_mix_same_style_examples": [
+      ["Helvetica", "Univers"],
+      ["Garamond", "Bodoni"]
+    ],
+    "size_steps_must_be_visibly_distinct": true,
+    "example_distinct_sizes_pt": [6, 9],
+    "weight_steps": ["regular", "semi-bold", "bold"],
+    "tracking": "insist on normal letter-spacing; avoid over-tight photo-typesetting defaults → CSS letter-spacing: normal"
+  },
+  "din_a_mm": {
+    "note": "Corrected DIN A series. OCR incorrectly lists A3 as 297×840.",
+    "A0": [841, 1189],
+    "A1": [594, 841],
+    "A2": [420, 594],
+    "A3": [297, 420],
+    "A4": [210, 297],
+    "A5": [148, 210],
+    "A6": [105, 148],
+    "A7": [74, 105],
+    "A8": [52, 74],
+    "A9": [37, 52],
+    "A10": [26, 37]
+  },
+  "didot": {
+    "note": "Use cautiously; OCR conflicts on cicero↔mm. Prefer these verified constants.",
+    "points_per_cicero": 12,
+    "point_mm_approx": 0.376,
+    "cicero_mm_approx": 4.511,
+    "verify": true
+  },
+  "tint_text_edge": {
+    "problem": "When solid tint and text share the same lateral edges, text starting/ending on the tint edge looks unsatisfactory.",
+    "solutions": {
+      "a": "Tint = field; indent text a few points inside the tint on both sides.",
+      "b": "Extend tint beyond the text block so text sits inside the tint."
+    }
+  },
+  "css_mapping": {
+    "vertical_gap": "gutter_lines * line_height",
+    "row_track": "lines_per_field * line_height",
+    "measure": "max-width in ch (≈ words_per_line * avg_word_length) or rem",
+    "baseline": "prefer unitless line-height; use rem for type sizes",
+    "image_spans": "integer field merges via grid-column / grid-row"
+  }
+}

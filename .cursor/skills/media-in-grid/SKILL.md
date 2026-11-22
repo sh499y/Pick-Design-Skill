@@ -20,7 +20,8 @@ Images, illustrations, tables/stats blocks, or tinted text panels inside a modul
 5. Tint + text sharing edges — pick one fix:
    - **(a)** Tint = field; indent text inside tint
    - **(b)** Extend tint past the text block
-6. Align media top to capital/ascender line and bottom to descenders of adjacent text.
+6. Align media top to capital/ascender line and bottom to descenders of adjacent text. On the web, `emit-css-grid` handles this with the trim and `.field-text { text-box: trim-both cap alphabetic }`; put images in `.field-media`.
+7. Captions sit in whole lines under or beside the picture, with the same relationship on every page. Use a caption gutter preset (`8-caption-1`, `8-caption-3`) or caption columns (`32`, `soutter-16`, `wide-narrow`). See `knowledge/packs/layout-patterns.md`.
 
 ## Modern mapping
 CSS Grid spans + `object-fit`. Prefer structural field frames over decorative card chrome unless the card is the interaction container.

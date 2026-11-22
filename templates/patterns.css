@@ -1,0 +1,138 @@
+/* Swiss layout patterns (Müller-Brockmann, Grid Systems).
+ * Every vertical space is a whole number of body lines (var(--line-module)) or one grid unit,
+ * so lines in neighbouring columns stay aligned (scan p.57, p.72, p.123).
+ * Expects: --line-module, --size-*, --lh-* (type-module-scale --css),
+ *          --weight-* and --font-* (font-stack --css), --row-track/--row-gap/--col-gap (emit-css-grid).
+ */
+
+:root {
+  --line-module: 1.5rem;
+  --size-body: 1rem;
+  --lh-body: var(--line-module);
+  --rule: 1px;
+}
+
+body {
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
+}
+
+/* Reset UA margins: spacing comes only from the utilities below. */
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+p + p { margin-block-start: var(--line-module); }
+.indent p + p { margin-block-start: 0; text-indent: 1em; }
+
+/* --- Vertical space: whole lines or one grid unit (scan p.72, p.123) ------------------ */
+.space-1 { margin-block-start: calc(1 * var(--line-module)); }
+.space-2 { margin-block-start: calc(2 * var(--line-module)); }
+.space-3 { margin-block-start: calc(3 * var(--line-module)); }
+.space-4 { margin-block-start: calc(4 * var(--line-module)); }
+.space-field { margin-block-start: calc(var(--row-track) + var(--row-gap)); }
+
+/* A band reserved above/below a picture grid, e.g. 3 lines for titles, 8 for captions (scan p.95). */
+.band { min-height: calc(var(--band-lines, 3) * var(--line-module)); }
+
+/* --- Title placements, examples 1-8 (scan p.40-41) ------------------------------------ */
+/* 1: same size as text, set apart by white space only. Elegant, restrained. */
+.title-1 { font: inherit; margin-block-end: calc(2 * var(--line-module)); }
+/* 2: bold, same size, one empty line before the text. */
+.title-2 { font: inherit; font-weight: var(--weight-bold, 700); margin-block-end: var(--line-module); }
+/* 3: larger face at the top, separated like 1. */
+.title-3 {
+  font-family: var(--font-display, inherit);
+  font-weight: var(--weight-display, 600);
+  font-size: var(--size-display-2, 2.5rem);
+  line-height: var(--lh-display-2, calc(2 * var(--line-module)));
+  margin-block-end: calc(2 * var(--line-module));
+}
+/* 4: still larger; strongest contrast with the text. */
+.title-4 {
+  font-family: var(--font-display, inherit);
+  font-weight: var(--weight-display, 600);
+  font-size: var(--size-display-3, 3.75rem);
+  line-height: var(--lh-display-3, calc(3 * var(--line-module)));
+  margin-block-end: calc(2 * var(--line-module));
+}
+/* In narrow containers the largest title steps down one module, staying on the line grid. */
+@container grid (max-width: 36rem) {
+  .title-4 {
+    font-size: var(--size-display-2, 2.5rem);
+    line-height: var(--lh-display-2, calc(2 * var(--line-module)));
+  }
+}
+/* 5: column title, same size and weight as the text, one empty line. */
+.title-5 { font: inherit; margin-block-end: var(--line-module); }
+/* 6: italic, same size; also the usual subtitle form. */
+.title-6 { font: inherit; font-style: italic; margin-block-end: var(--line-module); }
+/* 7: bold, same size, directly over the text with no empty line. */
+.title-7 { font: inherit; font-weight: var(--weight-bold, 700); }
+/* 8: title over a rule that separates it from the text. The rule is painted, not a border,
+ * so the block stays a whole number of lines tall. */
+.title-8 {
+  font: inherit;
+  font-weight: var(--weight-semibold, 600);
+  padding-block-end: var(--line-module);
+  margin-block-end: var(--line-module);
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% var(--rule) no-repeat;
+}
+
+/* Subtitle: same size as the text, one whole empty line before and after (scan p.96). */
+.subtitle {
+  font: inherit;
+  font-weight: var(--weight-semibold, 600);
+  margin-block: var(--line-module);
+}
+
+/* --- Text setting ----------------------------------------------------------------------- */
+/* Ragged right: equal word spaces, few word divisions (scan p.57). */
+.ragged {
+  text-align: start;
+  word-spacing: normal;
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
+  hyphenate-limit-lines: 1;
+  text-wrap: pretty;
+}
+.ragged-no-hyphens { text-align: start; hyphens: manual; text-wrap: pretty; }
+
+/* Captions: light weight on the caption module, same relation to every picture (scan p.16, p.123). */
+.caption {
+  font-size: var(--size-caption, 0.875rem);
+  line-height: var(--lh-caption, calc(2 * var(--line-module) / 3));
+  font-weight: var(--weight-light, 300);
+}
+
+/* --- Marginal notes: a narrow column beside the text column (scan p.48) ------------------ */
+/* Put each .marginal right after the paragraph it annotates: it lands in the same grid row.
+ * A container cannot query itself, so the parent becomes the query container. */
+:has(> .with-marginalia) { container: marginalia / inline-size; }
+.with-marginalia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--marginal-width, 10rem);
+  column-gap: var(--col-gap, 1.5rem);
+  align-items: start;
+}
+.with-marginalia > * { grid-column: 1; }
+.with-marginalia > .marginal { grid-column: 2; }
+.marginal {
+  font-size: var(--size-caption, 0.875rem);
+  line-height: var(--lh-caption, calc(2 * var(--line-module) / 3));
+  font-weight: var(--weight-light, 300);
+}
+@container marginalia (max-width: 36rem) {
+  .with-marginalia { grid-template-columns: minmax(0, 1fr); }
+  .with-marginalia > .marginal { grid-column: 1; margin-block-end: var(--line-module); }
+}
+
+/* --- Page number (folio) placements (scan p.36-38) --------------------------------------- */
+/* One or more empty lines below the type area; beside it, the column gap and aligned to a line.
+ * Avoid: far below the type area (example 1) or high in the top margin (example 7). */
+.page-frame { position: relative; }
+.folio { font-size: var(--size-body); line-height: var(--line-module); }
+.folio-below-outer  { margin-block-start: var(--line-module); text-align: left; }   /* ex. 2, dynamic (verso) */
+.folio-below-center { margin-block-start: var(--line-module); text-align: center; } /* ex. 3, static */
+.folio-below-inner  { margin-block-start: var(--line-module); text-align: right; }  /* ex. 4 */
+.folio-beside-last  { position: absolute; inset-block-end: 0; inset-inline-start: calc(100% + var(--col-gap, 1.5rem)); } /* ex. 5 */
+.folio-beside-first { position: absolute; inset-block-start: 0; inset-inline-start: calc(100% + var(--col-gap, 1.5rem)); } /* ex. 6 */
+.folio-top-center   { margin-block-end: var(--line-module); text-align: center; }  /* ex. 8, reference works */

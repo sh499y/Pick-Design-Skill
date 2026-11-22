@@ -30,9 +30,7 @@ const avg =
     ? num(args.avgWordChars, "avg-word-chars")
     : formulas.measure.avg_word_length_chars_latin;
 
-const chars = words * avg + (words - 1); // spaces between words
-const maxWidthCh = chars;
-const maxWidthRem = (chars * 0.5).toFixed(3); // rough: 1ch ≈ 0.5em for proportional — better report ch
+const maxWidthCh = words * avg + (words - 1);
 const band = {
   minWords: formulas.measure.words_per_line_min,
   maxWords: formulas.measure.words_per_line_max,

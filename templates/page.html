@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  {{fontLinks}}
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <main class="grid-wrap">
+      <div class="{{gridClass}}" data-cols="{{columns}}" data-rows="{{rows}}">
+{{blocks}}
+      </div>
+    </main>
+  </div>
+  <script>
+    // Press G (or open with ?grid) to show the grid fields and the line module.
+    (() => {
+      const root = document.documentElement;
+      const grid = document.querySelector("[data-cols]");
+      const overlay = document.createElement("div");
+      overlay.className = grid.className + " grid-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      const n = Number(grid.dataset.cols) * Number(grid.dataset.rows);
+      for (let i = 0; i < n; i++) overlay.append(document.createElement("i"));
+      grid.parentElement.append(overlay);
+      const set = (on) => { root.classList.toggle("show-grid", on); localStorage.setItem("show-grid", on ? "1" : ""); };
+      set(new URLSearchParams(location.search).has("grid") || localStorage.getItem("show-grid") === "1");
+      addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "g" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea/i.test(e.target.tagName)) {
+          set(!root.classList.contains("show-grid"));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

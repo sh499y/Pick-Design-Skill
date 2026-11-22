@@ -1,55 +1,66 @@
 #!/usr/bin/env node
 /**
- * Suggest unitless line-height and flag tight/open extremes.
- * Usage: node suggest-line-height.mjs --font-size 16 [--text long|short|poetry] [--face serif|sans]
+ * Suggest a body line-height that lands on a whole-pixel line module.
+ * Usage: node suggest-line-height.mjs --font-size 16 [--text long|short|poetry] [--face serif|sans] [--measure 60]
  */
 import { parseArgs, num, printJson } from "./lib/cli.mjs";
 
 function help() {
   console.log(`Usage: node suggest-line-height.mjs --font-size <px> [--text long|short|poetry] [--face serif|sans]
+  [--measure <ch>] [--css]
 
-Suggests unitless line-height from Swiss leading guidance (qualitative).`);
+Picks a line module in whole pixels inside the readable range, preferring multiples of 4,
+so every grid field, gap and type size can be counted in lines.
+Long prose and wide measures need more leading; poems usually more than prose (book p.28-32).`);
 }
 
-const args = parseArgs(process.argv, {
-  defaults: { text: "long", face: "sans" },
-});
+const RANGES = {
+  long: { sans: [1.4, 1.6], serif: [1.35, 1.55] },
+  short: { sans: [1.25, 1.45], serif: [1.2, 1.4] },
+  poetry: { sans: [1.6, 1.9], serif: [1.55, 1.85] },
+};
+
+const args = parseArgs(process.argv, { defaults: { text: "long", face: "sans" } });
 if (args.help || args.fontSize === undefined) {
   help();
   process.exit(args.help ? 0 : 1);
 }
 
 const fontSize = num(args.fontSize, "font-size");
-const text = String(args.text);
-const face = String(args.face);
+const text = RANGES[String(args.text)] ? String(args.text) : "long";
+const face = String(args.face) === "serif" ? "serif" : "sans";
+let [min, max] = RANGES[text][face];
+if (args.measure != null) {
+  // Wider measures need more leading so the eye can find the next line.
+  const shift = Math.max(-0.05, Math.min(0.1, (num(args.measure, "measure") - 60) * 0.004));
+  min += shift;
+  max += shift;
+}
 
-const tables = {
-  long: { sans: [1.45, 1.6], serif: [1.5, 1.65] },
-  short: { sans: [1.3, 1.45], serif: [1.35, 1.5] },
-  poetry: { sans: [1.6, 1.9], serif: [1.65, 2.0] },
-};
-
-const range = (tables[text] || tables.long)[face] || tables.long.sans;
-const suggested = Number(((range[0] + range[1]) / 2).toFixed(3));
-const modulePx = Number((fontSize * suggested).toFixed(2));
+const candidates = [];
+for (let px = Math.ceil(fontSize * min); px <= Math.floor(fontSize * max); px++) {
+  candidates.push({ module: px, lineHeight: Math.round((px / fontSize) * 10000) / 10000, multipleOf4: px % 4 === 0, even: px % 2 === 0 });
+}
+const mid = fontSize * ((min + max) / 2);
+const score = (c) => Math.abs(c.module - mid) - (c.multipleOf4 ? 1.5 : c.even ? 0.5 : 0);
+const best = [...candidates].sort((a, b) => score(a) - score(b))[0];
 
 const result = {
   fontSizePx: fontSize,
   textClass: text,
   faceClass: face,
-  lineHeightUnitless: { min: range[0], suggested, max: range[1] },
-  lineModulePx: modulePx,
-  flags: {
-    tooTightBelow: range[0],
-    tooOpenAbove: range[1] + 0.25,
-  },
+  readableRange: { min: Math.round(min * 1000) / 1000, max: Math.round(max * 1000) / 1000 },
+  suggested: best ?? null,
+  candidates,
   guidance: {
-    tooTight: "Risk of doubling — adjacent lines enter the visual field together.",
-    tooOpen: "Lines feel isolated; next-line acquisition slows; texture looks dead.",
-    multiSize: "Harmonize all sizes to a shared line module (see type-module-scale.mjs).",
+    tooTight: "Below the range the eye takes in neighbouring lines (doubling).",
+    tooOpen: "Above the range lines fall apart and the next line is hard to find.",
+    multiSize: "Put captions and titles on this module with type-module-scale.mjs.",
   },
-  css: `font-size: ${fontSize}px; line-height: ${suggested}; /* module ≈ ${modulePx}px */`,
 };
 
-if (args.css) console.log(result.css);
-else printJson(result);
+if (args.css && best) {
+  console.log(`body { font-size: ${fontSize / 16}rem; line-height: ${best.lineHeight}; } /* module ${best.module}px */`);
+} else {
+  printJson(result);
+}

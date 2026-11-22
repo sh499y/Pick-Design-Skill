@@ -6,8 +6,14 @@
     "words_per_line_min": 7,
     "words_per_line_max": 10,
     "words_per_line_preferred": 10,
-    "reading_distance_cm": [30, 35],
-    "body_size_pt_typical": [8, 12],
+    "reading_distance_cm": [
+      30,
+      35
+    ],
+    "body_size_pt_typical": [
+      8,
+      12
+    ],
     "avg_word_length_chars_latin": 5,
     "note": "Book states ~7 words/line as empirical rule and ~10 words/line as easy measure for longer text. Use 7–10 as the acceptance band."
   },
@@ -21,13 +27,30 @@
     "description": "Nested sizes share a vertical module so captions and titles align to the body baseline grid.",
     "examples": [
       {
-        "body": { "size_pt": 10, "leading_pt": 2, "line_module_pt": 12 },
-        "caption": { "size_pt": 6, "leading_pt": 0, "lines_per_module": 2, "line_module_pt": 12 },
+        "body": {
+          "size_pt": 10,
+          "leading_pt": 2,
+          "line_module_pt": 12
+        },
+        "caption": {
+          "size_pt": 6,
+          "leading_pt": 0,
+          "lines_per_module": 2,
+          "line_module_pt": 12
+        },
         "note": "2 × 6pt solid = 12pt = one body line (10+2)"
       },
       {
-        "body": { "size_pt": 10, "leading_pt": 2, "line_module_pt": 12 },
-        "title": { "size_pt": 20, "leading_pt": 4, "line_module_pt": 24 },
+        "body": {
+          "size_pt": 10,
+          "leading_pt": 2,
+          "line_module_pt": 12
+        },
+        "title": {
+          "size_pt": 20,
+          "leading_pt": 4,
+          "line_module_pt": 24
+        },
         "body_lines_per_title_line": 2,
         "note": "20+4 = 24 = 2 × (10+2)"
       }
@@ -40,11 +63,19 @@
     "vertical_gutter": "1, 2, or more empty lines (whole lines only — never half lines)",
     "horizontal_gutter": "depends on type size and illustration size",
     "smallest_illustration": "1 field",
-    "illustration_spans": [1, 2, 3, 4],
+    "illustration_spans": [
+      1,
+      2,
+      3,
+      4
+    ],
     "quietness_rule": "The fewer the differences in illustration size, the quieter the design.",
     "core_formula": {
       "expression": "total_lines = fields * lines_per_field + (fields - 1) * gutter_lines",
-      "constraints": ["all values are integers", "prefer decreasing lines_per_field over fractional lines"],
+      "constraints": [
+        "all values are integers",
+        "prefer decreasing lines_per_field over fractional lines"
+      ],
       "worked_example": {
         "draft_total_lines": 57,
         "fields": 4,
@@ -59,27 +90,96 @@
     },
     "image_alignment": {
       "top": "align to capital/ascender height of adjacent text lines",
-      "bottom": "align to descenders of adjacent text lines"
+      "bottom": "align to descenders of adjacent text lines",
+      "note": "Web output uses cap height and alphabetic baseline as the measurable equivalent."
     },
     "column_systems": {
       "preferred_subdivisions": [
-        [1],
-        [2, 4, 8, 16],
-        [3, 6],
-        [4, 8, 16]
+        [
+          1
+        ],
+        [
+          2,
+          4,
+          8,
+          16
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8,
+          16
+        ]
       ],
       "note": "Even systems that subdivide cleanly are preferred. Narrower columns require smaller type to keep words/line in band."
     },
     "a4_presets": {
-      "note": "Dimensioned presets live in knowledge/grid-presets.json (from book diagrams). Emit via scripts/emit-css-grid.mjs --preset.",
-      "page_mm": { "width": 210, "height": 297 },
+      "note": "Dimensioned presets live in knowledge/grid-presets.json (book diagrams, derived variants, practice examples). Emit via scripts/emit-css-grid.mjs --preset <id> [--mode web|print].",
+      "page_mm": {
+        "width": 210,
+        "height": 297
+      },
       "catalog": "knowledge/grid-presets.json",
-      "ids": ["8", "8-caption-1", "8-caption-3", "16", "18", "20", "32", "6"],
-      "field_counts": [8, 20, 32]
+      "ids": [
+        "6",
+        "8",
+        "12",
+        "16",
+        "18",
+        "20",
+        "32",
+        "8-caption-1",
+        "8-caption-3",
+        "soutter-16",
+        "wide-narrow",
+        "ibm-21"
+      ],
+      "field_counts": [
+        8,
+        20,
+        32
+      ]
+    },
+    "pitch_model": {
+      "expression": {
+        "row": "(pitch_lines - gutter_lines) * module - trim",
+        "gap": "gutter_lines * module + trim"
+      },
+      "module_pt": 12,
+      "verified": {
+        "8": {
+          "pitch": 14,
+          "gutter": 1,
+          "trim": 3,
+          "row": 153,
+          "gap": 15
+        },
+        "20": {
+          "pitch": 11,
+          "gutter": 1,
+          "trim": 2,
+          "row": 118,
+          "gap": 14
+        },
+        "32": {
+          "pitch": 7,
+          "gutter": 1,
+          "trim": 3,
+          "row": 69,
+          "gap": 15
+        }
+      },
+      "note": "Trim is the optical correction from line box to letter edges; the 8, 16 and 32 grids share the 468 x 657 pt type area."
     }
   },
   "margins": {
-    "trim_tolerance_mm": [1, 5],
+    "trim_tolerance_mm": [
+      1,
+      5
+    ],
     "prefer_unequal": true,
     "equal_margins_warning": "Same-size head/side/foot margins look indecisive and dull.",
     "book_spread_hints": {
@@ -102,27 +202,73 @@
   "typography_mixing": {
     "prefer_one_family": true,
     "never_mix_same_style_examples": [
-      ["Helvetica", "Univers"],
-      ["Garamond", "Bodoni"]
+      [
+        "Helvetica",
+        "Univers"
+      ],
+      [
+        "Garamond",
+        "Bodoni"
+      ]
     ],
     "size_steps_must_be_visibly_distinct": true,
-    "example_distinct_sizes_pt": [6, 9],
-    "weight_steps": ["regular", "semi-bold", "bold"],
+    "example_distinct_sizes_pt": [
+      6,
+      9
+    ],
+    "weight_steps": [
+      "regular",
+      "semi-bold",
+      "bold"
+    ],
     "tracking": "insist on normal letter-spacing; avoid over-tight photo-typesetting defaults → CSS letter-spacing: normal"
   },
   "din_a_mm": {
     "note": "Corrected DIN A series. OCR incorrectly lists A3 as 297×840.",
-    "A0": [841, 1189],
-    "A1": [594, 841],
-    "A2": [420, 594],
-    "A3": [297, 420],
-    "A4": [210, 297],
-    "A5": [148, 210],
-    "A6": [105, 148],
-    "A7": [74, 105],
-    "A8": [52, 74],
-    "A9": [37, 52],
-    "A10": [26, 37]
+    "A0": [
+      841,
+      1189
+    ],
+    "A1": [
+      594,
+      841
+    ],
+    "A2": [
+      420,
+      594
+    ],
+    "A3": [
+      297,
+      420
+    ],
+    "A4": [
+      210,
+      297
+    ],
+    "A5": [
+      148,
+      210
+    ],
+    "A6": [
+      105,
+      148
+    ],
+    "A7": [
+      74,
+      105
+    ],
+    "A8": [
+      52,
+      74
+    ],
+    "A9": [
+      37,
+      52
+    ],
+    "A10": [
+      26,
+      37
+    ]
   },
   "didot": {
     "note": "Use cautiously; OCR conflicts on cicero↔mm. Prefer these verified constants.",
@@ -139,8 +285,12 @@
     }
   },
   "css_mapping": {
-    "vertical_gap": "gutter_lines * line_height",
-    "row_track": "lines_per_field * line_height",
+    "vertical_gap": "gutter_lines * line_module + trim",
+    "row_track": "(pitch_lines - gutter_lines) * line_module - trim, as grid-auto-rows: minmax(row_track, auto)",
+    "trim": "line_height - cap_height * font_size; pair with text-box: trim-both cap alphabetic (book aligns to ascenders/descenders, scan p.52)",
+    "columns": "repeat(var(--cols), minmax(0, 1fr)); non-uniform tracks as fr ratios",
+    "responsive": "container: grid / inline-size; columns 4 -> 2 -> 1 at prev*min_col + (prev-1)*gap; spans wider than --cols become 1 / -1",
+    "print": "@page { size: A4; margin: 0 } with fixed mm tracks",
     "measure": "max-width in ch (≈ words_per_line * avg_word_length) or rem",
     "baseline": "prefer unitless line-height; use rem for type sizes",
     "image_spans": "integer field merges via grid-column / grid-row"

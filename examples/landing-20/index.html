@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Systems — a landing page on the 20-field grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <main class="grid-wrap">
+      <div class="grid-20" data-cols="4" data-rows="5">
+        <header class="field-3x1 field-text">
+          <h1 class="title-4">Order lends credibility to information</h1>
+        </header>
+        <figure class="field-1x2 field-media" style="--media-ratio: 0.424">
+          <img src="img/circle.svg" alt="Red circle on black" loading="lazy">
+        </figure>
+        <section class="field-2x1 ragged field-text">
+<p>The grid makes it possible to bring together all elements of design: type, photograph, drawing, colour. It is a means of creating order, and order lends credibility to the information.</p>
+<p>This page uses the book's 20-field grid: four columns, five field rows, every field eleven lines deep including one empty line.</p>
+        </section>
+        <section class="field-1x1 field-text">
+<h2 class="title-7">Fields</h2>
+<p>Pictures, text and captions occupy whole fields. Nothing sits between them by accident.</p>
+        </section>
+        <figure class="field-2x2 field-media" style="--media-ratio: 0.912">
+          <img src="img/bars.svg" alt="Black bars rising to the right" loading="lazy">
+          <figcaption class="caption">Pictures span 1, 2, 3 or 4 fields; the fewer the sizes, the quieter the page.</figcaption>
+        </figure>
+        <section class="field-2x1 ragged field-text">
+<h2 class="title-7">Lines</h2>
+<p>Every vertical space is a whole number of lines. Gutters between field rows are one empty line, so the lines of neighbouring columns always align.</p>
+<p>Press G to see the fields and the line module.</p>
+        </section>
+        <figure class="field-1x1 field-media" style="--media-ratio: 0.898">
+          <img src="img/diagonal.svg" alt="Black diagonal on red" loading="lazy">
+        </figure>
+        <figure class="field-1x1 field-media" style="--media-ratio: 0.898">
+          <img src="img/grid.svg" alt="Three squares on a grid" loading="lazy">
+        </figure>
+        <section class="field-1x1 field-text">
+<h2 class="title-7">Type</h2>
+<p>One family, three weights. Size steps are clearly distinguishable.</p>
+        </section>
+        <section class="field-1x1 field-text">
+<h2 class="title-7">Space</h2>
+<p>The white space is active. The type area is asymmetric, not on a central axis.</p>
+        </section>
+        <div class="field-1x1 field-empty" aria-hidden="true"></div>
+        <p class="field-1x1 field-text caption">Scaffolded with scripts/scaffold-page.mjs from Müller-Brockmann, Grid Systems in Graphic Design (preset 20, scan pages 69–71).</p>
+      </div>
+    </main>
+  </div>
+  <script>
+    // Press G (or open with ?grid) to show the grid fields and the line module.
+    (() => {
+      const root = document.documentElement;
+      const grid = document.querySelector("[data-cols]");
+      const overlay = document.createElement("div");
+      overlay.className = grid.className + " grid-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      const n = Number(grid.dataset.cols) * Number(grid.dataset.rows);
+      for (let i = 0; i < n; i++) overlay.append(document.createElement("i"));
+      grid.parentElement.append(overlay);
+      const set = (on) => { root.classList.toggle("show-grid", on); localStorage.setItem("show-grid", on ? "1" : ""); };
+      set(new URLSearchParams(location.search).has("grid") || localStorage.getItem("show-grid") === "1");
+      addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "g" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea/i.test(e.target.tagName)) {
+          set(!root.classList.contains("show-grid"));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

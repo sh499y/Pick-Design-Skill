@@ -1,0 +1,52 @@
+/* Page shell: asymmetric margins in whole lines (head < foot), type area on the left,
+ * not on a central axis. The white background is an active part of the design. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--paper, #fff); color: var(--ink, #111); }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+
+.page {
+  padding-block: calc(2 * var(--line-module)) calc(4 * var(--line-module));
+  padding-inline: clamp(1rem, 5vw, 5rem) clamp(1rem, 9vw, 9rem);
+}
+.page .grid-wrap { position: relative; margin-inline: 0 auto; }
+
+.field-text > :last-child { margin-block-end: 0; }
+.field-text a { color: inherit; text-underline-offset: 0.15em; }
+
+.field-media { display: flex; flex-direction: column; }
+.field-media > img, .field-media > .placeholder { flex: 1 1 auto; min-height: 0; }
+.field-media > figcaption { flex: none; margin-block-start: var(--trim); }
+.has-gutter-captions .field-media { position: relative; overflow: visible; }
+.has-gutter-captions .field-media > figcaption {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+}
+
+.placeholder {
+  display: grid;
+  place-items: end start;
+  padding: 0.5rem;
+  background: var(--tint, #e9e7e2);
+  color: #777;
+  font-size: var(--size-caption, 0.6875rem);
+  line-height: var(--lh-caption, 0.75rem);
+}
+
+.accent { color: var(--accent, #d0021b); }
+
+/* Grid overlay (press G). Fields are tinted; hairlines mark the line module. */
+.grid-overlay { position: absolute; inset: 0; pointer-events: none; visibility: hidden; z-index: 10; }
+.grid-overlay > i { display: block; background: rgb(255 0 60 / 0.07); outline: 1px solid rgb(255 0 60 / 0.35); outline-offset: -1px; }
+.show-grid .grid-overlay { visibility: visible; }
+.show-grid .grid-overlay {
+  background-image: repeating-linear-gradient(to bottom,
+    transparent 0 calc(var(--line-module) - 1px),
+    rgb(0 120 255 / 0.25) calc(var(--line-module) - 1px) var(--line-module));
+}
+
+@media print {
+  .grid-overlay { display: none; }
+  .page { padding: 0; }
+}

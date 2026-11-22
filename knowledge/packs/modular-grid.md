@@ -42,33 +42,47 @@ All integers. No half lines.
 - Combine fields into larger blocks; top/bottom edges still align to text lines.
 - Capsules: top of image ↔ capital height; bottom ↔ descenders.
 
-## A4 presets (book styles)
-Catalog: [`knowledge/grid-presets.json`](../grid-presets.json) — cicero/pt from diagrams.
+## Pitch model (unifies all book diagrams)
+Every field row repeats with a **pitch** of whole lines. The gutter is whole empty lines. A small optical **trim** moves the picture edge from the line box to the cap height and baseline:
+```
+row = (pitch_lines − gutter_lines) × module − trim
+gap = gutter_lines × module + trim
+```
+On a 12 pt module this reproduces the measured diagrams exactly:
+| Grid | Pitch | Gutter | Trim | Row / gap (pt) |
+|---|---|---|---|---|
+| 8 fields | 14 | 1 | 3 | 153 / 15 |
+| 20 fields | 11 | 1 | 2 | 118 / 14 |
+| 32 fields | 7 | 1 | 3 | 69 / 15 |
 
-| Preset | Columns × rows | Notes |
+The 8, 16 and 32 grids share one type area of 468 × 657 pt. Caption gutters widen the gutter in whole lines (`8-caption-1`: gutter 2, `8-caption-3`: gutter 4) and keep the pitch.
+
+## A4 presets (book styles)
+Catalog: [grid-presets.json](../grid-presets.json). Full table in the `modular-css-grid-builder` skill reference.
+
+| Preset | Grid | Source |
 |---|---|---|
-| `8` | 2 × 4 | 19 cic cols, 12 cic 9 pt rows; leaflets/brochures |
-| `8-caption-1` / `8-caption-3` | 2 × 4 | deeper row gutters for 1 or 3 caption lines |
-| `16` | 4 × 4 | subdivision of 8-field |
-| `20` | 4 × 5 | 8 cic 10 pt cols; 20 size formats |
-| `32` | 4 × 8 | 9 cic cols; book’s own fine mesh |
-| `18` | 3 × 6 | 53-line example (derived line math) |
-| `6` | 2 × 3 | construction sketch |
+| `8`, `20`, `32` | 2×4, 4×5, 4×8 | book diagrams |
+| `8-caption-1`, `8-caption-3`, `16`, `12`, `18`, `6` | variants | derived from the text |
+| `soutter-16`, `wide-narrow`, `ibm-21` | text grid ≠ picture grid, non-uniform columns, taller top row | practice examples p.104, 110, 113 |
 
 ```bash
 node scripts/emit-css-grid.mjs --list
-node scripts/emit-css-grid.mjs --preset 8 --unit rem
-node scripts/emit-css-grid.mjs --preset 20 --svg
+node scripts/emit-css-grid.mjs --preset 20                # responsive web CSS
+node scripts/emit-css-grid.mjs --preset 8 --mode print    # A4 mm CSS
+node scripts/emit-css-grid.mjs --preset 32 --svg          # with SVG overlay
 ```
 
 ## Agent procedure
-1. `solve-field-lines.mjs` for vertical integer solution.
-2. `build-modular-grid.mjs` for JSON model (page, margins, columns, fields, gutters, line-height).
-3. `emit-css-grid.mjs` for CSS Grid tracks + optional SVG overlay.
-4. Validate measure with `validate-column-count.mjs`.
+1. Pick a preset, or run `solve-field-lines.mjs` for a custom integer solution.
+2. Run `build-modular-grid.mjs` for a custom version 2 JSON model (page, margins, tracks, pitch, trim).
+3. Run `emit-css-grid.mjs` for CSS Grid (web or print) and an optional SVG overlay.
+4. Check the measure with `validate-column-count.mjs`.
 
 ## Modern web mapping
-- `grid-template-columns`: equal `1fr` tracks + column-gap.
-- `grid-template-rows`: `repeat(fields, calc(lines_per_field * 1lh))` or fixed rem tracks.
-- `gap` block = `gutter_lines * line-height`.
-- Subgrid for nested components that must stay on the page module.
+- Columns: `repeat(var(--cols), minmax(0, 1fr))` (non-uniform grids use fr ratios) plus `column-gap`.
+- Rows: `grid-auto-rows: minmax(calc(fieldLines × module − trim), auto)`. Fields keep the module height but may grow on small screens.
+- `row-gap = gutter_lines × module + trim`.
+- `trim = line-height − cap-height × font-size`; text in fields uses `text-box: trim-both cap alphabetic`.
+- Responsive: `container: grid / inline-size`; columns 4→2→1 below a minimum column width; spans wider than the current column count become `1 / -1`.
+- Use subgrid for nested components that must stay on the page module.

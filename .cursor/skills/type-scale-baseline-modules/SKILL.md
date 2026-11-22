@@ -17,10 +17,11 @@ Defining CSS type tokens, caption/title sizes, or aligning mixed sizes to one ve
 2. Fix body size + leading → `line_module = size + leading` (in pt or px-equivalent).
 3. Generate nested candidates:
    ```bash
-   node scripts/type-module-scale.mjs --body-size 10 --body-leading 2
+   node scripts/type-module-scale.mjs --body-size 10 --body-leading 2            # book pt
+   node scripts/type-module-scale.mjs --body-size 16 --body-leading 8 --unit px --css
    ```
-4. Book anchors: caption **2×6pt solid = 12** ↔ body **10+2**; title **20+4 = 24** ↔ **2×12**.
-5. Emit CSS variables (`--line-module`, `--step-*`) and place text boxes on whole modules.
+4. Book anchors: caption **2×6pt solid = 12** ↔ body **10+2**; caption **3×7/8 = 2×9/12** (this book); title **20+4 = 24** ↔ **2×12**.
+5. Emit CSS variables (`--line-module`, `--size-*`, `--lh-*`, e.g. `--size-caption-3in2`, `--size-display-2`) and place text boxes on whole modules. `templates/patterns.css` consumes these names.
 6. If adding another size, re-run modular arithmetic — do not pick arbitrary off-module sizes.
 
 ## Modern mapping

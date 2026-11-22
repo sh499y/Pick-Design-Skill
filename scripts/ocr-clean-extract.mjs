@@ -94,7 +94,7 @@ const UNTRUSTED_PATTERNS = [
   },
   {
     id: "cicero-61-points",
-    re: /1\s*cicero[^.]*61\s*points/i,
+    re: /1\s*cicer?o[^.]*61\s*points/i,
     note: "English OCR may say 1 cicero = 61 points; correct is 12 points",
   },
   {

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The grid as an ordering system — article on the 32-field grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <main class="grid-wrap">
+      <div class="grid-32" data-cols="4" data-rows="8">
+        <header class="field-4x1 field-text">
+          <h1 class="title-4">The grid as an ordering system</h1>
+          <p class="title-6">Text in two columns, captions in four: the layout of Grid Systems itself</p>
+        </header>
+        <figure class="field-2x3 field-media" style="--media-ratio: 0.962">
+          <img src="img/grid.svg" alt="Three squares on a grid" loading="lazy">
+        </figure>
+        <section class="field-2x3 ragged field-text">
+<p>The use of the grid as an ordering system is the expression of a certain mental attitude inasmuch as it shows that the designer conceives his work in terms that are constructive and oriented to the future. Design that is objective, committed to the common weal, well composed and refined constitutes the basis of democratic behaviour.</p>
+<p>Working with the grid system means submitting to laws of universal validity. The grid makes it possible to bring together all elements of design: type, photograph, drawing and colour, in a way that gives the printed work a clear, intelligible and objective character.</p>
+<p>A picture grid with 32 fields affords a range of solutions which covers virtually every type of work, but it requires a high degree of self-discipline if clarity and order are not to degenerate into confusion.</p>
+        </section>
+        <p class="field-1x1 field-text caption">Fig. 1 — Picture on 2 × 3 fields. Its top edge meets the cap height of the first line of text, its bottom edge the last baseline.</p>
+        <div class="field-1x1 field-empty" aria-hidden="true"></div>
+        <section class="field-2x3 ragged field-text">
+<h2 class="subtitle">Whole lines only</h2>
+<p>Titles, text and captions are set in sizes whose lines nest into one module: three caption lines take the depth of two text lines. Spaces between sections are one or more whole empty lines, never halves, otherwise the lines of the next column would no longer align.</p>
+<p>The text is set ragged, with equal spaces between the words and few word divisions. Press G to compare every line with the grid.</p>
+        </section>
+        <figure class="field-1x2 field-media" style="--media-ratio: 0.706">
+          <img src="img/circle.svg" alt="Red circle on black" loading="lazy">
+          <figcaption class="caption">Fig. 2 — 1 × 2 fields.</figcaption>
+        </figure>
+        <figure class="field-1x2 field-media" style="--media-ratio: 0.706">
+          <img src="img/diagonal.svg" alt="Black diagonal on red" loading="lazy">
+          <figcaption class="caption">Fig. 3 — 1 × 2 fields.</figcaption>
+        </figure>
+      </div>
+    </main>
+  </div>
+  <script>
+    // Press G (or open with ?grid) to show the grid fields and the line module.
+    (() => {
+      const root = document.documentElement;
+      const grid = document.querySelector("[data-cols]");
+      const overlay = document.createElement("div");
+      overlay.className = grid.className + " grid-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      const n = Number(grid.dataset.cols) * Number(grid.dataset.rows);
+      for (let i = 0; i < n; i++) overlay.append(document.createElement("i"));
+      grid.parentElement.append(overlay);
+      const set = (on) => { root.classList.toggle("show-grid", on); localStorage.setItem("show-grid", on ? "1" : ""); };
+      set(new URLSearchParams(location.search).has("grid") || localStorage.getItem("show-grid") === "1");
+      addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "g" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea/i.test(e.target.tagName)) {
+          set(!root.classList.contains("show-grid"));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

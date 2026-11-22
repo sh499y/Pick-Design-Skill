@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "title": "Grid Systems — a landing page on the 20-field grid",
+  "theme": { "accent": "#d0021b", "paper": "#fbfaf7", "ink": "#111" },
+  "blocks": [
+    { "type": "title", "text": "Order lends credibility to information", "style": 4, "span": [3, 1] },
+    { "type": "image", "src": "img/circle.svg", "alt": "Red circle on black", "span": [1, 2] },
+    {
+      "type": "text",
+      "class": "ragged",
+      "text": "The grid makes it possible to bring together all elements of design: type, photograph, drawing, colour. It is a means of creating order, and order lends credibility to the information.\n\nThis page uses the book's 20-field grid: four columns, five field rows, every field eleven lines deep including one empty line.",
+      "span": [2, 1]
+    },
+    { "type": "text", "heading": "Fields", "headingClass": "title-7", "text": "Pictures, text and captions occupy whole fields. Nothing sits between them by accident.", "span": [1, 1] },
+    { "type": "image", "src": "img/bars.svg", "alt": "Black bars rising to the right", "caption": "Pictures span 1, 2, 3 or 4 fields; the fewer the sizes, the quieter the page.", "span": [2, 2] },
+    {
+      "type": "text",
+      "heading": "Lines",
+      "headingClass": "title-7",
+      "class": "ragged",
+      "text": "Every vertical space is a whole number of lines. Gutters between field rows are one empty line, so the lines of neighbouring columns always align.\n\nPress G to see the fields and the line module.",
+      "span": [2, 1]
+    },
+    { "type": "image", "src": "img/diagonal.svg", "alt": "Black diagonal on red", "span": [1, 1] },
+    { "type": "image", "src": "img/grid.svg", "alt": "Three squares on a grid", "span": [1, 1] },
+    { "type": "text", "heading": "Type", "headingClass": "title-7", "text": "One family, three weights. Size steps are clearly distinguishable.", "span": [1, 1] },
+    { "type": "text", "heading": "Space", "headingClass": "title-7", "text": "The white space is active. The type area is asymmetric, not on a central axis.", "span": [1, 1] },
+    { "type": "empty", "span": [1, 1] },
+    { "type": "caption", "text": "Scaffolded with scripts/scaffold-page.mjs from Müller-Brockmann, Grid Systems in Graphic Design (preset 20, scan pages 69–71).", "span": [1, 1] }
+  ]
+}

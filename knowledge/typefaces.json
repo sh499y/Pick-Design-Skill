@@ -1,0 +1,556 @@
+{
+  "$comment": "Typefaces shown in Müller-Brockmann, Grid Systems (chapter 'Typeface alphabets', scan pages 16-24), with free Google Fonts substitutes. Substitute metrics (capHeight, xHeight as fraction of the em) were measured from the Google Fonts files with fontTools. Dates corrected where the OCR is garbled.",
+  "licensing": {
+    "originals": "None of the book's faces is free in its original digital form. Garamond, Caslon, Baskerville, Bodoni, Clarendon, Times, Helvetica and Univers are sold by Monotype/Linotype; Akzidenz-Grotesk by Berthold (now Monotype). Times New Roman, Arial and Helvetica ship as system fonts on Windows/macOS: you may name them in a font-family stack (the visitor's own copy is used) but you may not self-host or embed the files without a licence.",
+    "substitutes": "Every substitute below is on Google Fonts under the SIL Open Font License or Apache 2.0: free for commercial use and self-hosting."
+  },
+  "style_groups": {
+    "serif-roman": "Old-style, transitional and modern (didone) romans. The book forbids mixing two of these (e.g. Garamond with Bodoni).",
+    "slab": "Egyptian / Clarendon slab serifs.",
+    "sans": "Grotesque and neo-grotesque sans serifs. The book forbids mixing two of these (e.g. Helvetica with Univers)."
+  },
+  "faces": {
+    "garamond": {
+      "name": "Garamond",
+      "classification": "old-style roman (Garalde)",
+      "style_group": "serif-roman",
+      "origin": "Claude Garamond (c.1510-1561), Paris, 16th century; later refined by Robert Granjon and Christoffel van Dijck",
+      "ocr_note": "OCR prints '1935' and '1480-1961'.",
+      "book": "A pure old-style face; among the first to design roman and italic as parts of one type cut. Clarity and harmony of form. Cut 6-48 pt; medium, semi-bold, italic.",
+      "best_for": [
+        "long reading text",
+        "books",
+        "literature",
+        "classic editorial"
+      ],
+      "avoid": [
+        "small UI labels",
+        "low-resolution screens at very small sizes"
+      ],
+      "substitute": {
+        "family": "EB Garamond",
+        "weights": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "capHeight": 0.65,
+        "xHeight": 0.4
+      },
+      "alternatives": [
+        {
+          "family": "Cormorant Garamond",
+          "weights": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "display only; too light and small-eyed for body text",
+          "capHeight": 0.625,
+          "xHeight": 0.386
+        }
+      ],
+      "fallback": "Garamond, 'Times New Roman', serif"
+    },
+    "caslon": {
+      "name": "Caslon",
+      "classification": "old-style roman",
+      "style_group": "serif-roman",
+      "origin": "William Caslon I (1692-1766), London, from c.1720",
+      "ocr_note": "OCR prints the life dates as '1892-1768'.",
+      "book": "Founded English typography of the 18th century. Cut 8-40 pt; medium, semi-bold, italic.",
+      "best_for": [
+        "books",
+        "essays",
+        "traditional editorial"
+      ],
+      "avoid": [
+        "dense data UI"
+      ],
+      "substitute": {
+        "family": "Libre Caslon Text",
+        "weights": [
+          400,
+          700
+        ],
+        "italics": [
+          400
+        ],
+        "capHeight": 0.77,
+        "xHeight": 0.53,
+        "note": "Drawn for screen text: larger x-height than historical Caslon, set it 1-2 px smaller."
+      },
+      "alternatives": [
+        {
+          "family": "Libre Caslon Display",
+          "weights": [
+            400
+          ],
+          "italics": [],
+          "use": "large titles only (single weight 400)",
+          "capHeight": 0.69,
+          "xHeight": 0.424
+        }
+      ],
+      "fallback": "'Big Caslon', Georgia, serif"
+    },
+    "baskerville": {
+      "name": "Baskerville",
+      "classification": "transitional roman",
+      "style_group": "serif-roman",
+      "origin": "John Baskerville (1706-1775), Birmingham, 1750s",
+      "book": "Agreeable breadth and generosity; precise geometric proportions and great elegance. Shaped English typography in the second half of the 18th century. Cut 6-36 pt, roman and italic.",
+      "best_for": [
+        "books",
+        "formal documents",
+        "elegant editorial"
+      ],
+      "avoid": [
+        "very small sizes on screen"
+      ],
+      "substitute": {
+        "family": "Libre Baskerville",
+        "weights": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "capHeight": 0.77,
+        "xHeight": 0.53,
+        "note": "Optimised for body text on screen (taller x-height)."
+      },
+      "alternatives": [
+        {
+          "family": "Baskervville",
+          "weights": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "closer to the historical proportions; better for display and print",
+          "capHeight": 0.71,
+          "xHeight": 0.436
+        }
+      ],
+      "fallback": "Baskerville, 'Baskerville Old Face', Georgia, serif"
+    },
+    "bodoni": {
+      "name": "Bodoni",
+      "classification": "modern roman (didone)",
+      "style_group": "serif-roman",
+      "origin": "Giambattista Bodoni (1740-1813), Parma; Manuale Tipografico",
+      "ocr_note": "OCR prints the life dates as '1740-1831'.",
+      "book": "Exceptionally thin hairlines against heavy main strokes. A pioneer of modern type. Cut 5-48 pt; medium, semi-bold, bold, italic.",
+      "best_for": [
+        "display",
+        "titles",
+        "fashion and culture headlines"
+      ],
+      "avoid": [
+        "long body text at small screen sizes (hairlines break up)"
+      ],
+      "substitute": {
+        "family": "Bodoni Moda",
+        "weights": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "capHeight": 0.75,
+        "xHeight": 0.46
+      },
+      "alternatives": [
+        {
+          "family": "Libre Bodoni",
+          "weights": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "sturdier text weights",
+          "capHeight": 0.754,
+          "xHeight": 0.45
+        }
+      ],
+      "fallback": "'Bodoni 72', Didot, serif"
+    },
+    "clarendon": {
+      "name": "Clarendon",
+      "classification": "Egyptian / slab serif with bracketed serifs",
+      "style_group": "slab",
+      "origin": "Robert Besley, Fann Street Foundry, London, 1845; based on the Egyptians that appeared c.1815; Haas version revised by Hermann Eidenbenz",
+      "book": "Made for powerful advertising. Strong horizontal connecting strokes with little contrast to the main strokes. Cut 8-64 pt, medium and semi-bold.",
+      "best_for": [
+        "display",
+        "posters",
+        "advertising headlines",
+        "short emphatic text"
+      ],
+      "avoid": [
+        "long body text (dark, dense colour)"
+      ],
+      "substitute": {
+        "family": "Zilla Slab",
+        "weights": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "capHeight": 0.65,
+        "xHeight": 0.445,
+        "note": "Closest free bracketed slab."
+      },
+      "alternatives": [
+        {
+          "family": "Bitter",
+          "weights": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "slab for running text",
+          "capHeight": 0.698,
+          "xHeight": 0.528
+        }
+      ],
+      "fallback": "Rockwell, 'Courier New', serif"
+    },
+    "akzidenz-grotesk": {
+      "name": "Akzidenz-Grotesk",
+      "aliases": [
+        "berthold",
+        "akzidenz"
+      ],
+      "classification": "grotesque sans serif",
+      "style_group": "sans",
+      "origin": "H. Berthold AG, Berlin, 1898",
+      "ocr_note": "The OCR calls it 'Berthold' (the foundry) and garbles its dates.",
+      "book": "Based on early 19th-century sans serifs; almost equal thickness of vertical and horizontal strokes. Revived after World War II, first in Switzerland; its cool form suited industrial advertising. The face behind most Swiss grid work.",
+      "best_for": [
+        "Swiss-style editorial",
+        "posters",
+        "industrial and cultural identity",
+        "body and display in one family"
+      ],
+      "avoid": [],
+      "substitute": {
+        "family": "Work Sans",
+        "weights": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "capHeight": 0.66,
+        "xHeight": 0.5,
+        "note": "Keeps some of the irregular 19th-century grotesque warmth that Inter smooths away."
+      },
+      "alternatives": [
+        {
+          "family": "Familjen Grotesk",
+          "weights": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "more character, display",
+          "capHeight": 0.65,
+          "xHeight": 0.5
+        },
+        {
+          "family": "Inter",
+          "weights": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "neutral, UI-heavy pages",
+          "capHeight": 0.728,
+          "xHeight": 0.546
+        }
+      ],
+      "fallback": "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    },
+    "times": {
+      "name": "Times New Roman",
+      "aliases": [
+        "times new roman"
+      ],
+      "classification": "transitional newspaper roman",
+      "style_group": "serif-roman",
+      "origin": "Stanley Morison with Victor Lardent, for The Times, London, 1932",
+      "ocr_note": "OCR prints '1923'.",
+      "book": "Designed for newspaper printing: short, powerful, sharp-cut serifs keep it legible even on poor paper; capitals and lowercase come out very clearly.",
+      "best_for": [
+        "news",
+        "dense text columns",
+        "documents"
+      ],
+      "avoid": [
+        "expressive display"
+      ],
+      "substitute": {
+        "family": "Tinos",
+        "weights": [
+          400,
+          700
+        ],
+        "italics": [
+          400,
+          700
+        ],
+        "capHeight": 0.655,
+        "xHeight": 0.459,
+        "note": "Metric-compatible with Times New Roman: same widths, so text reflows identically."
+      },
+      "alternatives": [
+        {
+          "family": "Source Serif 4",
+          "weights": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "better screen serif with full weight range and optical sizes",
+          "capHeight": 0.67,
+          "xHeight": 0.475
+        }
+      ],
+      "fallback": "'Times New Roman', Times, serif"
+    },
+    "helvetica": {
+      "name": "Helvetica",
+      "classification": "neo-grotesque sans serif",
+      "style_group": "sans",
+      "origin": "Max Miedinger with Eduard Hoffmann, Haas Type Foundry, near Basel, 1957",
+      "book": "Based on Akzidenz-Grotesk and early sans serifs. Terminals of c, e, g, s are cut horizontally; forms more open and round; short vertical strokes improve legibility. Cast in 13 sizes, 6-48 pt.",
+      "best_for": [
+        "signage",
+        "identity",
+        "editorial",
+        "UI"
+      ],
+      "avoid": [],
+      "substitute": {
+        "family": "Inter",
+        "weights": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "capHeight": 0.728,
+        "xHeight": 0.546,
+        "note": "Neutral neo-grotesque drawn for screens; larger x-height than Helvetica."
+      },
+      "alternatives": [
+        {
+          "family": "Arimo",
+          "weights": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "metric-compatible with Arial, which shares Helvetica's widths; use when copy-fitting must match",
+          "capHeight": 0.688,
+          "xHeight": 0.528
+        }
+      ],
+      "fallback": "'Helvetica Neue', Helvetica, Arial, sans-serif"
+    },
+    "univers": {
+      "name": "Univers",
+      "classification": "neo-grotesque sans serif, systematic family",
+      "style_group": "sans",
+      "origin": "Adrian Frutiger, Deberny & Peignot, Paris, 1957",
+      "ocr_note": "OCR prints '1987-1983'.",
+      "book": "The most widely used sans serif of its time: light, medium, semi-bold and bold, roman and italic. Joints between stem and bowl are thinned and ascenders/descenders shortened for good reproduction.",
+      "best_for": [
+        "systematic identity",
+        "multi-weight hierarchies",
+        "signage",
+        "editorial"
+      ],
+      "avoid": [],
+      "substitute": {
+        "family": "Inter",
+        "weights": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics": [
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "capHeight": 0.728,
+        "xHeight": 0.546
+      },
+      "alternatives": [
+        {
+          "family": "Source Sans 3",
+          "weights": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            300,
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "softer, full weight range",
+          "capHeight": 0.66,
+          "xHeight": 0.486
+        },
+        {
+          "family": "Schibsted Grotesk",
+          "weights": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "italics": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "use": "contemporary neutral grotesque",
+          "capHeight": 0.703,
+          "xHeight": 0.527
+        }
+      ],
+      "fallback": "Univers, 'Helvetica Neue', Arial, sans-serif"
+    }
+  },
+  "book_rules": [
+    "If unity of typeface is desired, display headings in the same family as the body; get contrast from size, weight, italic and placement (scan p.39).",
+    "Never mix two faces of the same style: no Helvetica with Univers, no Garamond with Bodoni (scan p.39).",
+    "Size steps must be clearly distinguishable, e.g. 6 pt vs 9 pt (scan p.39).",
+    "Weight steps (medium, semi-bold, bold) give light, medium and deep grey values (scan p.39).",
+    "Light weights in small sizes suit marginalia and picture captions; semi-bold, bold and italic are display faces (scan p.16).",
+    "Insist on normal letter spacing for running text (scan p.25).",
+    "Grid Systems itself: titles 12 pt Helvetica semi-bold, text 9/12 pt roman, captions 7/8 pt roman (scan p.79)."
+  ]
+}

@@ -1,182 +1,492 @@
 {
-  "$comment": "A4 type/picture grids from Müller-Brockmann, Grid Systems. Dimensions from book diagrams (cicero + Didot points). 1 cicero = 12 pt; 1 pt ≈ 0.376 mm.",
+  "$comment": "A4 type/picture grids from Müller-Brockmann, Grid Systems. Vertical geometry uses the pitch model in scripts/lib/grid-model.mjs: row = (pitch_lines - gutter_lines) * module - trim; gap = gutter_lines * module + trim. 'measured' holds values read from the book's dimension diagrams and is checked by tests.",
   "page": {
     "format": "A4",
     "width_mm": 210,
     "height_mm": 297,
     "orientation": "portrait"
   },
-  "units": {
-    "points_per_cicero": 12,
-    "point_mm": 0.376,
-    "cicero_mm": 4.512
+  "module_pt": 12,
+  "module_note": "The book itself is set 9 pt + 3 pt leading = 12 pt module; captions 7 + 1 pt (3 caption lines = 2 text lines).",
+  "type_area_pt": {
+    "width": 468,
+    "height": 657,
+    "note": "Shared by the dimensioned 8-, 16- and 32-field grids (~176 x 247 mm)."
   },
   "presets": {
+    "6": {
+      "name": "6 fields (2 x 3), construction sketch",
+      "source": "derived",
+      "book_pages": [
+        55
+      ],
+      "use": "Final grid of the sketch sequence (Figs 7-8). Large calm fields.",
+      "columns": 2,
+      "column_pt": 228,
+      "column_gutter_pt": 12,
+      "rows": 3,
+      "pitch_lines": 18,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
     "8": {
-      "id": "8",
-      "name": "Type and picture area — 8 fields",
-      "book_pages": [64, 65, 67],
-      "use": "Advertising leaflets and brochures; simple problems. Four upright + four wide formats. Can subdivide to 16.",
+      "name": "Type and picture area, 8 fields",
+      "source": "diagram",
+      "book_pages": [
+        64,
+        65,
+        67
+      ],
+      "use": "Leaflets and brochures, simple problems. Eight picture sizes (four upright, four wide). Subdivides to 16.",
       "columns": 2,
+      "column_pt": 228,
+      "column_gutter_pt": 12,
       "rows": 4,
-      "field_count": 8,
-      "column_width": { "cicero": 19, "points": 0 },
-      "column_gutter": { "cicero": 0, "points": 12 },
-      "row_height": { "cicero": 12, "points": 9 },
-      "row_gutter": { "cicero": 0, "points": 15 },
-      "caption_lines": 0,
-      "size_formats": 8,
-      "span_examples": [
-        { "cols": 1, "rows": 1, "label": "unit field" },
-        { "cols": 1, "rows": 2, "label": "tall half-column" },
-        { "cols": 1, "rows": 4, "label": "full column" },
-        { "cols": 2, "rows": 1, "label": "full-width band" },
-        { "cols": 2, "rows": 2, "label": "half page" },
-        { "cols": 2, "rows": 4, "label": "full type area" }
-      ]
-    },
-    "8-caption-1": {
-      "id": "8-caption-1",
-      "name": "8 fields with 1 caption line under each field",
-      "book_pages": [56],
-      "use": "Picture grid where each field has room for one caption line in the row gutter.",
-      "inherits": "8",
-      "columns": 2,
-      "rows": 4,
-      "field_count": 8,
-      "column_width": { "cicero": 19, "points": 0 },
-      "column_gutter": { "cicero": 0, "points": 12 },
-      "row_height": { "cicero": 12, "points": 9 },
-      "row_gutter": { "cicero": 0, "points": 15 },
-      "caption_lines": 1,
-      "caption_module_pt": 12,
-      "size_formats": 8
-    },
-    "8-caption-3": {
-      "id": "8-caption-3",
-      "name": "8 fields with 3 caption lines under each field",
-      "book_pages": [56],
-      "use": "Picture grid with deeper vertical gutters for multi-line captions.",
-      "inherits": "8",
-      "columns": 2,
-      "rows": 4,
-      "field_count": 8,
-      "column_width": { "cicero": 19, "points": 0 },
-      "column_gutter": { "cicero": 0, "points": 12 },
-      "row_height": { "cicero": 12, "points": 9 },
-      "row_gutter": { "cicero": 0, "points": 15 },
-      "caption_lines": 3,
-      "caption_module_pt": 12,
-      "size_formats": 8
-    },
-    "16": {
-      "id": "16",
-      "name": "16 fields (subdivision of the 8-field grid)",
-      "book_pages": [64],
-      "use": "Vertical split of 8-field modules → upright rectangles; captions on half-column width.",
-      "columns": 4,
-      "rows": 4,
-      "field_count": 16,
-      "column_width": { "cicero": 9, "points": 0 },
-      "column_gutter": { "cicero": 0, "points": 12 },
-      "row_height": { "cicero": 12, "points": 9 },
-      "row_gutter": { "cicero": 0, "points": 15 },
-      "note": "Derived: each 19-cic column of preset 8 split into two ~9-cic tracks with 12pt gutters; refine against diagram if needed.",
-      "caption_lines": 0,
-      "size_formats": 16
-    },
-    "20": {
-      "id": "20",
-      "name": "Type and picture area — 20 fields",
-      "book_pages": [68, 69, 71],
-      "use": "Much wider variation than 8-field. 20 rectangular size formats (colSpan×rowSpan). Book shows 42+ layout exercises.",
-      "columns": 4,
-      "rows": 5,
-      "field_count": 20,
-      "column_width": { "cicero": 8, "points": 10 },
-      "column_gutter": { "cicero": 0, "points": 16 },
-      "row_height": { "cicero": 9, "points": 10 },
-      "row_gutter": { "cicero": 0, "points": 14 },
-      "caption_lines": 0,
-      "size_formats": 20,
-      "span_examples": [
-        { "cols": 1, "rows": 1, "label": "unit field" },
-        { "cols": 2, "rows": 2, "label": "2×2 block" },
-        { "cols": 4, "rows": 1, "label": "full-width band" },
-        { "cols": 4, "rows": 2, "label": "wide feature" },
-        { "cols": 1, "rows": 5, "label": "full column" },
-        { "cols": 2, "rows": 5, "label": "half page column pair" }
-      ]
-    },
-    "32": {
-      "id": "32",
-      "name": "Type and picture area — 32 fields",
-      "book_pages": [79, 80],
-      "use": "Fine mesh for many small illustrations; requires discipline. Book itself uses 32 fields on A4.",
-      "columns": 4,
-      "rows": 8,
-      "field_count": 32,
-      "column_width": { "cicero": 9, "points": 0 },
-      "column_gutter": { "cicero": 0, "points": 12 },
-      "row_height": { "cicero": 5, "points": 9 },
-      "row_gutter": { "cicero": 0, "points": 15 },
-      "caption_lines": 0,
-      "size_formats": 32,
-      "typography_book_self": {
-        "title": "12-pt semi-bold Helvetica",
-        "body": "9-pt roman + 3-pt leading",
-        "caption": "7-pt roman + 1-pt leading",
-        "text_columns": 2,
-        "caption_columns": 4
+      "pitch_lines": 14,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "measured": {
+        "column_pt": 228,
+        "column_gutter_pt": 12,
+        "row_pt": 153,
+        "row_gutter_pt": 15
       },
       "span_examples": [
-        { "cols": 1, "rows": 1, "label": "smallest unit" },
-        { "cols": 1, "rows": 2, "label": "upright small" },
-        { "cols": 2, "rows": 2, "label": "square-ish block" },
-        { "cols": 2, "rows": 4, "label": "tall feature" },
-        { "cols": 4, "rows": 2, "label": "wide band" },
-        { "cols": 4, "rows": 8, "label": "full type area" }
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "12": {
+      "name": "12 fields (3 x 4)",
+      "source": "derived",
+      "book_pages": [
+        98,
+        99,
+        100
+      ],
+      "use": "Common in the practical examples (books, Casabella, Heywood catalogue). Three columns, same field depth as the 8-field grid.",
+      "columns": 3,
+      "column_pt": 148,
+      "column_gutter_pt": 12,
+      "rows": 4,
+      "pitch_lines": 14,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "16": {
+      "name": "16 fields (8-field grid split vertically)",
+      "source": "derived",
+      "book_pages": [
+        64
+      ],
+      "use": "Upright rectangular fields; captions set on the width of the narrow fields.",
+      "columns": 4,
+      "column_pt": 108,
+      "column_gutter_pt": 12,
+      "rows": 4,
+      "pitch_lines": 14,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          4
+        ]
       ]
     },
     "18": {
-      "id": "18",
-      "name": "18-field picture grid (3×6) with 53-line type area",
-      "book_pages": [57],
-      "use": "Worked example: 53 text lines matched to 18 fields; 1 empty line between fields (captions/space).",
+      "name": "18 fields (3 x 6), 53-line worked example",
+      "source": "derived",
+      "book_pages": [
+        57
+      ],
+      "use": "Construction example: 53 text lines = 6 fields x 8 lines + 5 empty lines. Text set ragged.",
       "columns": 3,
+      "column_pt": 148,
+      "column_gutter_pt": 12,
       "rows": 6,
-      "field_count": 18,
-      "draft_total_lines": 53,
+      "pitch_lines": 9,
       "gutter_lines": 1,
-      "lines_per_field": 8,
-      "note": "53 = 6×8 + 5×1. Column/row mm derived from equal A4 type-area split when cicero diagram unavailable.",
-      "column_width": { "cicero": 12, "points": 0 },
-      "column_gutter": { "cicero": 0, "points": 12 },
-      "row_height": { "cicero": 8, "points": 0 },
-      "row_gutter": { "cicero": 1, "points": 0 },
-      "caption_lines": 0,
-      "line_module_pt": 12,
-      "derived": true
+      "trim_pt": 3,
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          6
+        ]
+      ]
     },
-    "6": {
-      "id": "6",
-      "name": "6-field grid (2×3) — construction sketch",
-      "book_pages": [55],
-      "use": "Construction example matched to 26-line type area (Figs 7–8).",
-      "columns": 2,
-      "rows": 3,
-      "field_count": 6,
-      "draft_total_lines": 26,
+    "20": {
+      "name": "Type and picture area, 20 fields",
+      "source": "diagram",
+      "book_pages": [
+        68,
+        69,
+        71
+      ],
+      "use": "Far more variation than 8 fields; 20 picture formats. The book shows 42 exercises on it.",
+      "columns": 4,
+      "column_pt": 106,
+      "column_gutter_pt": 16,
+      "rows": 5,
+      "pitch_lines": 11,
       "gutter_lines": 1,
-      "lines_per_field": 8,
-      "note": "26 = 3×8 + 2×1. Proportions from equal split of 8-field column width.",
-      "column_width": { "cicero": 19, "points": 0 },
-      "column_gutter": { "cicero": 0, "points": 12 },
-      "row_height": { "cicero": 8, "points": 0 },
-      "row_gutter": { "cicero": 1, "points": 0 },
-      "caption_lines": 0,
-      "line_module_pt": 12,
-      "derived": true
+      "trim_pt": 2,
+      "measured": {
+        "column_pt": 106,
+        "column_gutter_pt": 16,
+        "row_pt": 118,
+        "row_gutter_pt": 14
+      },
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    "32": {
+      "name": "Type and picture area, 32 fields",
+      "source": "diagram",
+      "book_pages": [
+        79,
+        80
+      ],
+      "use": "Fine mesh for many small pictures; needs discipline. Grid Systems itself is designed on it: 2 text columns (9/12 pt), 4 caption columns (7/8 pt).",
+      "columns": 4,
+      "column_pt": 108,
+      "column_gutter_pt": 12,
+      "rows": 8,
+      "pitch_lines": 7,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "text_columns": 2,
+      "caption_columns": 4,
+      "measured": {
+        "column_pt": 108,
+        "column_gutter_pt": 12,
+        "row_pt": 69,
+        "row_gutter_pt": 15
+      },
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    "8-caption-1": {
+      "name": "8 fields, 1 caption line under each field",
+      "source": "derived",
+      "book_pages": [
+        56
+      ],
+      "use": "Picture grid where every picture gets one caption line inside the gutter.",
+      "columns": 2,
+      "column_pt": 228,
+      "column_gutter_pt": 12,
+      "rows": 4,
+      "pitch_lines": 14,
+      "gutter_lines": 2,
+      "trim_pt": 3,
+      "caption_lines": 1,
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "8-caption-3": {
+      "name": "8 fields, 3 caption lines under each field",
+      "source": "derived",
+      "book_pages": [
+        56
+      ],
+      "use": "Picture grid with room for three caption lines plus one empty line below every picture.",
+      "columns": 2,
+      "column_pt": 228,
+      "column_gutter_pt": 12,
+      "rows": 4,
+      "pitch_lines": 14,
+      "gutter_lines": 4,
+      "trim_pt": 3,
+      "caption_lines": 3,
+      "span_examples": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "soutter-16": {
+      "name": "16 fields, text in 2 columns, captions in 4",
+      "source": "practice",
+      "book_pages": [
+        104
+      ],
+      "use": "Louis Soutter catalogue (2844 pictures): picture grid of 16 fields; body text spans 2 picture columns, captions use single columns.",
+      "columns": 4,
+      "column_pt": 108,
+      "column_gutter_pt": 12,
+      "rows": 4,
+      "pitch_lines": 14,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "text_columns": 2,
+      "caption_columns": 4,
+      "span_examples": [
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "wide-narrow": {
+      "name": "Two wide columns + one narrow notes column",
+      "source": "practice",
+      "book_pages": [
+        110
+      ],
+      "use": "Catalogue series: 16 fields in two wide columns for text and pictures, a narrow column for notes and captions.",
+      "columns": 3,
+      "column_tracks_pt": [
+        180,
+        180,
+        84
+      ],
+      "column_gutter_pt": 12,
+      "rows": 8,
+      "pitch_lines": 7,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "span_examples": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "ibm-21": {
+      "name": "21 fields with a taller top field for titles",
+      "source": "practice",
+      "book_pages": [
+        113
+      ],
+      "use": "IBM annual report: the uppermost field row is deeper so long titles fit at the head of the page.",
+      "columns": 3,
+      "column_pt": 148,
+      "column_gutter_pt": 12,
+      "rows": 7,
+      "pitch_lines": 7,
+      "gutter_lines": 1,
+      "trim_pt": 3,
+      "row_pitch_overrides": {
+        "1": 11
+      },
+      "span_examples": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
     }
   }
 }

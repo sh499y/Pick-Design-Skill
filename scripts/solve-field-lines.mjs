@@ -1,81 +1,56 @@
 #!/usr/bin/env node
 /**
- * Integer field solver: total_lines = F*L + (F-1)*G
- * Usage: node solve-field-lines.mjs --total 57 --fields 4 --gutter 1
+ * Integer field solver: total_lines = fields * lines_per_field + (fields - 1) * gutter_lines
+ * Usage: node solve-field-lines.mjs --total 57 --fields 4 [--gutter 1]
  */
 import { parseArgs, num, printJson, die } from "./lib/cli.mjs";
+import { solveFieldLines } from "./lib/grid-model.mjs";
 
 function help() {
-  console.log(`Usage: node solve-field-lines.mjs --total <n> --fields <n> [--gutter <n=1>]
+  console.log(`Usage: node solve-field-lines.mjs --total <lines> --fields <n> [--gutter <lines=1>]
 
-Solves for integer lines_per_field given a draft column depth.
-Prefer decreasing lines_per_field over fractional lines (book p.51–52).`);
+Fits equal fields into a sketched column depth using whole lines only (book p.51-52):
+lines per field are rounded down, never split into half lines.
+Also lists nearby exact solutions (other field counts or gutters) that use every line.`);
 }
 
-function solve({ total, fields, gutter }) {
-  if (fields < 1) die("--fields must be >= 1");
-  if (gutter < 0 || !Number.isInteger(gutter)) die("--gutter must be integer >= 0");
-  if (!Number.isInteger(total) || total < 1) die("--total must be integer >= 1");
-  if (!Number.isInteger(fields)) die("--fields must be integer");
-
-  const gutterCount = Math.max(0, fields - 1);
-  const gutterLinesTotal = gutterCount * gutter;
-  if (total <= gutterLinesTotal) {
-    return {
-      ok: false,
-      error: "total_lines too small for gutters",
-      total,
-      fields,
-      gutter,
-      gutterCount,
-      gutterLinesTotal,
-    };
-  }
-
-  const usable = total - gutterLinesTotal;
-  const raw = usable / fields;
-  let linesPerField = Math.floor(raw);
-  while (linesPerField >= 1 && (usable - linesPerField * fields) % 1 !== 0) {
-    // floor already integer; ensure exact
-    break;
-  }
-  // Prefer next smallest integer lines that fit: L = floor(usable/fields)
-  linesPerField = Math.floor(usable / fields);
-  if (linesPerField < 1) {
-    return { ok: false, error: "lines_per_field would be < 1", usable, raw };
-  }
-
-  const finalTotal = fields * linesPerField + gutterLinesTotal;
-  const remainderDropped = total - finalTotal;
-
-  return {
-    ok: true,
-    formula: "total_lines = fields * lines_per_field + (fields - 1) * gutter_lines",
-    input: { total, fields, gutter },
-    usableAfterGutters: usable,
-    linesPerFieldRaw: raw,
-    halfLine: !Number.isInteger(raw),
-    linesPerField,
-    gutterCount,
-    finalTotalLines: finalTotal,
-    remainderDropped,
-    check: `${fields} * ${linesPerField} + ${gutterCount} * ${gutter} = ${finalTotal}`,
-  };
-}
-
-const args = parseArgs(process.argv, {
-  defaults: { gutter: "1" },
-});
+const args = parseArgs(process.argv, { defaults: { gutter: "1" } });
 if (args.help || args.total === undefined || args.fields === undefined) {
   help();
-  if (!args.help) process.exit(1);
-  process.exit(0);
+  process.exit(args.help ? 0 : 1);
 }
 
-const result = solve({
-  total: num(args.total, "total"),
-  fields: num(args.fields, "fields"),
-  gutter: num(args.gutter, "gutter"),
+const total = num(args.total, "total");
+const fields = num(args.fields, "fields");
+const gutter = num(args.gutter, "gutter");
+for (const [name, v, min] of [["total", total, 1], ["fields", fields, 1], ["gutter", gutter, 0]]) {
+  if (!Number.isInteger(v) || v < min) die(`--${name} must be an integer >= ${min}`);
+}
+
+const s = solveFieldLines(total, fields, gutter);
+if (!s.ok) die("Column too short for this many fields and gutters");
+
+const exact = [];
+for (let f = Math.max(1, fields - 2); f <= fields + 2; f++) {
+  for (const g of [1, 2]) {
+    const alt = solveFieldLines(total, f, g);
+    if (alt.ok && alt.remainderDropped === 0 && !(f === fields && g === gutter)) {
+      exact.push({ fields: f, gutter: g, linesPerField: alt.linesPerField });
+    }
+  }
+}
+
+printJson({
+  ok: true,
+  formula: "total_lines = fields * lines_per_field + (fields - 1) * gutter_lines",
+  input: { total, fields, gutter },
+  usableAfterGutters: s.usable,
+  linesPerFieldRaw: s.raw,
+  halfLine: s.halfLine,
+  linesPerField: s.linesPerField,
+  gutterCount: s.gutterCount,
+  finalTotalLines: s.finalTotal,
+  remainderDropped: s.remainderDropped,
+  check: `${fields} * ${s.linesPerField} + ${s.gutterCount} * ${gutter} = ${s.finalTotal}`,
+  exactAlternatives: exact,
 });
-printJson(result);
-process.exit(result.ok ? 0 : 1);

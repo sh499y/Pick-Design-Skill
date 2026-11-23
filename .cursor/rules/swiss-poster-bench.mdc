@@ -1,0 +1,7 @@
+---
+description: Swiss poster benchmark in bench/. Use when asked to run a benchmark task, make a benchmark poster in Penpot or Figma, or analyse benchmark reviews to improve the skills.
+alwaysApply: false
+---
+
+- Running a task: follow `bench/AGENT.md` step by step. Create the run with `node bench/scripts/new-run.mjs` unless the user gave a run folder. Never fill `review.md`, and never edit skills during a run.
+- Analysing reviews: run `node bench/scripts/report.mjs`, read the rated runs' `review.md`, `notes.md` and `audit.json`, then follow "Analysing" in `bench/README.md`. Propose skill changes with the run ids that support them, and wait for approval before applying.

@@ -6,6 +6,10 @@
   "scripts": {
     "test": "node --test \"scripts/test/*.test.mjs\"",
     "install-skills": "node scripts/install-skills.mjs",
+    "bench:new": "node bench/scripts/new-run.mjs",
+    "bench:refs": "node bench/scripts/fetch-references.mjs",
+    "bench:report": "node bench/scripts/report.mjs",
+    "bench:test": "node --test \"bench/scripts/test/*.test.mjs\"",
     "examples": "node scripts/scaffold-page.mjs --preset 20 --face helvetica --content examples/landing-20/content.json --out examples/landing-20 --force && node scripts/scaffold-page.mjs --preset 32 --face garamond --display akzidenz --body-px 18 --content examples/article-32/content.json --out examples/article-32 --force"
   }
 }

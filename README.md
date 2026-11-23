@@ -18,6 +18,7 @@ One model drives every output. The web page (CSS), the Penpot file (tokens, guid
 | `scripts/` | Node CLIs (no dependencies) and their libraries in `scripts/lib/` |
 | `templates/` | HTML/CSS template for generated pages |
 | `examples/` | Two generated pages with screenshots |
+| `bench/` | Poster benchmark: 12 Swiss poster briefs, review rubric and report for improving the skills (see `bench/README.md`) |
 
 ## Skills
 

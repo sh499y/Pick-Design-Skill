@@ -3,6 +3,10 @@ node_modules/
 *.log
 tokens.json
 shapes*.json
+!bench/runs/**/shapes.json
+
+# Benchmark references from swissincss.com (all rights reserved, local only)
+bench/references/
 
 # Book text and scans (copyrighted, local only)
 grid_system/

@@ -6,13 +6,13 @@ year: 1955
 kind: concert poster
 reference: https://swissincss.com/zurich-tonhalle-beethoven.html
 difficulty: 2
-stresses: [geometric progression, label/value table on the line module, right-aligned axis]
+stresses: [label/value table, right-aligned labels on an axis, text beside a dominant picture]
 ---
 
 # Beethoven (Josef Müller-Brockmann, 1955)
 
 ## Brief
-A Tonhalle concert with an all-Beethoven programme. The poster is a large set of concentric ring segments: the rings grow in radius and thickness in a strict progression, like sound spreading outwards. A small, exact text table sits in their quiet centre.
+A Tonhalle concert with an all-Beethoven programme. A dominant picture fills most of the poster, and a small, exact text table holds all the facts in the quiet area left beside it.
 
 ## Content
 Use all of it, in lowercase, exactly as written. Each group is a label and its details.
@@ -24,20 +24,25 @@ Use all of it, in lowercase, exactly as written. Each group is a label and its d
 - **beethoven:** ouvertüre zu «coriolan», op. 62 / violinkonzert in d-dur, op. 61 / siebente sinfonie in a-dur, op. 92
 - **vorverkauf:** tonhalle-kasse, hug, jecklin, kuoni / karten zu fr. 3.50 bis 9.50
 
-## Character to keep
-1. **Black on off-white only** (about `#151515` on `#F5F5F5`).
-2. **Concentric ring arcs.** Each ring is broken into arc segments, not a closed circle. Radius and stroke weight grow outwards in a visible progression, from thin arcs near the centre to outer arcs so heavy they become large black masses that are cropped by the edges. The centre is in the lower left half, not in the middle.
-3. **The text sits in the open centre** of the rings: the quiet white middle holds the information, and the arcs wrap around it.
-4. **A two-column table.** The labels (tonhalle, leitung, solist, beethoven, vorverkauf) are right-aligned on one vertical axis, and the details are left-aligned just after it. Everything is in one small size.
-5. **The title "beethoven"** is a few steps larger, bold, and flush left above the table, aligned to a column start.
+## Colours
+Paper `#F5F5F5`, ink `#151515`.
+
+## Picture fields
+- One large picture field covering well over half of the poster. It bleeds off the top and right edges.
+- The free area at the lower left holds the text and is not covered by the picture.
+
+## Typographic character
+1. **A two-column table.** The labels (tonhalle, leitung, solist, beethoven, vorverkauf) are right-aligned on one vertical axis, and the details are left-aligned just after it. Everything is in one small size.
+2. **The axis is a grid line:** the labels end on a column end, and the details start on the next column start.
+3. **The title "beethoven"** is a few steps larger, bold, and flush left above the table, aligned to a column start.
+4. **The groups are separated by whole empty lines,** with no rules or extra spacing.
+5. All lowercase.
 
 ## Room to move
-- Number of rings (5–9), the progression ratio and the arc gaps; where the arcs break.
-- Where the centre is, as long as the text block still sits in its open middle.
+- Where exactly the text block sits in the free lower-left area; the picture's exact size.
 
 ## Avoid
-- Closed circles of even weight, which turn it into a target.
-- More than two type sizes; centred text; greys.
+- Left-aligned labels, which kill the axis; more than two type sizes; centred text.
 
 ## Reviewer looks at
-Whether the progression is visible and rhythmic, whether the label/detail axis is sharp, and whether the calm text holds against the dynamic figure.
+The sharpness of the label/detail axis, whole-line spacing between the groups, and how the small text holds against the large picture.

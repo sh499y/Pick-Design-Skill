@@ -6,13 +6,13 @@ year: 1971
 kind: book / exhibition poster
 reference: https://swissincss.com/berlin-layout.html
 difficulty: 1
-stresses: [weight contrast, hairline rules, stripes clipped by columns, restraint with little content]
+stresses: [weight contrast, hairline rules, ruled header, restraint with little content]
 ---
 
 # Berlin-Layout (Anton Stankowski, 1971)
 
 ## Brief
-The cover poster for Stankowski's Berlin design programme, in its second edition. There is very little text: a light title and a bold "BERLIN" separated by hairlines. Below them, three columns of parallel diagonal stripes in red, yellow and violet overlap like folded ribbons, an abstract sign for a divided city.
+The cover poster for Stankowski's Berlin design programme, in its second edition. There is very little text: a light title and a bold "BERLIN" in a header strip divided by hairlines. Below it, three tall pictures stand in three columns at different heights, with a lot of white.
 
 ## Content
 Use all of it, exactly as written (note the case).
@@ -21,18 +21,24 @@ Use all of it, exactly as written (note the case).
 - **Subtitle:** BERLIN
 - **Edition:** 2. Auflage
 
-## Character to keep
-1. **A white ground** with dark grey (about `#333333`) type and hairlines. The bands are red (about `#FF0033`), yellow (about `#FFCC00`) and violet (about `#6666CC`).
-2. **The header is a ruled strip.** "Berlin-Layout" is large but light (a thin weight) on the left, over about 70 % of the width. "BERLIN" is the same size in bold caps on the right, after a vertical hairline. A horizontal hairline closes the strip, and "2. Auflage" is tiny above it at the left.
-3. **Three groups of parallel stripes,** one colour per group. The stripes rise at 45°, and each group is cut off by vertical edges that are column lines, so each group fills one column like a stack of parallelograms. The groups are shifted in height and overlap their neighbours (yellow crosses red and violet).
-4. **A lot of white.** The pattern sits below the header inside the type area and does not bleed.
+## Colours
+Paper `#FFFFFF`, ink `#333333`.
+
+## Picture fields
+- Three tall picture fields, each one column wide, in three adjacent columns below the header.
+- They are shifted in height against each other in whole rows or lines, and all stay inside the type area (no bleed).
+
+## Typographic character
+1. **The header is a ruled strip.** "Berlin-Layout" is large but light (a thin weight) on the left, over about 70 % of the width. "BERLIN" is the same size in bold caps on the right, after a vertical hairline.
+2. **A horizontal hairline closes the strip,** and "2. Auflage" is tiny above it at the left.
+3. **The contrast is in weight, not size:** light against bold at the same size.
+4. **A lot of white.** The header and the pictures do not fill the poster.
 
 ## Room to move
-- The number of stripes per group (5–8), the stripe thickness and step (from the module), the column widths and the vertical shift between groups.
+- The header's height, where the vertical hairline sits (on a grid line), the picture heights and shifts.
 
 ## Avoid
-- A heavy title: the light against bold contrast is the point.
-- A coloured background; rotated text; stripes with irregular gaps or ends that are not on column lines.
+- A heavy title; different sizes for the title and "BERLIN"; rules that are not on grid lines.
 
 ## Reviewer looks at
-The weight contrast in the header, the precision of the hairlines, and the order in the band construction.
+The weight contrast in the header, the precision of the hairlines, and the restraint of the whole sheet.

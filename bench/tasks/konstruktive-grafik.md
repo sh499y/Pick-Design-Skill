@@ -6,13 +6,13 @@ year: 1958
 kind: exhibition poster
 reference: https://swissincss.com/
 difficulty: 1
-stresses: [heavy line elements on the grid, bleed, interlacing, text band]
+stresses: [text band, three type sizes, separate name column, bleeding picture fields]
 ---
 
 # Konstruktive Grafik (Hans Neuburg, 1958)
 
 ## Brief
-An exhibition of constructive graphic design by three Zürich designers at the Kunstgewerbemuseum. The poster demonstrates its own subject: a few heavy square outlines in black and white cross a yellow field, and the information sits in one disciplined band.
+An exhibition of constructive graphic design by three Zürich designers at the Kunstgewerbemuseum. All the information sits in one disciplined horizontal band a little above the middle. Pictures enter from the edges above and below the band.
 
 ## Content
 Use all of it, exactly as written.
@@ -26,22 +26,29 @@ Use all of it, exactly as written.
 - **Dates:** 8. März bis 6. April 1958
 - **Exhibitors** (one list): Arbeiten / von / Richard P. Lohse / Hans Neuburg / Carlos L. Vivarelli
 
-## Character to keep
-1. **The figure is made only of thick square outlines.** The squares are so large that only parts of them show: heavy straight bars and L-shaped corners entering from the edges. The stroke is about a twentieth of the poster width. Some are black and some are white. They overlap and interlace (black over white in one place, under it in another).
-2. **One saturated yellow ground** (about `#E3C205`), with only black and white on it.
-3. **One horizontal text band** a little above the middle, which the bars cross or stop at. There are three sizes: a large bold title; the venue and the exhibitor names in one medium bold size; and the hours and dates small.
-4. **Exhibitors in their own column** on the same band, separate from the venue and hours, set as "Arbeiten / von", then the three names.
+## Colours
+Paper `#E3C205`, ink `#000000`.
+
+## Picture fields
+- Three picture fields, each a whole number of fields in size.
+- One narrow, tall field comes down from the top edge (bleeding) and stops at the top of the text band.
+- Two fields sit below the band. One bleeds off the right edge, and one bleeds off the left and bottom edges.
+- No picture overlaps the text band.
+
+## Typographic character
+1. **One horizontal text band** a little above the middle holds all the text.
+2. **Three sizes:** a large bold title; the venue and the exhibitor names in one medium bold size; and the hours and dates small.
+3. **The exhibitors have their own column** on the same band, separate from the venue and hours, set as "Arbeiten / von", then the three names.
+4. **The hours sit beside the venue,** not under it, so the band reads as a row of columns.
 5. Flush left, ragged right, one grotesque family. The venue may break as "Kunstgewerbe / museum / Zürich".
 
 ## Room to move
-- Number of frames (3–5), their positions and which edges they bleed through.
-- The exact height of the band; which side the exhibitor column is on.
-- Stroke width, as long as it comes from the grid (a multiple of the line module or the column gutter), and the bars' edges sit on column or row lines.
+- Which side the exhibitor column is on; the exact height of the band.
+- The sizes and positions of the three picture fields, within the rules above.
 
 ## Avoid
-- Thin outlines: the character is in the weight.
-- Filled squares, extra colours, tints.
-- Putting text inside a frame as if it were a box; centring the band.
+- Centring the band, or splitting the text into several bands.
+- A fourth type size, or a title that is not clearly the largest element of the text.
 
 ## Reviewer looks at
-The weight and rhythm of the frames; whether the text band reads as part of the construction; whether the overlaps feel deliberate.
+Whether the band reads as one structure of columns, the clarity of the three sizes, and whether the pictures and the band share the same grid lines.

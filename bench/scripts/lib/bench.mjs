@@ -8,7 +8,7 @@ export const TASKS_DIR = path.join(BENCH, "tasks");
 export const RUNS_DIR = path.join(BENCH, "runs");
 export const REFS_DIR = path.join(BENCH, "references");
 export const TOOLS = ["penpot", "figma"];
-export const CRITERIA = ["character", "hierarchy", "grid", "typography", "colour", "composition", "craft", "overall"];
+export const CRITERIA = ["character", "hierarchy", "grid", "typography", "pictures", "composition", "craft", "overall"];
 export const DISTANCES = ["too-close", "right", "too-far"];
 export const VERDICTS = ["keep", "iterate", "fail"];
 

@@ -6,13 +6,13 @@ year: 1974
 kind: annual report cover (set as a poster)
 reference: https://swissincss.com/cbc-annual-report.html
 difficulty: 2
-stresses: [one module cut by a grid, symmetric figure on an asymmetric text grid, colour steps]
+stresses: [text blocks on irregular column starts, symmetric field block on an asymmetric text grid]
 ---
 
 # CBC Annual Report (Burton Kramer, 1974)
 
 ## Brief
-The cover of the bilingual CBC / Radio-Canada annual report for 1974–1975. Three short text blocks stand across the top. Below them, a large symmetric rosette is built from one module: circle and ring segments cut by a grid of navy gutters, in warm tones from orange to deep red. It is a version of Kramer's CBC "exploding C" mark.
+The cover of the bilingual CBC / Radio-Canada annual report for 1974–1975. Three short text blocks stand across the top at unequal intervals. Below them, a large square block of equal pictures sits symmetrically on the vertical axis.
 
 ## Content
 Use all of it, exactly as written, as three stacked blocks.
@@ -21,19 +21,24 @@ Use all of it, exactly as written, as three stacked blocks.
 - **Block 2:** Canadian / Broadcasting / Corporation
 - **Block 3:** Société / Radio- / Canada
 
-## Character to keep
-1. **A deep navy ground** (about `#02065D`) with white text. The rings run in a warm sequence: `#FF9A04`, `#FE4612`, `#F72F1F`, `#E2100F`.
-2. **Three text blocks in one regular, medium size** across the top, starting on different columns of a fine grid (in the original at about 1/6, 1/2 and 3/4 of the width), so the spacing is not equal.
-3. **One module, one grid.** The rosette sits on a square grid of cells separated by navy gutters. Each cell holds a piece of the same circle geometry: quarter circles, half rings, ring segments with the same hole ratio. The centre is a full ring with a thin horizontal slit running out to the right edge of the figure.
-4. **Symmetric about the vertical axis,** with colour stepping from orange at the outside to red towards the centre (3–4 tones).
-5. **The gutters are the only drawing:** no outlines, no gradients.
+## Colours
+Paper `#02065D`, ink `#FFFFFF`.
+
+## Picture fields
+- A square block of equal picture fields (for example 5 × 5 or 6 × 6) below the text, separated by the grid's gutters.
+- The block is symmetric about the vertical centre of the sheet.
+
+## Typographic character
+1. **Three text blocks in one regular, medium size** across the top, each three lines.
+2. **The blocks start on different columns of a fine grid,** in the original at about 1/6, 1/2 and 3/4 of the width, so the intervals are unequal.
+3. **All three blocks share the same first line,** and the text is regular weight, flush left.
 
 ## Room to move
-- The number of cells (for example 5 × 5 or 6 × 6), which segment each cell holds, the number of colour steps, and the figure's height.
+- The number of fields in the block, its height, and which columns the text blocks start on (unequal intervals).
 
 ## Avoid
-- Pieces off the grid, uneven gutters, or segments from circles of different sizes.
-- Cool colours in the pattern; bold or large text; text centred on the axis.
+- Bold or large text; text centred on the axis; equal intervals between the blocks.
+- A block that is not symmetric, or fields of different sizes.
 
 ## Reviewer looks at
-Whether one module and one grid really generate the figure (components or a clear construction in the file), the colour steps, and the tension between the asymmetric text and the symmetric figure.
+The tension between the asymmetric text and the symmetric block, and whether a fine grid serves both.

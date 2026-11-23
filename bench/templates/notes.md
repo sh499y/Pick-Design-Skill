@@ -8,8 +8,8 @@ Run `{{run}}`. Written by the agent that made the poster.
 - Board name / file link:
 - Grid adaptations (anything the preset did not cover: bleed, rotation, extra rows):
 
-## How the character was translated
-<!-- One line per "Character to keep" point of the brief: what you did and where. -->
+## How the brief was translated
+<!-- One line per "Typographic character" point and per picture field: what you did and where. -->
 
 ## Deviations from the grid
 <!-- Every shape that is off the grid on purpose, and why. Expected audit errors go here. -->

@@ -13,7 +13,13 @@ const lineHeightPx = (lh, size) => {
   return lh.unit === "PIXELS" ? lh.value : (lh.value / 100) * size;
 };
 
-const shapes = $fig.query("*", board).toArray().map((n) => {
+// An instance counts as one shape: its children are the component's internals.
+const insideInstance = (n) => {
+  for (let p = n.parent; p && p.id !== board.id; p = p.parent) if (p.type === "INSTANCE") return true;
+  return false;
+};
+
+const shapes = $fig.query("*", board).toArray().filter((n) => !insideInstance(n)).map((n) => {
   const box = n.absoluteBoundingBox ?? { x: origin.x, y: origin.y, width: 0, height: 0 };
   const item = {
     name: n.name,

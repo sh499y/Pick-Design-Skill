@@ -6,13 +6,13 @@ year: 1975
 kind: exhibition poster
 reference: https://swissincss.com/akari.html
 difficulty: 2
-stresses: [gradients in the tool, central-axis split, small time table]
+stresses: [centre-axis split, right-aligned title on a column end, small time table]
 ---
 
 # Akari (Kunstgewerbemuseum Zürich, 1975)
 
 ## Brief
-An exhibition of Japanese lamps (Akari) for the museum's 100th anniversary. The listing on swissincss credits Müller-Brockmann, 1958, but the content is dated 1975. A wide glowing ring made of concentric bands, which fade diagonally from warm red through cream to green, floats on deep violet like a lit paper lantern. A flattened echo of the ring, seen in perspective, lies below it. The text runs in one band between the ring and its echo.
+An exhibition of Japanese lamps (Akari) for the museum's 100th anniversary. The listing on swissincss credits Müller-Brockmann, 1958, but the content is dated 1975. A large picture fills the upper half and a flat, wide picture lies in the lower part. The text runs in one band between them, split along the vertical axis.
 
 ## Content
 Use all of it, exactly as written.
@@ -21,20 +21,25 @@ Use all of it, exactly as written.
 - **Right of the axis:** Lampen aus Japan / Moderne und traditionelle Lampen / Entwürfe für den internationalen Wettbewerb / der Yamagiwa Art Foundation
 - **Hours (table, day and time):** Dienstag, Donnerstag, Freitag, 10–12, 14–18 Uhr / Mittwoch, 10–12, 14–21 Uhr / Samstag, Sonntag, 10–12, 14–17 Uhr / Montag, geschlossen
 
-## Character to keep
-1. **A deep violet ground** (about `#443860`) with cream text (about `#E5DCCD`).
-2. **A wide ring with an open violet centre,** built from 6–10 concentric bands stepping evenly in radius. Each band has a diagonal (135°) gradient from red or orange (`#AB232D`, `#D1301C`, `#C56211`) through cream to green (`#548067`, `#639578`, `#98B295`), and the hues alternate band by band so the ring glows. It is almost as wide as the poster and fills the upper half.
-3. **A flattened echo** of the ring (the same bands as a wide ellipse) in the lower part, like light on a table.
-4. **One text band between the ring and its echo, split at the centre axis.** On the left are the museum lines (small) and the large title "akari", which ends at the axis. On the right are the description and the hours table, starting at the axis.
-5. **Only two sizes:** the title, and small text for everything else. The hours form a clean two-column table.
+## Colours
+Paper `#443860`, ink `#E5DCCD`.
+
+## Picture fields
+- One large square picture field, about the width of the type area, in the upper half.
+- One wide, flat picture field of the same width in the lower part, about a quarter of the square's height. It may bleed off the bottom edge.
+
+## Typographic character
+1. **One text band between the two pictures, split at the axis.** The axis is a grid line (a column end or a gutter).
+2. **On the left:** the museum lines are small and flush left, and the large title "akari" ends exactly at the axis.
+3. **On the right:** the description and the hours table are small and start at the axis.
+4. **Only two sizes:** the title, and small text for everything else.
+5. **The hours form a clean two-column table,** with the days in one column and the times on a common tab.
 
 ## Room to move
-- The number of bands, the gradient stops, and whether the echo is an ellipse or a second, smaller ring.
-- The ring's size and the band's exact height.
+- The band's exact height; which grid line is the axis; whether the hours sit under or beside the description.
 
 ## Avoid
-- A filled disc or a flat single-colour ring, which loses the glow.
-- Centred text, or symmetric text on both sides; more than two sizes.
+- Centred text, or symmetric text on both sides; more than two sizes; a table without a common tab.
 
 ## Reviewer looks at
-The glow (the gradient quality in the tool), the sharpness of the axis split, and the table's alignment.
+The sharpness of the axis split, whether the title really ends on the grid line, and the table's alignment.

@@ -5,7 +5,7 @@ character:
 hierarchy:
 grid:
 typography:
-colour:
+pictures:
 composition:
 craft:
 overall:

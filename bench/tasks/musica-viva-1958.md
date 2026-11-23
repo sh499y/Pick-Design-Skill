@@ -6,13 +6,13 @@ year: 1958
 kind: concert poster
 reference: https://swissincss.com/musica-viva-1958.html
 difficulty: 1
-stresses: [three-column text, scale progression, restraint]
+stresses: [three-column text foot, picture sizes in a progression, restraint]
 ---
 
 # Musica Viva (Josef Müller-Brockmann, 1958)
 
 ## Brief
-A "musica viva" concert of new music at the Tonhalle. A few black discs in a steep descending scale float over a pale ground, and all the information sits in three equal columns at the foot. The image is the loudest element, not the title.
+A "musica viva" concert of new music at the Tonhalle. Pictures of steeply different sizes fill the upper part, and all the information sits in three equal columns at the foot.
 
 ## Content
 Use all of it, in lowercase, exactly as written, in these three groups.
@@ -21,20 +21,24 @@ Use all of it, in lowercase, exactly as written, in these three groups.
 - **Group 2:** schweizerische erstaufführungen / andré jolivet / cinq danses rituelles / ernst krenek / zweites klavierkonzert / luigi nono / «y su sangre ya viene cantando» / musik für flöte und kleines orchester / bernd alois zimmermann / sinfonie in einem satz
 - **Group 3:** **musica viva** (title) / karten fr. 1.–, 2.– und 3.– / vorverkauf tonhallekasse, hug / jecklin, kuoni / genossenschaftsbuchhandlung
 
-## Character to keep
-1. **Pale warm grey ground** (about `#E8E9E2`) and solid black discs (about `#151515`), plus one pale transparent teal disc (teal at about 20 %) behind the small ones. No other colour.
-2. **Discs in a steep size progression,** roughly 1 : 2.4 : 6 : 18. The largest is enormous and cropped by the top and side edges, and the smallest is tiny. They overlap or nearly touch, like notes or planets.
-3. **Three equal text columns at the foot,** in one small bold size, lowercase, flush left.
-4. **The title "musica viva" heads the third column,** clearly larger than the text (about three times) but small against the discs. The scale drama lives in the discs.
+## Colours
+Paper `#E8E9E2`, ink `#151515`.
+
+## Picture fields
+- Three or four square picture fields above the text, in a steep size progression (for example 1 × 1, 2 × 2 and 4 × 4 fields).
+- The largest one bleeds off the top and right edges. The smaller ones step down towards the text.
+- None of them covers the text columns.
+
+## Typographic character
+1. **Three equal text columns at the foot,** in one small bold size, lowercase, flush left, starting on the same line.
+2. **The title "musica viva" heads the third column,** clearly larger than the text (about three times) but small against the pictures.
+3. **The price and sales lines in column 3 hang from the foot,** so their last line shares the baseline of the other columns' last lines.
 
 ## Room to move
-- Number of discs (3–6), as long as the sizes follow one progression; whether the teal disc stays.
-- Positions; whether the giant disc bleeds at the top or the side.
-- Where in the foot band each column starts, on the grid.
+- The number of pictures and the progression, the exact positions within the rules above, and the height of the foot band.
 
 ## Avoid
-- A title that competes with the discs; outlined circles; strong colour; centred columns.
-- Discs of similar size, which kill the progression.
+- A title that competes with the pictures; centred columns; picture sizes that are close to each other.
 
 ## Reviewer looks at
-The drama of the scale, the calm of the text, and whether the three columns and their line spacing sit on the grid.
+The calm of the three columns, the common start and end lines, and whether the picture sizes come from whole fields.

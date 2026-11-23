@@ -42,7 +42,7 @@ test("every task brief has the required front matter and sections", () => {
     for (const k of ["id", "title", "designer", "year", "reference", "difficulty"]) assert.ok(t[k], `${t.id}: ${k}`);
     assert.equal(path.basename(t.file, ".md"), t.id);
     const text = fs.readFileSync(t.file, "utf8");
-    for (const h of ["## Brief", "## Content", "## Character to keep", "## Room to move", "## Avoid", "## Reviewer looks at"]) {
+    for (const h of ["## Brief", "## Content", "## Colours", "## Picture fields", "## Typographic character", "## Room to move", "## Avoid", "## Reviewer looks at"]) {
       assert.ok(text.includes(h), `${t.id}: ${h}`);
     }
   }

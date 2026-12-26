@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Kammerorchester Basel — 3. Abonnementskonzert</title>
+  <style>
+    /*
+     * Swiss modular poster grid (Müller-Brockmann 20-field 4x5 architecture, scan pp. 68–71)
+     * Board: 794 x 1123 px (A4 portrait @ 96 dpi)
+     * Base line module: M = 24px
+     * Asymmetric margins: top 72px (3M), right 66px, bottom 121px, left 44px (left:right = 0.40:0.60)
+     * Columns: 4 x 156px, column-gap 20px -> type area width 684px
+     * Rows: 5 fields, pitch 8M (192px), gutter 1M (24px), optical trim 6px -> row 162px, row-gap 30px
+     * Type scale (strictly 3 nested sizes on M = 24px, 1 family, 2 weights):
+     *   Display: 42px / 48px (2M)
+     *   Body:    18px / 24px (1M)
+     *   Caption: 13px / 16px (3 lines = 2M)
+     */
+    :root {
+      --paper: #F2EFE8;
+      --ink: #111111;
+      --accent: #1F4FA0;
+      --picture: #A0A0A0;
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --weight-regular: 400;
+      --weight-bold: 700;
+
+      --line-module: 24px;
+      --trim: 6px;
+
+      --size-display: 42px;
+      --lh-display: 48px;
+
+      --size-body: 18px;
+      --lh-body: 24px;
+
+      --size-caption: 13px;
+      --lh-caption: 16px;
+
+      --col-width: 156px;
+      --col-gap: 20px;
+      --row-track: 162px;
+      --row-gap: 30px;
+
+      --margin-top: 72px;
+      --margin-right: 66px;
+      --margin-bottom: 121px;
+      --margin-left: 44px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 794px;
+      height: 1123px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--size-body);
+      line-height: var(--lh-body);
+      font-weight: var(--weight-regular);
+      letter-spacing: normal;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    h1, p, ul, li, figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .poster {
+      width: 794px;
+      height: 1123px;
+      padding: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+      position: relative;
+    }
+
+    .grid-20 {
+      display: grid;
+      width: 684px;
+      height: 930px;
+      grid-template-columns: repeat(4, var(--col-width));
+      grid-template-rows: repeat(5, var(--row-track));
+      column-gap: var(--col-gap);
+      row-gap: var(--row-gap);
+    }
+
+    .field-text {
+      text-box: trim-both cap alphabetic;
+    }
+
+    /* Row 1, Column 1: Series label */
+    .series-block {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      align-self: start;
+    }
+
+    .series {
+      font-size: var(--size-caption);
+      line-height: var(--lh-caption);
+      font-weight: var(--weight-bold);
+      color: var(--accent);
+    }
+
+    /* Row 1, Columns 2–4: Orchestra title */
+    .title-block {
+      grid-column: 2 / 5;
+      grid-row: 1 / 2;
+      align-self: start;
+    }
+
+    .orchestra {
+      font-size: var(--size-display);
+      line-height: var(--lh-display);
+      font-weight: var(--weight-bold);
+      color: var(--ink);
+      max-width: 390px;
+    }
+
+    /* Row 2, Column 1: Date, time, venue (Row 3 Col 1 stays active white space) */
+    .meta-block {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      align-self: start;
+      font-size: var(--size-caption);
+      line-height: var(--lh-caption);
+      font-weight: var(--weight-regular);
+      color: var(--ink);
+    }
+
+    .venue {
+      margin-top: var(--line-module);
+    }
+
+    /* Rows 2–3, Columns 2–4 + right bleed: Picture field "Bild" */
+    .picture-field {
+      grid-column: 2 / 5;
+      grid-row: 2 / 4;
+      margin-right: calc(-1 * var(--margin-right));
+      background: var(--picture);
+    }
+
+    /* Row 4, Columns 1–4: Programme list bridging Column 1 and the Column 2 spine */
+    .programme-block {
+      grid-column: 1 / 5;
+      grid-row: 4 / 5;
+      align-self: start;
+    }
+
+    .programme-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--line-module);
+    }
+
+    .programme-item {
+      display: grid;
+      grid-template-columns: var(--col-width) var(--col-gap) 508px;
+      align-items: baseline;
+      font-size: var(--size-body);
+      line-height: var(--lh-body);
+    }
+
+    .composer {
+      font-weight: var(--weight-bold);
+      color: var(--accent);
+    }
+
+    .dot {
+      font-weight: var(--weight-bold);
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .work {
+      font-weight: var(--weight-regular);
+      color: var(--ink);
+    }
+
+    /* Row 5, Columns 2–4: Performers & Ticket box office (Col 1 stays active white space) */
+    .artists-tickets-block {
+      grid-column: 2 / 5;
+      grid-row: 5 / 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .artists {
+      font-size: var(--size-body);
+      line-height: var(--lh-body);
+      color: var(--ink);
+    }
+
+    .artist-name {
+      font-weight: var(--weight-bold);
+    }
+
+    .tickets {
+      margin-top: calc(4 * var(--line-module));
+      font-size: var(--size-caption);
+      line-height: var(--lh-caption);
+      font-weight: var(--weight-regular);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="grid-20">
+      <div class="series-block field-text">
+        <p class="series">3. Abonnementskonzert</p>
+      </div>
+
+      <header class="title-block field-text">
+        <h1 class="orchestra">Kammerorchester Basel</h1>
+      </header>
+
+      <div class="meta-block field-text">
+        <p class="datetime">Donnerstag, 12. März, 20.00 Uhr</p>
+        <p class="venue">Stadtcasino Basel, Musiksaal</p>
+      </div>
+
+      <div id="bild" class="picture-field" role="img" aria-label="Bild" data-name="Bild"></div>
+
+      <section class="programme-block" aria-label="Programm">
+        <ul class="programme-list">
+          <li class="programme-item field-text"><span class="composer">Igor Strawinsky</span> <span class="dot">·</span> <span class="work">Concerto in D für Streichorchester</span></li>
+          <li class="programme-item field-text"><span class="composer">Béla Bartók</span> <span class="dot">·</span> <span class="work">Violinkonzert Nr. 2</span></li>
+          <li class="programme-item field-text"><span class="composer">Joseph Haydn</span> <span class="dot">·</span> <span class="work">Sinfonie Nr. 104 D-Dur</span></li>
+        </ul>
+      </section>
+
+      <footer class="artists-tickets-block">
+        <div class="artists field-text">
+          <p>Leitung: <span class="artist-name">Heinz Holliger</span></p>
+          <p>Solistin: <span class="artist-name">Patricia Kopatchinskaja</span>, Violine</p>
+        </div>
+        <p class="tickets field-text">Vorverkauf: Bider &amp; Tanner, Aeschenvorstadt 2, Telefon 061 206 99 96</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

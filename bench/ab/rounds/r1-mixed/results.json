@@ -1,0 +1,245 @@
+{
+  "round": "r1",
+  "baseline": "A-variant: skills at aad19e5, no Ruder",
+  "treatment": "B-variant: skills with ruder-typography",
+  "judge": "blind, labels shuffled per task",
+  "preferences": {
+    "baseline": 6,
+    "ruder": 0,
+    "tie": 0
+  },
+  "mean_overall": {
+    "baseline": 4.0,
+    "ruder": 3.0
+  },
+  "mean_by_criterion": {
+    "brief": {
+      "baseline": 3.83,
+      "ruder": 3.83,
+      "delta": 0.0
+    },
+    "hierarchy": {
+      "baseline": 3.83,
+      "ruder": 3.67,
+      "delta": -0.16
+    },
+    "grid": {
+      "baseline": 3.83,
+      "ruder": 3.0,
+      "delta": -0.83
+    },
+    "typography": {
+      "baseline": 4.0,
+      "ruder": 3.0,
+      "delta": -1.0
+    },
+    "contrast": {
+      "baseline": 4.0,
+      "ruder": 3.67,
+      "delta": -0.33
+    },
+    "whitespace": {
+      "baseline": 3.67,
+      "ruder": 3.33,
+      "delta": -0.34
+    },
+    "composition": {
+      "baseline": 3.83,
+      "ruder": 3.17,
+      "delta": -0.66
+    },
+    "overall": {
+      "baseline": 4.0,
+      "ruder": 3.0,
+      "delta": -1.0
+    }
+  },
+  "tasks": [
+    {
+      "task": "konstruktive-grafik",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 4,
+        "overall": 3
+      },
+      "reason": "B states the brief more literally: the band is a clear row of columns and the reading order is immediate. A is the stronger poster, with a larger title, unbroken hours, shared picture and column edges, and more active yellow. Those layout and type decisions make A the overall preference.",
+      "blind_preference": "A",
+      "mapping": {
+        "A": "A-variant",
+        "B": "B-variant",
+        "swapped": false
+      }
+    },
+    {
+      "task": "akari",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 3,
+        "hierarchy": 4,
+        "grid": 3,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 3,
+        "hierarchy": 3,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 3,
+        "whitespace": 4,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "Both posters keep the brief's content, two-size system, axis split and tabbed hours, and both let 'akari' stop short of the axis. A wins overall because the bold title, tighter small text and stronger weight contrast make the hierarchy and poster voice clearer. B is tighter in the band and has the better compact table, but the light title weakens the sheet.",
+      "blind_preference": "A",
+      "mapping": {
+        "A": "A-variant",
+        "B": "B-variant",
+        "swapped": false
+      }
+    },
+    {
+      "task": "jazz-and-pop",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "Both posters keep the brief\u2019s single size, ruled module, shared hour tabs and list-to-picture width. B sets the type larger so the list fills the measure, and the accent title reads more strongly. A is the better poster: its rules, baselines and list-to-picture gap stay on one module, the last line stays inside the rules, and the centred margins keep the page calm and resolved.",
+      "blind_preference": "A",
+      "mapping": {
+        "A": "A-variant",
+        "B": "B-variant",
+        "swapped": false
+      }
+    },
+    {
+      "task": "open-concert",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 3,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "A ties picture and type into one two-column structure, with a tabular programme, stronger contrast, and shaped white space. B is complete and easy to read top to bottom, but the lower half is a tight stack beside leftover space, and the programme lacks list alignment. A is the stronger concert poster.",
+      "blind_preference": "A",
+      "mapping": {
+        "A": "A-variant",
+        "B": "B-variant",
+        "swapped": false
+      }
+    },
+    {
+      "task": "open-lecture-series",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 3,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "B builds a clearer lecture poster: a shared column grid, a ruled table with bold topics, and a footer that closes the page. A has the stronger title-to-text size contrast, but the list and practical details collapse into one small block above a large unused bottom. B\u2019s weaker spots are the 3 px top rule, the indented footer, and the venue break after a slash; they do not outweigh the better hierarchy, grid, and table.",
+      "blind_preference": "B",
+      "mapping": {
+        "A": "B-variant",
+        "B": "A-variant",
+        "swapped": true
+      }
+    },
+    {
+      "task": "open-article-page",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 3,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "B is the better reading page: the body measure sits near sixty characters, the type is larger, and the two columns share one width. A keeps stricter hierarchy, quieter captions, and a verbatim pull quote, but its ~50-character column and picture-heavy imbalance weaken the long-read brief. Preference goes to B on readability and grid, despite the quote spacing, body-sized footer, and tighter caption gaps.",
+      "blind_preference": "B",
+      "mapping": {
+        "A": "B-variant",
+        "B": "A-variant",
+        "swapped": true
+      }
+    }
+  ]
+}

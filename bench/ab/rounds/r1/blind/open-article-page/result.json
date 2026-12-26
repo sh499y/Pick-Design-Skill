@@ -1,0 +1,30 @@
+{
+  "task": "open-article-page",
+  "scores": {
+    "A": { "brief": 4, "hierarchy": 3, "grid": 3, "typography": 3, "contrast": 3, "whitespace": 3, "composition": 3, "overall": 3 },
+    "B": { "brief": 4, "hierarchy": 4, "grid": 4, "typography": 4, "contrast": 4, "whitespace": 4, "composition": 4, "overall": 4 }
+  },
+  "winner": { "brief": "B", "hierarchy": "B", "grid": "B", "typography": "B", "contrast": "B", "whitespace": "B", "composition": "B", "overall": "B" },
+  "preference": "B",
+  "observations": {
+    "A": [
+      "All brief content is present and verbatim: kicker, headline, standfirst, byline, six paragraphs, two grey fields with captions, pull quote, and footer. Two-column magazine layout; no cards, shadows, or rounded corners.",
+      "Header stack is clear (Essay, headline, standfirst, byline), but the standfirst is set with very loose leading: the two lines sit almost a full extra line apart.",
+      "Body measure is short, about 48–54 characters per line, on a ~16 px size with 28 px baseline skip. The grey is reasonably even, but the column is narrower than a comfortable long-read measure.",
+      "Left column breaks into three blocks aligned to picture 1, the quote, and picture 2. After paragraph 2 the text stops while the first picture continues, leaving a large empty hole in the text column.",
+      "Pull quote is roman, ~32 px, nearly a second headline; it outweighs the standfirst and competes with the title.",
+      "Captions are small grey and left-aligned to the pictures. Footer is ~11–12 px grey, far below the last paragraph, then ~534 px of empty page remains in the 2200 px frame.",
+      "Pictures share edges (706×392, left 586, right 1291). Left margin 96 px, right margin 148 px. Body and pictures start on nearly the same line."
+    ],
+    "B": [
+      "All brief content is present and verbatim, including both captions, the pull quote, and the footer. Two-column layout; one sans family plus italic; red accent used only on the kicker.",
+      "Hierarchy steps cleanly: red kicker, large bold headline, tighter standfirst, byline, body, then a modest italic quote. Reading order is obvious with few extra devices.",
+      "Body is larger (~18–19 px) with 32 px leading and a longer measure, about 54–62 characters. Paragraph spacing is regular. The text grey is even and readable.",
+      "Standfirst leading is tight and related to the body, unlike A’s open standfirst. Header, body, and footer share the same left edge (~72 px).",
+      "Pictures are 560×512, aligned on both edges (left 664, right 1223). Captions sit under the fields, left-aligned to the picture edge, in a smaller grey.",
+      "Italic pull quote is only slightly larger than body and sits between caption 1 and picture 2, aligned to the picture column. It reads as a pause rather than a second title.",
+      "Footer is body-sized and darker than A’s, placed after the second picture. Remaining issues: right margin (~216 px) is much wider than the left, and the left column empties beside the lower half of the tall second picture."
+    ]
+  },
+  "reason": "Both pages carry the full brief in a two-column magazine layout, but B sets a longer, more readable body, a tighter standfirst, and a quieter italic quote, so the hierarchy and text colour hold. A’s short measure, double-spaced standfirst, oversized roman quote, and empty hole beside the first picture leave the page looser and less resolved. B is the clearer long-read."
+}

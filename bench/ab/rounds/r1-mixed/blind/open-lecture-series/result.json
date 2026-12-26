@@ -1,0 +1,26 @@
+{
+  "task": "open-lecture-series",
+  "scores": {
+    "A": { "brief": 4, "hierarchy": 3, "grid": 3, "typography": 3, "contrast": 4, "whitespace": 3, "composition": 3, "overall": 3 },
+    "B": { "brief": 4, "hierarchy": 4, "grid": 4, "typography": 4, "contrast": 4, "whitespace": 4, "composition": 4, "overall": 4 }
+  },
+  "winner": { "brief": "B", "hierarchy": "B", "grid": "B", "typography": "B", "contrast": "A", "whitespace": "B", "composition": "B", "overall": "B" },
+  "preference": "B",
+  "observations": {
+    "A": [
+      "All brief copy is present and verbatim, including the five lecture lines with middots; one sans family, black ink, one red accent; layout is left-aligned and avoids the invitation-card, decoration, and mixed-family traps.",
+      "Title cap height is about 77 px; the red subtitle is about 26 px; the list and practical lines drop to about 12–15 px. Reading order is title, subtitle, then a single small block, but time, venue, and admission share the list’s size and weight, so the third step is weak.",
+      "The lecture lines do form a tabbed table: dates start near x=51–52, first middots at x=169–171, speakers at x=190–191, second middots at x=309–311, topics at x=331. Title left edges sit at x=56–59, so the page left is only loosely shared.",
+      "A gap of about 293 px separates the subtitle from the list, then about 238 px of empty paper remains below ‘Eintritt frei’. The middle field is open, but the list is not locked to a bottom margin, so the lower white reads as leftover.",
+      "Title setting is compact and heavy, with tight leading between ‘Form und’ and ‘Gegenform’. The list rag is even and the middots sit on one vertical. Practical details are stacked as three same-size lines with slightly larger gaps, without rules or a second weight."
+    ],
+    "B": [
+      "All brief copy is present; lecture fields are set as columns rather than middot lines. One sans family, black and white, one red accent; the stepped title is asymmetric and avoids centred invitation-card layout.",
+      "Hierarchy runs title, red subtitle, ruled lecture table with bold topics, then a footer. Dates and speakers stay regular; topics are bold. In the footer, ‘jeweils 19.30 Uhr’ is bold while ‘Eintritt frei’ and the venue stay regular.",
+      "A clear column grid: table left x=51, speakers x=221–222, topics x=393, rules from x=51 to x=717. ‘Gegenform’, the subtitle, and the footer all start on the speaker axis near x=221. The footer does not use the table’s left margin, and the top rule is 3 px while the other rules are 1 px.",
+      "Row rhythm is consistent: about 18 px from rule to text and 19 px from text to the next rule, except the first row is 1 px tighter. The longest topic, ‘Rhythmus und Wiederholung’, ends near x=615, leaving about 102 px before the rule ends.",
+      "The venue wraps as ‘Schule für Gestaltung / Aula /’ then ‘Vogelsangstrasse 15’, leaving a slash at the line end. White space is divided into title field, table, and footer; the offset title opens a real counterform under ‘Form und’."
+    ]
+  },
+  "reason": "B builds a clearer lecture poster: a shared column grid, a ruled table with bold topics, and a footer that closes the page. A has the stronger title-to-text size contrast, but the list and practical details collapse into one small block above a large unused bottom. B’s weaker spots are the 3 px top rule, the indented footer, and the venue break after a slash; they do not outweigh the better hierarchy, grid, and table."
+}

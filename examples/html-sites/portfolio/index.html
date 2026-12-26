@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio prac na siatce ośmiu pól. Test HTML skilla website-css-tailwind.">
+  <title>Mira Ostrowska — portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <div class="page">
+    <header class="site-header">
+      <p class="site-name"><a href="./">Mira Ostrowska</a></p>
+      <nav aria-label="Główne">
+        <ul class="site-nav">
+          <li><a href="#prace" aria-current="page">Prace</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="grid-wrap">
+      <div class="grid-8" data-cols="2" data-rows="4">
+        <header class="field-2x1 field-text">
+          <h1 class="title-4">Obraz w polu</h1>
+          <p class="title-6">Fotografia i druk. Dwa rozmiary kadru, jeden podpis pod każdą pracą.</p>
+        </header>
+
+        <section class="field-1x1 field-text ragged" id="prace">
+          <h2 class="title-7">Zakres</h2>
+          <p class="measure">Wystawy, książki i plakaty. Kadr wypełnia pole. Przycinam zdjęcie, nie siatkę.</p>
+        </section>
+        <div class="field-1x1 field-empty" aria-hidden="true"></div>
+
+        <figure class="field-2x1 work">
+          <img src="img/hall.svg" alt="Hala z czerwonymi i jasnymi płaszczyznami na ciemnym tle" width="1200" height="700">
+          <figcaption class="caption">Hala północna, 2025. Dwa pola, jeden kadr.</figcaption>
+        </figure>
+
+        <figure class="field-1x1 work">
+          <a class="work-link" href="#kontakt"><img src="img/type.svg" alt="Litery Aa nad czerwoną linią" width="800" height="800" loading="lazy"></a>
+          <figcaption class="caption">Próba kroju, 2025.</figcaption>
+        </figure>
+        <figure class="field-1x1 work">
+          <a class="work-link" href="#kontakt"><img src="img/fold.svg" alt="Złożona płaszczyzna jasna i czerwona" width="800" height="800" loading="lazy"></a>
+          <figcaption class="caption">Składka plakatu, 2024.</figcaption>
+        </figure>
+
+        <figure class="field-1x1 work">
+          <a class="work-link" href="#kontakt"><img src="img/window.svg" alt="Okno podzielone na jasne i czerwone pola" width="800" height="800" loading="lazy"></a>
+          <figcaption class="caption">Okno pracowni, 2024.</figcaption>
+        </figure>
+        <figure class="field-1x1 work">
+          <a class="work-link" href="#kontakt"><img src="img/street.svg" alt="Ulica z czarnymi bryłami i jedną czerwoną" width="800" height="800" loading="lazy"></a>
+          <figcaption class="caption">Ulica po zmroku, 2023.</figcaption>
+        </figure>
+
+        <section class="field-1x1 field-text stack" id="kontakt" aria-labelledby="kontakt-title">
+          <h2 class="title-7" id="kontakt-title">Kontakt</h2>
+          <form action="#kontakt" method="get">
+            <label for="name">Imię</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="space-1"><label for="mail">E-mail</label></p>
+            <input id="mail" name="mail" type="email" autocomplete="email" required>
+            <p class="space-1"><label for="msg">Wiadomość</label></p>
+            <textarea id="msg" name="msg" rows="3" required></textarea>
+            <p class="space-1"><button type="submit">Wyślij</button></p>
+          </form>
+        </section>
+        <section class="field-1x1 field-text ragged">
+          <h2 class="title-7">Pracownia</h2>
+          <p class="measure">Kraków. Spotkania po umówieniu. Ta strona jest testem portfolio: mało rozmiarów zdjęć, podpisy w tej samej relacji do kadru, formularz z etykietami.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="caption">Mira Ostrowska · test HTML · siatka 8</p>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const grid = document.querySelector("[data-cols]");
+      const overlay = document.createElement("div");
+      overlay.className = grid.className + " grid-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      const n = Number(grid.dataset.cols) * Number(grid.dataset.rows);
+      for (let i = 0; i < n; i++) overlay.append(document.createElement("i"));
+      grid.parentElement.append(overlay);
+      const set = (on) => { root.classList.toggle("show-grid", on); localStorage.setItem("show-grid", on ? "1" : ""); };
+      set(new URLSearchParams(location.search).has("grid") || localStorage.getItem("show-grid") === "1");
+      addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "g" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea/i.test(e.target.tagName)) {
+          set(!root.classList.contains("show-grid"));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

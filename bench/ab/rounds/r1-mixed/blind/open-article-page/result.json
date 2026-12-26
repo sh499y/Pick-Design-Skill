@@ -1,0 +1,28 @@
+{
+  "task": "open-article-page",
+  "scores": {
+    "A": { "brief": 4, "hierarchy": 4, "grid": 3, "typography": 3, "contrast": 4, "whitespace": 4, "composition": 3, "overall": 3 },
+    "B": { "brief": 4, "hierarchy": 3, "grid": 4, "typography": 4, "contrast": 4, "whitespace": 3, "composition": 4, "overall": 4 }
+  },
+  "winner": { "brief": "A", "hierarchy": "A", "grid": "B", "typography": "B", "contrast": "A", "whitespace": "A", "composition": "B", "overall": "B" },
+  "preference": "B",
+  "observations": {
+    "A": [
+      "All brief content is present and verbatim, including the pull quote with a tight closing quotation mark. One sans family, no cards, shadows, or rounded corners.",
+      "Clear size steps: headline ink ~66 px, standfirst ~26, body ~17, pull quote ~34, captions and footer ~12. Kicker is bold black; hierarchy uses size and weight only.",
+      "Two-column body: text left edge ~97 px, pictures at x 586–1291 (706×392). Text measure is only about 48–56 characters, short of the brief’s 60–70 starting point; the picture column is much wider than the text column.",
+      "Body leading is 28 px on ~17 px ink; paragraph spacing equals one extra line. Grey of the text is even, rag is moderate, no first-line indents.",
+      "Captions sit 31 px under each picture, left-aligned 2 px in from the picture edge, and stay quieter than the body. Pull quote has generous air between Fig. 1 and Fig. 2.",
+      "Left column ends well above Fig. 2, leaving a hole beside the second picture; footer sits under that gap. Gutter between text and pictures is tight (~33 px). Content ends around y 1665 on the 2200 px canvas."
+    ],
+    "B": [
+      "All required strings appear, but the pull quote has a visible space before the closing quotation mark (“visible. ”). Red kicker is the single accent; one family plus italic; avoid-list items are respected.",
+      "Headline is larger (~75 px ink) and the body is more readable (~19 px ink, 32 px leading). Standfirst leading is tight (32 px on ~26 px ink). Footer ink matches body size (~19 px), so the last line does not recede.",
+      "Columns are nearly equal: text measure about 56–63 characters, pictures 560×512 at x 664–1223. Left text edge ~73 px is consistent from kicker through footer. This is the stronger web grid.",
+      "Body grey is even and the measure is closer to 60–70. Captions are smaller than body (~14 px) and align with the pictures, but Fig. 1’s caption sits only ~11 px under the field, and Fig. 2’s ~21 px.",
+      "Italic pull quote is only a small step above body size (~23 vs ~19) and sits in a tighter slot between caption and Fig. 2. Tall pictures leave a large empty left field beside Fig. 2; the footer is isolated ~140 px below the last caption.",
+      "Header has more air before the body than A. Right margin is wide (216 px) against a 71 px left margin. Page fill runs further down the canvas than A."
+    ]
+  },
+  "reason": "B is the better reading page: the body measure sits near sixty characters, the type is larger, and the two columns share one width. A keeps stricter hierarchy, quieter captions, and a verbatim pull quote, but its ~50-character column and picture-heavy imbalance weaken the long-read brief. Preference goes to B on readability and grid, despite the quote spacing, body-sized footer, and tighter caption gaps."
+}

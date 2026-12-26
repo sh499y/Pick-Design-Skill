@@ -6,4 +6,6 @@ shapes*.json
 
 # Book text and scans (copyrighted, local only)
 grid_system/
-knowledge/cleaned/book-en.md
+sources/
+knowledge/cleaned/
+bench/references/

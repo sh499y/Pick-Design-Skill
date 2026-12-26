@@ -1,0 +1,81 @@
+{
+  "$schema_comment": "Machine-readable constants from Emil Ruder, Typographie / Typography. Scan pages are PDF pages; printed = scan - 1.",
+  "source": "sources/ruder-typography/ocr/raw.md",
+  "cleaned_extract": "knowledge/cleaned/ruder-typography-en.md",
+  "book": "ruder-typography",
+  "measure": {
+    "letters_per_line_min": 50,
+    "letters_per_line_max": 60,
+    "letters_per_line_hard_max": 60,
+    "scan_pages": [15, 44],
+    "note": "Scan p.15: a line of more than 60 characters is hard to read. Scan p.44: 50-60 letters is easy to read. Too wide becomes decorative grey; too narrow forces unequal word spaces and many hyphens."
+  },
+  "leading": {
+    "rule": "Match the linear effect of the lines with the surface effect of the type area. Too much leading makes white ribbons; too little drowns the lines in a dark plane.",
+    "scan_page": 69
+  },
+  "letterspacing": {
+    "rule": "Sans-serif needs careful sidebearings. Too tight looks spotty. Judge grey by holding the page at a distance.",
+    "scan_page": 71
+  },
+  "contrasts": {
+    "count": 15,
+    "scan_page": 133,
+    "pairs": [
+      "light-dark / thin-thick / line-surface",
+      "vertical-horizontal / active-passive",
+      "straight-oblique / static-dynamic / geometric-organic / symmetry-asymmetry",
+      "large-small / dark-light / line-point",
+      "dark-light / thin-thick / surface-line",
+      "line-point / agitated-restful",
+      "asymmetry-symmetry / agitated-restful",
+      "round-straight / soft-hard / unlimited-limited",
+      "precise-diffuse / hard-soft / dark-light",
+      "stable-unstable",
+      "surface-point / large-small / dark-light",
+      "agitated-restful / dark-light / surface-line",
+      "wide-narrow / eccentric-concentric",
+      "concentric-eccentric / closed-open",
+      "lower-case/capital / dynamic-static"
+    ]
+  },
+  "weight": {
+    "forbid_extra_bold_with_bold": true,
+    "scan_page": 119,
+    "note": "Never mix extra-bold with bold: both read as surface and the contrast collapses."
+  },
+  "grey": {
+    "univers_founts": 21,
+    "scan_pages": [136, 145],
+    "informational_text": "one grey, lightened by letterspacing or darkened by bold accents",
+    "advertising": "a rich scale of greys is legitimate"
+  },
+  "colour": {
+    "paramount": "black",
+    "preferred_red": "bright yellowish red, not bluish red",
+    "avoid_equal_quantities": true,
+    "avoid_fragmentation": true,
+    "needs_large_bold_type": true,
+    "scan_pages": [159, 162, 164]
+  },
+  "proportions": {
+    "reject_rigid_golden_section": true,
+    "scan_page": 109,
+    "note": "No ratio system, including the Golden Section or 3:5:8:13, replaces judging tension between values."
+  },
+  "nine_square_grid": {
+    "squares": 9,
+    "picture_positions": 24,
+    "scan_page": 226
+  },
+  "optical": {
+    "geometric_square_looks_wider": true,
+    "white_square_looks_larger_than_black": true,
+    "scan_page": 95
+  },
+  "type_and_image": {
+    "modes": ["assimilation", "contrast"],
+    "forbid_mixture": true,
+    "scan_page": 263
+  }
+}

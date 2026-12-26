@@ -94,6 +94,17 @@ export function auditLayout(spec, data, { tolerance } = {}) {
   if (families.length > 2) warnings.push(`${families.length} font families; the book prefers one family (scan p.39)`);
   const weights = new Set(shapes.filter((s) => s.fontWeight).map((s) => String(s.fontWeight)));
   if (weights.size > 4) warnings.push(`${weights.size} font weights; keep to light/regular/semi-bold/bold at most (scan p.39)`);
+  const weightNums = [...weights].map((w) => Number(w)).filter((n) => Number.isFinite(n));
+  if (weightNums.some((n) => n >= 800) && weightNums.some((n) => n >= 700 && n < 800)) {
+    warnings.push("extra-bold mixed with bold: Ruder forbids extra-bold to bold (scan p.119)");
+  }
+  for (const s of shapes) {
+    if (s.type !== "text" || !s.fontSize || !s.width) continue;
+    const chars = s.width / (s.fontSize * 0.45);
+    if (chars > 60 && s.width > 200) {
+      warnings.push(`text "${s.name}" measure ≈ ${Math.round(chars)} characters; Ruder caps continuous lines at 60 (scan p.15)`);
+    }
+  }
   if (pictures.size > 4) warnings.push(`${pictures.size} different picture sizes (${[...pictures.keys()].join(", ")}): the fewer the sizes, the quieter the design`);
 
   const b = data.board;

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Strona główna sklepu z drukami i papierem. Test HTML skilla website-css-tailwind.">
+  <title>Składnica — sklep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <div class="page">
+    <header class="site-header">
+      <p class="site-name"><a href="./">Składnica</a></p>
+      <nav aria-label="Główne">
+        <ul class="site-nav">
+          <li><a href="./" aria-current="page">Sklep</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#koszyk">Koszyk (0)</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="grid-wrap">
+      <div class="grid-12" data-cols="3" data-rows="4">
+        <header class="field-3x1 field-text">
+          <h1 class="title-4">Papier i druk</h1>
+          <p class="title-6">Sześć przedmiotów, jeden rozmiar pola. Cena stoi pod zdjęciem jak podpis.</p>
+        </header>
+
+        <section class="field-2x1 field-text ragged">
+          <h2 class="title-7">Wysyłka w dwa dni</h2>
+          <p class="measure">Plakaty, zeszyty i kaszty. Każdy przedmiot zajmuje jedno pole. Różnica jest w treści, nie w wielkości kadru.</p>
+        </section>
+        <form class="field-1x1 field-text search-form" action="#katalog" method="get" role="search">
+          <label for="q">Szukaj w katalogu</label>
+          <input id="q" name="q" type="search" autocomplete="off">
+          <button type="submit">Szukaj</button>
+        </form>
+
+        <article class="field-1x1 product" id="katalog">
+          <img src="img/poster.svg" alt="Czarny plakat z czerwonym pasem i kołem" width="600" height="800">
+          <div class="product-meta">
+            <h3 class="title-7">Plakat Hala</h3>
+            <p class="caption price">120 zł</p>
+            <button type="button">Do koszyka</button>
+          </div>
+        </article>
+        <article class="field-1x1 product">
+          <img src="img/notebook.svg" alt="Jasny zeszyt z czerwonym grzbietem" width="600" height="800" loading="lazy">
+          <div class="product-meta">
+            <h3 class="title-7">Zeszyt 32 pola</h3>
+            <p class="caption price">48 zł</p>
+            <button type="button">Do koszyka</button>
+          </div>
+        </article>
+        <article class="field-1x1 product">
+          <img src="img/cards.svg" alt="Trzy nachodzące na siebie karty" width="600" height="800" loading="lazy">
+          <div class="product-meta">
+            <h3 class="title-7">Karty miary</h3>
+            <p class="caption price">36 zł</p>
+            <button type="button">Do koszyka</button>
+          </div>
+        </article>
+
+        <article class="field-1x1 product">
+          <img src="img/typecase.svg" alt="Kaszta z czarnymi i czerwonymi polami" width="600" height="800" loading="lazy">
+          <div class="product-meta">
+            <h3 class="title-7">Kaszta próbna</h3>
+            <p class="caption price">210 zł</p>
+            <button type="button">Do koszyka</button>
+          </div>
+        </article>
+        <article class="field-1x1 product">
+          <img src="img/ink.svg" alt="Czarna butla tuszu na czerwonym tle" width="600" height="800" loading="lazy">
+          <div class="product-meta">
+            <h3 class="title-7">Tusz czarny</h3>
+            <p class="caption price">64 zł</p>
+            <button type="button">Do koszyka</button>
+          </div>
+        </article>
+        <article class="field-1x1 product" id="koszyk">
+          <img src="img/rule.svg" alt="Pionowe linie, jedna czerwona" width="600" height="800" loading="lazy">
+          <div class="product-meta">
+            <h3 class="title-7">Linia składu</h3>
+            <p class="caption price">28 zł</p>
+            <button type="button">Do koszyka</button>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="caption">Składnica · test HTML · siatka 12</p>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const grid = document.querySelector("[data-cols]");
+      const overlay = document.createElement("div");
+      overlay.className = grid.className + " grid-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      const n = Number(grid.dataset.cols) * Number(grid.dataset.rows);
+      for (let i = 0; i < n; i++) overlay.append(document.createElement("i"));
+      grid.parentElement.append(overlay);
+      const set = (on) => { root.classList.toggle("show-grid", on); localStorage.setItem("show-grid", on ? "1" : ""); };
+      set(new URLSearchParams(location.search).has("grid") || localStorage.getItem("show-grid") === "1");
+      addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "g" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea/i.test(e.target.tagName)) {
+          set(!root.classList.contains("show-grid"));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

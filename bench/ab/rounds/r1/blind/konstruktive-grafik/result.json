@@ -1,0 +1,28 @@
+{
+  "task": "konstruktive-grafik",
+  "scores": {
+    "A": { "brief": 4, "hierarchy": 4, "grid": 4, "typography": 3, "contrast": 3, "whitespace": 3, "composition": 4, "overall": 4 },
+    "B": { "brief": 4, "hierarchy": 4, "grid": 2, "typography": 3, "contrast": 4, "whitespace": 3, "composition": 3, "overall": 3 }
+  },
+  "winner": { "brief": "A", "hierarchy": "B", "grid": "A", "typography": "A", "contrast": "B", "whitespace": "A", "composition": "A", "overall": "A" },
+  "preference": "A",
+  "observations": {
+    "A": [
+      "All brief copy is present and verbatim in one band a little above the middle: title, venue broken as Kunstgewerbe / museum / Zürich, hours beside the venue, dates, and the exhibitor column Arbeiten / von plus the three names.",
+      "Three type sizes are used: title cap about 19 px, venue and names about 14–15 px bold, hours and dates about 9 px. The title is the largest text, but the step down to the medium size is modest.",
+      "Hours wrap on phrase boundaries (Dienstag bis Freitag / 10–12, 14–18, 20–22 / Samstag / Sonntag / 10–12, 14–17). The date line sits after a clear gap, so hours and dates stay distinct.",
+      "Picture edges share band lines: the top field left edge meets the venue column, the top field right edge meets the bottom-left field, and the bottom-right field left edge meets the names column.",
+      "The title–venue gutter is only about 17 px, so Konstruktive sits close to Kunstgewerbe. Column gutters are uneven (about 17 / 51 / 59 px). Left margin 30 px, right margin 44 px.",
+      "The top field stops 3 px above the text; the lower fields start 13 px below the names. The names column drops lower than the other columns. Yellow space between and under the lower fields is shaped, with a vertical channel and a yellow foot under the right field."
+    ],
+    "B": [
+      "All brief copy is present in one band: title, venue break, hours beside the venue, dates, and a separate exhibitor column. Picture fields follow the bleed rules: a narrow top field, a lower-left field off the left and bottom, a lower-right field off the right.",
+      "Size contrast is stronger than A: title cap about 27 px, venue and names about 13 px bold, hours and dates about 9 px. The title is clearly the largest element.",
+      "Hours rag splits the Tuesday times: Dienstag bis Freitag 10–12, then 14–18, 20–22. The date line follows on the same leading, so hours and dates read as one small block.",
+      "Picture edges do not lock to the text columns. The top field ends at x=131, inside the title measure; the lower-left field ends at x=330, through the venue column; the lower-right field starts at x=529, through the hours column.",
+      "The hours–names gutter is about 13 px, and the long Saturday line runs close to Richard P. Lohse. Left margin is 14 px. Column tops align, but the names still drop below the rest of the band.",
+      "Air above and below the band is more even than A (about 18 px and 20 px). The lower-right field is short, leaving a large yellow area underneath that reads as leftover space."
+    ]
+  },
+  "reason": "A holds the brief as one columned band whose picture edges lock to the venue and names, with hours wrapped on phrases and the date kept separate. B has the clearer title scale, but its picture fields miss the text grid, the Tuesday hours break mid-range, and the hours sit too close to the names. A is the stronger poster overall."
+}

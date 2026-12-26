@@ -1,0 +1,27 @@
+.product {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--row-track);
+}
+.product img {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 12rem;
+  object-fit: cover;
+}
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--line-module);
+  margin-block-start: var(--trim);
+}
+.search-form {
+  display: grid;
+  gap: var(--line-module);
+  justify-items: start;
+  align-content: start;
+}
+.search-form input { width: 100%; height: calc(2 * var(--line-module)); }
+button { width: auto; }

@@ -1,6 +1,6 @@
 # Grid systems knowledge
 
-Agent skills, knowledge packs and scripts extracted from Josef Müller-Brockmann, *Grid Systems in Graphic Design*. Agents use them to build websites and Penpot designs on the book's modular grids, line modules and typefaces.
+Agent skills, knowledge packs and scripts extracted from Josef Müller-Brockmann, *Grid Systems in Graphic Design*, with typography rules from Emil Ruder, *Typography*. Agents use them to build websites in CSS or Tailwind, and Penpot designs, on the book's modular grids, line modules and typefaces.
 
 One model drives every output. The web page (CSS), the Penpot file (tokens, guides, components) and the audit all read the same grid presets and type scale, so a design and its code share exactly the same grid.
 
@@ -13,16 +13,20 @@ One model drives every output. The web page (CSS), the Penpot file (tokens, guid
 | `knowledge/grid-presets.json` | The book's grids (8, 12, 16, 20, 32 fields, ibm-21, wide-narrow…), measured from the diagrams |
 | `knowledge/formulas.json` | Pitch model, CSS mapping, image alignment |
 | `knowledge/typefaces.json` | The book's typefaces, free Google Fonts substitutes, cap heights, pairing rules |
-| `knowledge/packs/*.md` | Short topic packs: fundamentals, measure and leading, type modules, margins, modular grid, media, layout patterns |
+| `knowledge/packs/*.md` | Short topic packs: Müller-Brockmann grid topics, plus Ruder packs (`ruder-*.md`) |
+| `knowledge/ruder-typography.json` | Ruder's numbers: 50–60 letter measure, 15 contrasts, 21 Univers founts, 24 picture positions on a 9-square |
+| `knowledge/conflicts.md` | Where Ruder and Müller-Brockmann differ, and which rule to apply |
+| `knowledge/books/ruder-typography/` | Book card, errata and figure descriptions (raw scans stay local) |
 | `.cursor/skills/*` | Cursor agent skills (English) |
 | `scripts/` | Node CLIs (no dependencies) and their libraries in `scripts/lib/` |
 | `templates/` | HTML/CSS template for generated pages |
-| `examples/` | Two generated pages with screenshots |
+| `examples/` | Two generated pages with screenshots, plus `examples/html-sites/` (blog, portfolio, shop) |
 
 ## Skills
 
 | Skill | Invocation | Purpose |
 |---|---|---|
+| `website-css-tailwind` | auto | Builds a website in CSS or Tailwind: book grid and type rules, semantic HTML, responsive layout, accessibility |
 | `swiss-page-builder` | auto | Builds a complete web page: preset, typeface, responsive grid, type scale, title/caption patterns, grid overlay (G key) |
 | `swiss-typefaces` | auto | Maps the book's faces to Google Fonts and enforces the no-same-style mixing rule |
 | `swiss-penpot` | auto | Brings the grid into Penpot via MCP: tokens, boards with guides, components, content, audit |
@@ -32,6 +36,8 @@ One model drives every output. The web page (CSS), the Penpot file (tokens, guid
 | `typography-measure-leading` | manual | Measure, leading, type pairing |
 | `page-margins-and-type-area` | manual | Type area and unequal margins |
 | `media-in-grid` | manual | Pictures, captions and tint blocks in fields |
+| `ruder-typography` | auto | Measure, counterform, contrast, grey, colour, rhythm, type and image |
+| `swiss-picture` | auto | Draws a flat geometric picture for a grid field from the book colour, contrast, and counterform rules |
 
 Install them for all projects (copies to `~/.cursor/skills` with absolute paths):
 
@@ -175,11 +181,13 @@ Verified Penpot API facts and the audit rule table are in `.cursor/skills/swiss-
 
 ## Book source (local only)
 
-The book is copyrighted, so its text and scans are git-ignored. The skills and scripts work without them, because they read `knowledge/*.json` and `knowledge/packs/`. To work with the source text, put your own OCR of the book at `grid_system/book.md` (with `<!-- page N -->` markers and images in `grid_system/images/`) and regenerate the cleaned extract:
+The books are copyrighted, so their text and scans are git-ignored. The skills and scripts work without them, because they read `knowledge/*.json` and `knowledge/packs/`. To work with the Müller-Brockmann source, put your own OCR at `grid_system/book.md` and regenerate `knowledge/cleaned/book-en.md`. For Ruder, put the OCR under `sources/ruder-typography/` and run:
 
 ```bash
-node scripts/ocr-clean-extract.mjs   # writes knowledge/cleaned/book-en.md
+node scripts/ocr-clean-extract.mjs --book ruder-typography
 ```
+
+How a further book is added: [`docs/adding-books.md`](docs/adding-books.md). Round r1 of the A/B bench is in [`bench/ab/rounds/r1/REPORT.md`](bench/ab/rounds/r1/REPORT.md): after Ruder was added, baseline still won 5 of 6 briefs.
 
 ## Requirements
 

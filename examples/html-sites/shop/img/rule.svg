@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="800" fill="#111"/>
+  <rect x="80" y="120" width="40" height="560" fill="#f4f1ea"/>
+  <rect x="160" y="120" width="40" height="560" fill="#f4f1ea"/>
+  <rect x="240" y="120" width="40" height="560" fill="#d0021b"/>
+  <rect x="320" y="120" width="40" height="560" fill="#f4f1ea"/>
+  <rect x="400" y="120" width="40" height="560" fill="#f4f1ea"/>
+  <rect x="480" y="120" width="40" height="560" fill="#f4f1ea"/>
+</svg>

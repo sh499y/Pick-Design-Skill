@@ -45,7 +45,7 @@ The design file and the code come from one model: `scripts/lib/design-spec.mjs` 
    # run it with execute_code, save the returned JSON as shapes.json, then:
    node scripts/audit-layout.mjs --preset 20 --input shapes.json
    ```
-   Report the errors to the user, which are off-grid edges, text off the line module, off-module line heights and same-style font mixing. Also report the warnings. Fix only what the user approves.
+   Report the errors to the user, which are off-grid edges, text off the line module, off-module line heights and same-style font mixing. Also report the warnings, including Ruder's extra-bold/bold mix and lines longer than 60 characters. Fix only what the user approves.
 
 Pass the same `--preset --target --face --display --body-px --line-px` flags to every step and to the audit.
 

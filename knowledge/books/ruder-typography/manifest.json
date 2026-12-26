@@ -1,0 +1,48 @@
+{
+  "id": "ruder-typography",
+  "title": "Typographie / Typography: A Manual of Design",
+  "author": "Emil Ruder",
+  "year": 1967,
+  "edition": "Verlag Arthur Niggli, 3rd edition 1977",
+  "languages": ["de", "en", "fr"],
+  "keep_language": "en",
+  "pdf_pages": 275,
+  "page_map": {
+    "pdf_offset": 1,
+    "exceptions": {
+      "unnumbered_plates": "chapter openers and many figure plates carry no printed folio"
+    },
+    "spot_checks": {
+      "pdf_44": "printed 43",
+      "pdf_133": "printed 132",
+      "pdf_145": "printed 144",
+      "pdf_226": "printed 225"
+    }
+  },
+  "ocr": {
+    "tool": "Unlimited-OCR-2",
+    "version": "baidu/Unlimited-OCR-2",
+    "date": "2026-11-27"
+  },
+  "status": {
+    "book_card": "done",
+    "source_quality": "done",
+    "ocr": "done",
+    "page_map": "done",
+    "cleaning": "done",
+    "ocr_quality": "done",
+    "figures": "partial",
+    "extraction": "done",
+    "verification": "done",
+    "skill_integration": "done",
+    "benchmark": "done"
+  },
+  "impact": {
+    "round": "r1",
+    "accepted": false,
+    "preferences": { "baseline": 5, "ruder": 1, "tie": 0 },
+    "mean_overall": { "baseline": 3.83, "ruder": 3.33 },
+    "report": "bench/ab/rounds/r1/REPORT.md",
+    "note": "Same-model A/B on six briefs. Ruder won only Akari. Mean overall fell from 3.83 to 3.33. Knowledge stays in the repo; the book is not accepted until a later round improves scores without new failure patterns."
+  }
+}

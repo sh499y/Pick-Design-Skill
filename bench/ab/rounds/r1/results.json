@@ -1,0 +1,239 @@
+{
+  "round": "r1",
+  "protocol": "same model, same briefs; A-variant = baseline skills without Ruder; B-variant = skills with ruder-typography",
+  "judge": "blind; labels shuffled per task; judges saw only brief + two PNGs",
+  "preferences": {
+    "baseline": 5,
+    "ruder": 1,
+    "tie": 0
+  },
+  "mean_overall": {
+    "baseline": 3.83,
+    "ruder": 3.33
+  },
+  "mean_by_criterion": {
+    "brief": {
+      "baseline": 4.0,
+      "ruder": 3.83,
+      "delta": -0.17
+    },
+    "hierarchy": {
+      "baseline": 4.0,
+      "ruder": 3.5,
+      "delta": -0.5
+    },
+    "grid": {
+      "baseline": 3.83,
+      "ruder": 3.17,
+      "delta": -0.66
+    },
+    "typography": {
+      "baseline": 3.67,
+      "ruder": 3.17,
+      "delta": -0.5
+    },
+    "contrast": {
+      "baseline": 3.83,
+      "ruder": 3.67,
+      "delta": -0.16
+    },
+    "whitespace": {
+      "baseline": 3.67,
+      "ruder": 3.17,
+      "delta": -0.5
+    },
+    "composition": {
+      "baseline": 3.83,
+      "ruder": 3.17,
+      "delta": -0.66
+    },
+    "overall": {
+      "baseline": 3.83,
+      "ruder": 3.33,
+      "delta": -0.5
+    }
+  },
+  "accepted": false,
+  "tasks": [
+    {
+      "task": "konstruktive-grafik",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 3,
+        "contrast": 3,
+        "whitespace": 3,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 2,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "A holds the brief as one columned band whose picture edges lock to the venue and names, with hours wrapped on phrases and the date kept separate. B has the clearer title scale, but its picture fields miss the text grid, the Tuesday hours break mid-range, and the hours sit too close to the names. A is the stronger poster overall.",
+      "blind_preference": "A",
+      "mapping": {
+        "blind_A": "A-variant",
+        "blind_B": "B-variant"
+      }
+    },
+    {
+      "task": "akari",
+      "winner": "ruder",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 3,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "reason": "Both posters meet the brief: the axis split is sharp, the title ends on the column end, and the hours sit on a common tab. A has the stronger title weight and the cleaner table, but the loose band and the cropped lower picture weaken the page. B holds the text more tightly between two complete picture fields, and that clearer structure decides the preference.",
+      "blind_preference": "B",
+      "mapping": {
+        "blind_A": "A-variant",
+        "blind_B": "B-variant"
+      }
+    },
+    {
+      "task": "jazz-and-pop",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 4
+      },
+      "reason": "Both posters keep one size, a 32 px rule module, shared hour tabs, and a square as wide as the list. B sets the list more cleanly: consistent insets from the rules, descenders off the hairlines, and a last line that fills the measure. A is the stronger poster overall because the square is fully framed, while B\u2019s picture sits flush on the bottom edge and the side margins are more uneven.",
+      "blind_preference": "A",
+      "mapping": {
+        "blind_A": "A-variant",
+        "blind_B": "B-variant"
+      }
+    },
+    {
+      "task": "open-concert",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 3,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 4,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "B keeps the concert facts above the picture, locks the programme to a column, and lets the picture share the text\u2019s left axis while bleeding right. A has a strong two-line title, but the inset picture leaves an unused right margin, the middots wander, and the date arrives only after the gray field.",
+      "blind_preference": "B",
+      "mapping": {
+        "blind_A": "B-variant",
+        "blind_B": "A-variant"
+      }
+    },
+    {
+      "task": "open-lecture-series",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 3,
+        "hierarchy": 3,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 3,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "A turns the lecture series into a ruled table with bold red dates, a quieter footer, and a lower mass that answers the title across an active white field. B keeps the same title gesture, but the list and practical details collapse into one even block, and the unused bottom margin weakens the open composition. A is the clearer Swiss poster for this brief.",
+      "blind_preference": "A",
+      "mapping": {
+        "blind_A": "A-variant",
+        "blind_B": "B-variant"
+      }
+    },
+    {
+      "task": "open-article-page",
+      "winner": "baseline",
+      "baseline": {
+        "brief": 4,
+        "hierarchy": 4,
+        "grid": 4,
+        "typography": 4,
+        "contrast": 4,
+        "whitespace": 4,
+        "composition": 4,
+        "overall": 4
+      },
+      "ruder": {
+        "brief": 4,
+        "hierarchy": 3,
+        "grid": 3,
+        "typography": 3,
+        "contrast": 3,
+        "whitespace": 3,
+        "composition": 3,
+        "overall": 3
+      },
+      "reason": "Both pages carry the full brief in a two-column magazine layout, but B sets a longer, more readable body, a tighter standfirst, and a quieter italic quote, so the hierarchy and text colour hold. A\u2019s short measure, double-spaced standfirst, oversized roman quote, and empty hole beside the first picture leave the page looser and less resolved. B is the clearer long-read.",
+      "blind_preference": "B",
+      "mapping": {
+        "blind_A": "B-variant",
+        "blind_B": "A-variant"
+      }
+    }
+  ]
+}

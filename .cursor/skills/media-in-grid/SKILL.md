@@ -16,7 +16,7 @@ Images, illustrations, tables/stats blocks, or tinted text panels inside a modul
 1. Read [reference.md](reference.md).
 2. Size every media block to an **integer field span**; keep gutters.
 3. Cut-outs: add field-sized tint backing, line border, or top/bottom rules — do not leave floating.
-4. Treat illustrations/tables/stats like photos (field-sized).
+4. Treat illustrations/tables/stats like photos (field-sized). If the illustration still has to be drawn, use `swiss-picture`.
 5. Tint + text sharing edges — pick one fix:
    - **(a)** Tint = field; indent text inside tint
    - **(b)** Extend tint past the text block

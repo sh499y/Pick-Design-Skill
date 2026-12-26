@@ -15,7 +15,7 @@ Body copy, multi-column text, readability reviews, or type pairing decisions.
 ## Instructions
 1. Read [reference.md](reference.md).
 2. Choose body size for the primary reading context (print analogue: 30–35 cm).
-3. Target **7–10 words per line**. Run:
+3. Target **7–10 words per line**, and **50–60 letters** (Ruder, scan p.44; never more than 60 characters, scan p.15). See `knowledge/conflicts.md`. Run:
    ```bash
    node scripts/compute-measure.mjs --font-size 16 --words 10
    ```

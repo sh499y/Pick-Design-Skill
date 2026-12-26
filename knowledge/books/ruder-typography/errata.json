@@ -1,0 +1,44 @@
+[
+  {
+    "id": "copyright-1987",
+    "page": 5,
+    "pattern": "Copyright 1987",
+    "correct": "Copyright 1967",
+    "note": "Verified on scan p.5: colophon prints '© = Copyright 1967 by Arthur Niggli Ltd.'; OCR misread 6 as 8"
+  },
+  {
+    "id": "univers-21-founts",
+    "page": 145,
+    "pattern": "20 founts of University",
+    "correct": "21 founts of Univers",
+    "note": "Verified on scan p.145: English prints '(the 21 founts of Univers)'. OCR hallucinated both '20' and 'University'."
+  },
+  {
+    "id": "contrast-12-agitated",
+    "page": 133,
+    "pattern": "aigtated-restful",
+    "correct": "agitated-restful",
+    "note": "Verified on scan p.133 item 12: original English print has the typo 'aigtated-restful' for 'agitated-restful'"
+  },
+  {
+    "id": "contrast-3-oblique",
+    "page": 133,
+    "pattern": "straight-obligate",
+    "correct": "straight-oblique",
+    "note": "Scan p.133 item 3: 'straight–oblique'. OCR read oblique as obligate."
+  },
+  {
+    "id": "colour-large-bold",
+    "page": 159,
+    "pattern": "large and 'old'",
+    "correct": "large and 'bold'",
+    "note": "Scan p.159: colour needs type that is large and bold; small and light type works against colour."
+  },
+  {
+    "id": "looping-ocr-specimen-pages",
+    "page": 151,
+    "pattern": "OCR niepewny",
+    "correct": "visual specimen plate (check page scan)",
+    "note": "Pages 84, 138, 150-152, 154, 156, 177, 209, 265 are dense typographic texture/specimen plates where OCR looped and fell back to full-page image"
+  }
+]

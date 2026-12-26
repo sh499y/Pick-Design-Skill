@@ -1,0 +1,30 @@
+{
+  "task": "akari",
+  "scores": {
+    "A": { "brief": 3, "hierarchy": 4, "grid": 3, "typography": 4, "contrast": 4, "whitespace": 3, "composition": 3, "overall": 4 },
+    "B": { "brief": 3, "hierarchy": 3, "grid": 3, "typography": 3, "contrast": 3, "whitespace": 4, "composition": 3, "overall": 3 }
+  },
+  "winner": { "brief": "tie", "hierarchy": "A", "grid": "B", "typography": "A", "contrast": "A", "whitespace": "B", "composition": "B", "overall": "A" },
+  "preference": "A",
+  "observations": {
+    "A": [
+      "All brief lines are present, including the four-row hours table; dashes in the times read as hyphens rather than the brief's en dashes.",
+      "One text band sits between a 624 px square and a 624×163 px lower field that bleeds off the bottom. Left copy and both pictures share x=72; right copy and the hours days share the axis at x=392.",
+      "The title is lowercase bold 'akari', ink from x=86 to x=376. It stops 15 px short of the axis, so it is not right-aligned on the column end.",
+      "Only two sizes appear: small text with 9 px cap height and 16 px line spacing, and a 95 px bold title. Small setting is compact and even.",
+      "Hours form a two-column table: days at x=392, times on a common tab at x=584. The day–time gutter is wide (about 32 px after the longest day line), and the times end 15 px short of the picture's right edge.",
+      "Side margins are unequal (72 left, 98 right). About 90 px of empty field remains between the title baseline and the lower picture.",
+      "Weight contrast is strong: bold title against regular small text. The hours sit beside the title, starting 12 px below the title top."
+    ],
+    "B": [
+      "All brief lines are present, including the four-row hours table; time dashes likewise read as hyphens.",
+      "One text band sits between a 620 px square and a 620×155 px lower field. The lower field does not bleed; 76 px of paper remains below it. Left copy and pictures share x=76; right copy and hours days share the axis at x=394.",
+      "The title is lowercase regular-weight 'akari', ink from x=93 to x=379. It stops 14 px short of the axis, the same miss as A.",
+      "Only two sizes appear: small text with the same 9 px cap height and 16 px spacing as A, and a 102 px regular title. Small lines are more loosely tracked, so the same strings run longer.",
+      "Hours form a cleaner compact table: days at x=394, times on a common tab at x=582, with about 15 px after the longest day line. Times end 9 px from the picture's right edge.",
+      "Side margins are unequal (76 left, 98 right). Top margin is tight at 28 px. About 44 px remains between the title baseline and the lower picture, less leftover than in A.",
+      "Size contrast is clear, but the regular title is close in weight to the small text, so the title climax is weaker. Hours sit beside the title, starting 9 px below the title top."
+    ]
+  },
+  "reason": "Both posters keep the brief's content, two-size system, axis split and tabbed hours, and both let 'akari' stop short of the axis. A wins overall because the bold title, tighter small text and stronger weight contrast make the hierarchy and poster voice clearer. B is tighter in the band and has the better compact table, but the light title weakens the sheet."
+}

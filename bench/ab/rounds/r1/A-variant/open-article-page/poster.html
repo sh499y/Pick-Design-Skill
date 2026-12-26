@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The grey of the page</title>
+  <style>
+    :root {
+      --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --cap-height: 0.728;
+      --weight-light: 300;
+      --weight-regular: 400;
+      --weight-semibold: 600;
+      --weight-display: 600;
+      --line-module: 2rem;
+      --size-caption: 0.875rem;
+      --lh-caption: 1rem;
+      --size-body: 1.25rem;
+      --lh-body: 2rem;
+      --size-standfirst: 1.75rem;
+      --lh-standfirst: 2rem;
+      --size-quote: 2rem;
+      --lh-quote: 2rem;
+      --size-display-3: 5rem;
+      --lh-display-3: 6rem;
+      --accent: #D0021B;
+      --paper: #FFFFFF;
+      --ink: #111111;
+      --picture: #A0A0A0;
+      --trim: 1.09rem;
+      --col-gap: 2rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { background: var(--paper); color: var(--ink); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--size-body);
+      font-weight: var(--weight-regular);
+      line-height: var(--lh-body);
+      letter-spacing: normal;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, p, figure, blockquote, footer { margin: 0; }
+
+    .page {
+      padding-block: calc(2 * var(--line-module)) calc(4 * var(--line-module));
+      padding-inline: clamp(1rem, 5vw, 5rem) clamp(1rem, 9vw, 9rem);
+    }
+
+    .grid-wrap {
+      container: grid / inline-size;
+      max-width: 72rem;
+      margin-inline: 0 auto;
+      position: relative;
+    }
+
+    .grid-32 {
+      --cols: 4;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      row-gap: calc(2 * var(--line-module));
+    }
+
+    .header { grid-column: 1 / -1; }
+    .body { grid-column: 1 / span 2; }
+    .rail { grid-column: 3 / span 2; }
+    .footer { grid-column: 1 / -1; }
+
+    .kicker {
+      font-size: var(--size-body);
+      line-height: var(--line-module);
+      font-weight: var(--weight-semibold);
+      color: var(--accent);
+      margin-block-end: var(--line-module);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: var(--weight-display);
+      font-size: var(--size-display-3);
+      line-height: var(--lh-display-3);
+      letter-spacing: normal;
+    }
+
+    .standfirst {
+      font-size: var(--size-standfirst);
+      line-height: var(--lh-standfirst);
+      font-weight: var(--weight-regular);
+      max-width: calc(3 * ((72rem - 3 * var(--col-gap)) / 4) + 2 * var(--col-gap));
+      margin-block-start: calc(2 * var(--line-module));
+    }
+
+    .byline {
+      font-size: var(--size-body);
+      line-height: var(--line-module);
+      font-weight: var(--weight-regular);
+      margin-block-start: var(--line-module);
+    }
+
+    .body p + p { margin-block-start: var(--line-module); }
+
+    .ragged {
+      text-align: start;
+      word-spacing: normal;
+      hyphens: auto;
+      hyphenate-limit-chars: 8 4 4;
+      hyphenate-limit-lines: 1;
+      text-wrap: pretty;
+    }
+
+    .rail {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .picture {
+      display: block;
+      width: 100%;
+      height: calc(16 * var(--line-module));
+      background: var(--picture);
+    }
+
+    .caption {
+      font-size: var(--size-caption);
+      line-height: var(--lh-caption);
+      font-weight: var(--weight-light);
+      margin-block-start: var(--trim);
+    }
+
+    .quote {
+      font-size: var(--size-quote);
+      line-height: var(--lh-quote);
+      font-style: italic;
+      font-weight: var(--weight-regular);
+      margin-block: calc(2 * var(--line-module));
+      text-wrap: balance;
+    }
+
+    .footer {
+      font-size: var(--size-body);
+      line-height: var(--line-module);
+      margin-block-start: calc(2 * var(--line-module));
+    }
+
+    @container grid (max-width: 50rem) {
+      .grid-32 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .body, .rail { grid-column: 1 / -1; }
+      h1 { font-size: 3.3125rem; line-height: 4rem; }
+      .standfirst { max-width: none; }
+    }
+
+    @container grid (max-width: 24rem) {
+      .grid-32 { grid-template-columns: minmax(0, 1fr); }
+      .picture { height: auto; aspect-ratio: 3 / 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="grid-wrap">
+      <div class="grid-32">
+        <header class="header field-text">
+          <p class="kicker">Essay</p>
+          <h1>The grey of the page</h1>
+          <p class="standfirst">Before anyone reads a word, a page is already a picture: a field of greys, lighter and darker, quieter and louder.</p>
+          <p class="byline">Text by Clara Imhof · 8 min read</p>
+        </header>
+
+        <section class="body ragged field-text">
+          <p>Hold a printed page at arm's length and the words disappear. What remains is a texture: a block of grey, interrupted by white. Typographers have always worked with this texture, long before they think about meaning.</p>
+          <p>The tone of a column depends on many small decisions. The face and its weight, the size, the space between letters and words, the distance from line to line. Change one of them and the grey changes with it.</p>
+          <p>An even grey is restful. The eye glides along the lines without stumbling over holes or dark knots. This is why careful word spacing matters more than any ornament: rivers of white tear the surface apart.</p>
+          <p>Contrast needs a calm ground. A bold title only speaks if the text around it is quiet; a picture only shines if the page leaves it room. The designer orchestrates light and dark like a composer orchestrates loud and soft.</p>
+          <p>On the screen the same laws apply. Line length, leading and the rhythm of paragraphs decide whether a long text is read or abandoned. A measure of sixty to seventy characters is still a good place to start.</p>
+          <p>White space is not what is left over. It is a material, shaped as deliberately as the type itself. The counterform makes the form visible.</p>
+        </section>
+
+        <aside class="rail">
+          <figure>
+            <div class="picture" role="img" aria-hidden="true"></div>
+            <figcaption class="caption">Fig. 1 — A column of text seen from a distance becomes an even grey tone.</figcaption>
+          </figure>
+          <blockquote class="quote">"The counterform makes the form visible."</blockquote>
+          <figure>
+            <div class="picture" role="img" aria-hidden="true"></div>
+            <figcaption class="caption">Fig. 2 — The same text set tighter and looser: three different greys.</figcaption>
+          </figure>
+        </aside>
+
+        <footer class="footer">Published 3 March · Typography · Share</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

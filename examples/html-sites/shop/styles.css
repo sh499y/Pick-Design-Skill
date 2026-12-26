@@ -1,0 +1,429 @@
+/* HTML skill test: shop */
+
+:root {
+  --font-body: "Work Sans", 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: "Work Sans", 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --cap-height: 0.66;
+  --x-height: 0.5;
+  --display-cap-height: 0.66;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-display: 600;
+}
+body { font-family: var(--font-body); font-weight: var(--weight-regular); letter-spacing: normal; }
+h1, h2, h3, .title { font-family: var(--font-display); font-weight: var(--weight-display); }
+.caption, .marginal { font-weight: var(--weight-light); }
+
+
+
+:root {
+  --line-module: 1.5rem;
+  --size-caption-2in1: 0.6875rem; --lh-caption-2in1: 0.75rem; /* 2 x (11+1) = 1 x 24 */
+  --size-caption-3in2: 0.875rem; --lh-caption-3in2: 1rem; /* 3 x (14+2) = 2 x 24 */
+  --size-body: 1rem; --lh-body: 1.5rem; /* 16+8 = 24 */
+  --size-display-2: 2.5rem; --lh-display-2: 3rem; /* 40+8 = 2 x 24 */
+  --size-display-3: 3.75rem; --lh-display-3: 4.5rem; /* 60+12 = 3 x 24 */
+  --size-display-4: 5rem; --lh-display-4: 6rem; /* 80+16 = 4 x 24 */
+  --size-caption: var(--size-caption-3in2); --lh-caption: var(--lh-caption-3in2); /* default caption */
+}
+
+
+:root { --accent: #d0021b; --paper: #fff; --ink: #111; --tint: #eceae4; --type-area: 67.5rem; }
+
+/* Swiss layout patterns (Müller-Brockmann, Grid Systems).
+ * Every vertical space is a whole number of body lines (var(--line-module)) or one grid unit,
+ * so lines in neighbouring columns stay aligned (scan p.57, p.72, p.123).
+ * Expects: --line-module, --size-*, --lh-* (type-module-scale --css),
+ *          --weight-* and --font-* (font-stack --css), --row-track/--row-gap/--col-gap (emit-css-grid).
+ */
+
+:root {
+  --line-module: 1.5rem;
+  --size-body: 1rem;
+  --lh-body: var(--line-module);
+  --rule: 1px;
+}
+
+body {
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
+}
+
+/* Reset UA margins: spacing comes only from the utilities below. */
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+p + p { margin-block-start: var(--line-module); }
+.indent p + p { margin-block-start: 0; text-indent: 1em; }
+
+/* --- Vertical space: whole lines or one grid unit (scan p.72, p.123) ------------------ */
+.space-1 { margin-block-start: calc(1 * var(--line-module)); }
+.space-2 { margin-block-start: calc(2 * var(--line-module)); }
+.space-3 { margin-block-start: calc(3 * var(--line-module)); }
+.space-4 { margin-block-start: calc(4 * var(--line-module)); }
+.space-field { margin-block-start: calc(var(--row-track) + var(--row-gap)); }
+
+/* A band reserved above/below a picture grid, e.g. 3 lines for titles, 8 for captions (scan p.95). */
+.band { min-height: calc(var(--band-lines, 3) * var(--line-module)); }
+
+/* --- Title placements, examples 1-8 (scan p.40-41) ------------------------------------ */
+/* 1: same size as text, set apart by white space only. Elegant, restrained. */
+.title-1 { font: inherit; margin-block-end: calc(2 * var(--line-module)); }
+/* 2: bold, same size, one empty line before the text. */
+.title-2 { font: inherit; font-weight: var(--weight-bold, 700); margin-block-end: var(--line-module); }
+/* 3: larger face at the top, separated like 1. */
+.title-3 {
+  font-family: var(--font-display, inherit);
+  font-weight: var(--weight-display, 600);
+  font-size: var(--size-display-2, 2.5rem);
+  line-height: var(--lh-display-2, calc(2 * var(--line-module)));
+  margin-block-end: calc(2 * var(--line-module));
+}
+/* 4: still larger; strongest contrast with the text. */
+.title-4 {
+  font-family: var(--font-display, inherit);
+  font-weight: var(--weight-display, 600);
+  font-size: var(--size-display-3, 3.75rem);
+  line-height: var(--lh-display-3, calc(3 * var(--line-module)));
+  margin-block-end: calc(2 * var(--line-module));
+}
+/* In narrow containers the largest title steps down one module, staying on the line grid. */
+@container grid (max-width: 36rem) {
+  .title-4 {
+    font-size: var(--size-display-2, 2.5rem);
+    line-height: var(--lh-display-2, calc(2 * var(--line-module)));
+  }
+}
+/* 5: column title, same size and weight as the text, one empty line. */
+.title-5 { font: inherit; margin-block-end: var(--line-module); }
+/* 6: italic, same size; also the usual subtitle form. */
+.title-6 { font: inherit; font-style: italic; margin-block-end: var(--line-module); }
+/* 7: bold, same size, directly over the text with no empty line. */
+.title-7 { font: inherit; font-weight: var(--weight-bold, 700); }
+/* 8: title over a rule that separates it from the text. The rule is painted, not a border,
+ * so the block stays a whole number of lines tall. */
+.title-8 {
+  font: inherit;
+  font-weight: var(--weight-semibold, 600);
+  padding-block-end: var(--line-module);
+  margin-block-end: var(--line-module);
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% var(--rule) no-repeat;
+}
+
+/* Subtitle: same size as the text, one whole empty line before and after (scan p.96). */
+.subtitle {
+  font: inherit;
+  font-weight: var(--weight-semibold, 600);
+  margin-block: var(--line-module);
+}
+
+/* --- Text setting ----------------------------------------------------------------------- */
+/* Ragged right: equal word spaces, few word divisions (scan p.57). */
+.ragged {
+  text-align: start;
+  word-spacing: normal;
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
+  hyphenate-limit-lines: 1;
+  text-wrap: pretty;
+}
+.ragged-no-hyphens { text-align: start; hyphens: manual; text-wrap: pretty; }
+
+/* Captions: light weight on the caption module, same relation to every picture (scan p.16, p.123). */
+.caption {
+  font-size: var(--size-caption, 0.875rem);
+  line-height: var(--lh-caption, calc(2 * var(--line-module) / 3));
+  font-weight: var(--weight-light, 300);
+}
+
+/* --- Marginal notes: a narrow column beside the text column (scan p.48) ------------------ */
+/* Put each .marginal right after the paragraph it annotates: it lands in the same grid row.
+ * A container cannot query itself, so the parent becomes the query container. */
+:has(> .with-marginalia) { container: marginalia / inline-size; }
+.with-marginalia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--marginal-width, 10rem);
+  column-gap: var(--col-gap, 1.5rem);
+  align-items: start;
+}
+.with-marginalia > * { grid-column: 1; }
+.with-marginalia > .marginal { grid-column: 2; }
+.marginal {
+  font-size: var(--size-caption, 0.875rem);
+  line-height: var(--lh-caption, calc(2 * var(--line-module) / 3));
+  font-weight: var(--weight-light, 300);
+}
+@container marginalia (max-width: 36rem) {
+  .with-marginalia { grid-template-columns: minmax(0, 1fr); }
+  .with-marginalia > .marginal { grid-column: 1; margin-block-end: var(--line-module); }
+}
+
+/* --- Page number (folio) placements (scan p.36-38) --------------------------------------- */
+/* One or more empty lines below the type area; beside it, the column gap and aligned to a line.
+ * Avoid: far below the type area (example 1) or high in the top margin (example 7). */
+.page-frame { position: relative; }
+.folio { font-size: var(--size-body); line-height: var(--line-module); }
+.folio-below-outer  { margin-block-start: var(--line-module); text-align: left; }   /* ex. 2, dynamic (verso) */
+.folio-below-center { margin-block-start: var(--line-module); text-align: center; } /* ex. 3, static */
+.folio-below-inner  { margin-block-start: var(--line-module); text-align: right; }  /* ex. 4 */
+.folio-beside-last  { position: absolute; inset-block-end: 0; inset-inline-start: calc(100% + var(--col-gap, 1.5rem)); } /* ex. 5 */
+.folio-beside-first { position: absolute; inset-block-start: 0; inset-inline-start: calc(100% + var(--col-gap, 1.5rem)); } /* ex. 6 */
+.folio-top-center   { margin-block-end: var(--line-module); text-align: center; }  /* ex. 8, reference works */
+
+
+/* Page shell: asymmetric margins in whole lines (head < foot), type area on the left,
+ * not on a central axis. The white background is an active part of the design. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--paper, #fff); color: var(--ink, #111); }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+
+.page {
+  padding-block: calc(2 * var(--line-module)) calc(4 * var(--line-module));
+  padding-inline: clamp(1rem, 5vw, 5rem) clamp(1rem, 9vw, 9rem);
+}
+.page .grid-wrap { position: relative; margin-inline: 0 auto; }
+
+.field-text > :last-child { margin-block-end: 0; }
+.field-text a { color: inherit; text-underline-offset: 0.15em; }
+
+.field-media { display: flex; flex-direction: column; }
+.field-media > img, .field-media > .placeholder { flex: 1 1 auto; min-height: 0; }
+.field-media > figcaption { flex: none; margin-block-start: var(--trim); }
+.has-gutter-captions .field-media { position: relative; overflow: visible; }
+.has-gutter-captions .field-media > figcaption {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+}
+
+.placeholder {
+  display: grid;
+  place-items: end start;
+  padding: 0.5rem;
+  background: var(--tint, #e9e7e2);
+  color: #777;
+  font-size: var(--size-caption, 0.6875rem);
+  line-height: var(--lh-caption, 0.75rem);
+}
+
+.accent { color: var(--accent, #d0021b); }
+
+/* Grid overlay (press G). Fields are tinted; hairlines mark the line module. */
+.grid-overlay { position: absolute; inset: 0; pointer-events: none; visibility: hidden; z-index: 10; }
+.grid-overlay > i { display: block; background: rgb(255 0 60 / 0.07); outline: 1px solid rgb(255 0 60 / 0.35); outline-offset: -1px; }
+.show-grid .grid-overlay { visibility: visible; }
+.show-grid .grid-overlay {
+  background-image: repeating-linear-gradient(to bottom,
+    transparent 0 calc(var(--line-module) - 1px),
+    rgb(0 120 255 / 0.25) calc(var(--line-module) - 1px) var(--line-module));
+}
+
+@media print {
+  .grid-overlay { display: none; }
+  .page { padding: 0; }
+}
+
+
+/* Müller-Brockmann modular grid: 12 (12 fields (3 x 4))
+ * Book scan pages: 98, 99, 100; source: derived
+ * Book geometry: columns 148/148/148 pt, gutter 12 pt; rows 153 pt, gutter 15 pt; module 12 pt
+ * Web mapping: 1rem / 1.5 body, module 1.5rem, trim 0.84rem
+ * Columns collapse 3 -> 1 below 11rem per column
+ */
+.grid-wrap {
+  container: grid / inline-size;
+  max-width: 67.5rem;
+  margin-inline: auto;
+}
+
+.grid-12 {
+  --cols: 3;
+  --line-module: 1.5rem;
+  --trim: 0.84rem;
+  --row-track: calc(13 * var(--line-module) - var(--trim));
+  --col-gap: 1.5rem;
+  --row-gap: calc(1 * var(--line-module) + var(--trim));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--row-track), auto);
+  column-gap: var(--col-gap);
+  row-gap: var(--row-gap);
+}
+
+.grid-12 > * { min-width: 0; }
+
+/* Text inside fields: picture edges meet cap height and baseline.
+ * Zero specificity so caption / title classes can set their own line-height. */
+:where(.grid-12 .field-text) {
+  line-height: var(--line-module);
+  text-box: trim-both cap alphabetic;
+}
+
+/* Size containment: a picture never grows its field rows; the grid decides its size. */
+.grid-12 .field-media { margin: 0; overflow: hidden; contain: size; }
+.grid-12 .field-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.grid-12 > .field-1x1 { grid-column: span 1; grid-row: span 1; }
+.grid-12 > .field-1x2 { grid-column: span 1; grid-row: span 2; }
+.grid-12 > .field-1x3 { grid-column: span 1; grid-row: span 3; }
+.grid-12 > .field-1x4 { grid-column: span 1; grid-row: span 4; }
+.grid-12 > .field-2x1 { grid-column: span 2; grid-row: span 1; }
+.grid-12 > .field-2x2 { grid-column: span 2; grid-row: span 2; }
+.grid-12 > .field-2x3 { grid-column: span 2; grid-row: span 3; }
+.grid-12 > .field-2x4 { grid-column: span 2; grid-row: span 4; }
+.grid-12 > .field-3x1 { grid-column: span 3; grid-row: span 1; }
+.grid-12 > .field-3x2 { grid-column: span 3; grid-row: span 2; }
+.grid-12 > .field-3x3 { grid-column: span 3; grid-row: span 3; }
+.grid-12 > .field-3x4 { grid-column: span 3; grid-row: span 4; }
+.grid-12 > .span-c2 { grid-column: span 2; }
+.grid-12 > .span-c3 { grid-column: span 3; }
+.grid-12 > .span-r2 { grid-row: span 2; }
+.grid-12 > .span-r3 { grid-row: span 3; }
+.grid-12 > .span-r4 { grid-row: span 4; }
+@container grid (max-width: 36rem) {
+  .grid-12 { --cols: 1; }
+  .grid-12 > .field-2x1,
+  .grid-12 > .field-2x2,
+  .grid-12 > .field-2x3,
+  .grid-12 > .field-2x4,
+  .grid-12 > .field-3x1,
+  .grid-12 > .field-3x2,
+  .grid-12 > .field-3x3,
+  .grid-12 > .field-3x4,
+  .grid-12 > .span-c2,
+  .grid-12 > .span-c3 { grid-column: 1 / -1; }
+  .grid-12 { grid-template-rows: none; grid-auto-rows: auto; }
+  .grid-12 > .field-media { aspect-ratio: var(--media-ratio, 3 / 2); }
+  .grid-12 > .field-empty, .grid-12.grid-overlay > * { display: none; }
+}
+
+
+
+
+/* Website frame: equal sides, type area on the centre axis. */
+.page {
+  padding-inline: clamp(1rem, 5vw, 4rem);
+}
+.page .grid-wrap,
+.site-header,
+.site-footer {
+  margin-inline: auto;
+}
+
+/* Site chrome, forms, measure. Spacing stays on the line module. */
+.skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -4rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  z-index: 20;
+}
+.skip:focus { inset-block-start: 1rem; }
+
+.site-header,
+.site-footer {
+  max-width: var(--type-area);
+  margin-inline: auto;
+}
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--line-module);
+  margin-block-end: calc(2 * var(--line-module));
+  padding-block-end: var(--line-module);
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% var(--rule, 1px) no-repeat;
+}
+.site-name { font-weight: var(--weight-semibold, 600); }
+.site-name a { color: inherit; text-decoration: none; }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--line-module);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.site-nav a { color: inherit; text-underline-offset: 0.15em; }
+.site-nav a[aria-current="page"] { font-weight: var(--weight-semibold, 600); }
+.site-footer {
+  margin-block-start: calc(3 * var(--line-module));
+  padding-block-start: var(--line-module);
+  background: linear-gradient(currentColor, currentColor) left top / 100% var(--rule, 1px) no-repeat;
+}
+
+.measure { max-width: 60ch; }
+
+:focus-visible {
+  outline: 2px solid var(--accent, #d0021b);
+  outline-offset: 2px;
+}
+
+button,
+.button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-height: calc(2 * var(--line-module));
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  border: 1px solid currentColor;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding-inline: 0.5rem;
+  border: 1px solid currentColor;
+  background: var(--paper);
+}
+label { display: block; }
+.stack > * + * { margin-block-start: var(--line-module); }
+.price { font-weight: var(--weight-semibold, 600); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}
+
+
+.product {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--row-track);
+}
+.product img {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 12rem;
+  object-fit: cover;
+}
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--line-module);
+  margin-block-start: var(--trim);
+}
+.search-form {
+  display: grid;
+  gap: var(--line-module);
+  justify-items: start;
+  align-content: start;
+}
+.search-form input { width: 100%; height: calc(2 * var(--line-module)); }
+button { width: auto; }

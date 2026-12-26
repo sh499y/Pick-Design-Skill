@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blog o siatce, mierze i rytmie strony. Test HTML skilla website-css-tailwind.">
+  <title>Notatnik siatki — blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <div class="page">
+    <header class="site-header">
+      <p class="site-name"><a href="./">Notatnik siatki</a></p>
+      <nav aria-label="Główne">
+        <ul class="site-nav">
+          <li><a href="./" aria-current="page">Wpisy</a></li>
+          <li><a href="#archiwum">Archiwum</a></li>
+          <li><a href="#list">List</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="grid-wrap">
+      <div class="grid-32" data-cols="4" data-rows="8">
+        <header class="field-4x1 field-text">
+          <h1 class="title-4">Miara trzyma stronę</h1>
+          <p class="title-6">Tekst w dwóch kolumnach, podpisy w jednej. Siatka 32 pól.</p>
+        </header>
+
+        <figure class="field-2x3 field-media">
+          <img src="img/press.svg" alt="Czarna plansza z jasną kolumną tekstu i czerwonym polem" width="800" height="600">
+        </figure>
+        <article class="text-col field-2x3 field-text essay ragged">
+          <p>Ciągły tekst czyta się spokojnie, gdy wiersz ma około pięćdziesięciu do sześćdziesięciu liter. Szersza kolumna zamienia akapit w szarą płaszczyznę i oko gubi początek następnego wiersza.</p>
+          <p>Siatka nie zastępuje tej miary. Najpierw treść, potem liczba kolumn, na końcu szerokość pola. Dwie kolumny na tej stronie mieszczą wiersz w paśmie, którego wymaga dłuższe czytanie.</p>
+          <p>Odstęp między akapitami to cały wiersz. Pół linii rozjeżdża rytm sąsiedniej kolumny i psuje wspólną podstawę pisma oraz obrazu.</p>
+        </article>
+
+        <p class="field-2x1 field-text caption">Rys. 1 — Kolumna tekstu i pole obrazu na tej samej siatce. Podpis stoi pod zdjęciem, w osobnym polu.</p>
+        <p class="field-2x1 field-text caption">21 grudnia 2026 · esej · 6 min czytania</p>
+
+        <h2 class="field-4x1 field-text title-3" id="archiwum">Kolejne wpisy</h2>
+
+        <article class="text-col field-2x2 field-text ragged">
+          <h3 class="title-7"><a href="#archiwum">Całe linie, nie połówki</a></h3>
+          <p>Tytuł, tekst i podpis dzielą jeden moduł linii. Jeśli jeden blok zejdzie o pół wiersza, następna kolumna przestaje się zgadzać z obrazem.</p>
+        </article>
+        <article class="text-col field-2x2 field-text ragged">
+          <h3 class="title-7"><a href="#archiwum">Jedna rodzina, trzy stopnie</a></h3>
+          <p>Krój tekstu i krój tytułu mogą się różnić tylko wtedy, gdy należą do innych grup. Tutaj Garamond niesie esej, a grotesk składa nagłówki.</p>
+        </article>
+
+        <figure class="field-2x2 field-media">
+          <img src="img/rules.svg" alt="Pięć poziomych linii, jedna z nich czerwona" width="800" height="400" loading="lazy">
+        </figure>
+        <article class="text-col field-2x2 field-text ragged">
+          <h3 class="title-7"><a href="#archiwum">Czerwień jako jeden znak</a></h3>
+          <p>Czerń zostaje kolorem tekstu. Czerwień pojawia się raz, w dużej plamie albo w jednym odnośniku, nigdy w równej ilości z czernią.</p>
+        </article>
+        <p class="field-2x1 field-text caption">Rys. 2 — Linie tej samej grubości. Jedna linia niesie akcent.</p>
+        <p class="field-2x1 field-text caption">Archiwum trzyma ten sam układ tytułu i podpisu.</p>
+
+        <section class="text-col field-2x2 field-text stack" id="list" aria-labelledby="list-title">
+          <h2 class="title-7" id="list-title">List tygodnia</h2>
+          <p class="measure">Jeden list, bez ozdobników. Adres zostaje w redakcji.</p>
+          <form action="#list" method="get">
+            <label for="email">Adres e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="space-1"><button type="submit">Zapisz się</button></p>
+          </form>
+        </section>
+        <aside class="text-col field-2x2 field-text ragged">
+          <h2 class="title-7">O notatniku</h2>
+          <p>To jest strona testowa skilla. Sprawdza miarę eseju, podpisy pod obrazami, formularz z etykietą i nawigację, która zostaje na swoim miejscu.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="caption">Notatnik siatki · test HTML · siatka 32</p>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const grid = document.querySelector("[data-cols]");
+      const overlay = document.createElement("div");
+      overlay.className = grid.className + " grid-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      const n = Number(grid.dataset.cols) * Number(grid.dataset.rows);
+      for (let i = 0; i < n; i++) overlay.append(document.createElement("i"));
+      grid.parentElement.append(overlay);
+      const set = (on) => { root.classList.toggle("show-grid", on); localStorage.setItem("show-grid", on ? "1" : ""); };
+      set(new URLSearchParams(location.search).has("grid") || localStorage.getItem("show-grid") === "1");
+      addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "g" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea/i.test(e.target.tagName)) {
+          set(!root.classList.contains("show-grid"));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

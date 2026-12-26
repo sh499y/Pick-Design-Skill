@@ -46,6 +46,7 @@ Orchestrates the other grid skills into one working page.
    - spaces are whole lines;
    - one family with at most 3 weights;
    - ragged text has few hyphens.
+8. **Then review with Ruder** (`ruder-typography`): 50–60 letter measure, line-versus-surface leading, shaped white, one clear contrast, even grey, and type/picture assimilation or contrast.
 
 ## Generated files
 - `index.html`: semantic blocks (`header`, `section`, `figure`) in `.grid-wrap > .grid-<preset>`, Google Fonts links, and the overlay script.

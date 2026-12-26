@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Form und Gegenform</title>
+  <style>
+    html, body {
+      margin: 0;
+      overflow: hidden;
+      width: 794px;
+      height: 1123px;
+      background: #FFFFFF;
+      color: #000000;
+    }
+
+    .board {
+      box-sizing: border-box;
+      width: 794px;
+      height: 1123px;
+      padding: 71.788px 77.204px 117.134px 51.469px;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      letter-spacing: normal;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 153.537px 153.537px 153.537px 153.537px;
+      grid-template-rows: 217.510px 217.510px 217.510px 217.510px;
+      column-gap: 17.060px;
+      row-gap: 21.324px;
+      width: 665.328px;
+      height: 934.012px;
+    }
+
+    .title-block {
+      grid-column: 1 / 5;
+      grid-row: 1 / 3;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 112px;
+      line-height: 112px;
+      font-weight: 600;
+      letter-spacing: normal;
+    }
+
+    .subtitle {
+      margin: 32px 0 0;
+      font-size: 28px;
+      line-height: 32px;
+      font-weight: 600;
+      color: #E63312;
+    }
+
+    .lectures {
+      grid-column: 1 / 5;
+      grid-row: 3;
+      display: grid;
+      grid-template-columns: max-content 20px max-content 20px max-content;
+      column-gap: 10px;
+      justify-content: start;
+      align-content: end;
+    }
+
+    .lectures span {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .lectures .dot {
+      text-align: center;
+    }
+
+    .details {
+      grid-column: 1 / 5;
+      grid-row: 4;
+      align-self: start;
+    }
+
+    .details p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .details .venue {
+      margin-top: 16px;
+    }
+
+    .details .admission {
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="grid">
+      <header class="title-block">
+        <h1>Form und<br>Gegenform</h1>
+        <p class="subtitle">Fünf Vorträge über Typographie</p>
+      </header>
+
+      <section class="lectures" aria-label="Lectures">
+        <span>14. Oktober</span>
+        <span class="dot">·</span>
+        <span>Anna Keller</span>
+        <span class="dot">·</span>
+        <span>Der weisse Raum</span>
+
+        <span>21. Oktober</span>
+        <span class="dot">·</span>
+        <span>Peter Brunner</span>
+        <span class="dot">·</span>
+        <span>Rhythmus und Wiederholung</span>
+
+        <span>28. Oktober</span>
+        <span class="dot">·</span>
+        <span>Lea Moser</span>
+        <span class="dot">·</span>
+        <span>Grauwerte der Schrift</span>
+
+        <span>4. November</span>
+        <span class="dot">·</span>
+        <span>Jonas Weber</span>
+        <span class="dot">·</span>
+        <span>Kontraste</span>
+
+        <span>11. November</span>
+        <span class="dot">·</span>
+        <span>Marta Frei</span>
+        <span class="dot">·</span>
+        <span>Schrift und Bild</span>
+      </section>
+
+      <footer class="details">
+        <p>jeweils 19.30 Uhr</p>
+        <p class="venue">Schule für Gestaltung / Aula / Vogelsangstrasse 15</p>
+        <p class="admission">Eintritt frei</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

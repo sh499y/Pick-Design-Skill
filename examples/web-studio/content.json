@@ -1,0 +1,33 @@
+{
+  "lang": "pl",
+  "title": "Pion — studio projektowe",
+  "description": "Identyfikacje, plakaty i strony dla instytucji kultury.",
+  "skip": "Przejdź do treści",
+  "brand": "Studio Pion",
+  "nav": [{"label": "Prace", "href": "#prace"}, {"label": "Archiwum", "href": "#archiwum"}, {"label": "Studio", "href": "#studio"}, {"label": "Kontakt", "href": "#kontakt"}],
+  "hero": {
+    "title": "Porządek, który widać.",
+    "lead": "Projektujemy identyfikacje, plakaty i strony dla instytucji kultury.",
+    "action": "Zobacz prace",
+    "href": "#prace",
+    "meta": [["Studio", "Gdańsk, od 2017"], ["Zakres", "Identyfikacja, druk, web"]]
+  },
+  "sections": [
+    {"type": "media", "src": "img/hall.svg", "alt": "Kompozycja: czerwone półkola na czarnym tle", "ratio": 2.2, "caption": "Filharmonia, sezon 2026/27. System plakatów oparty na jednym łuku."},
+    {"type": "cards", "id": "prace", "label": "Wybrane prace", "note": "Każdy projekt zaczyna się od treści, potem dostaje siatkę.", "items": [
+      {"src": "img/poster.svg", "alt": "Plakat z czarnym skosem i czerwonym kołem", "title": "Muzeum Miasta", "meta": "Plakaty wystaw, 2026"},
+      {"src": "img/signs.svg", "alt": "Cztery jasne słupki i czerwony kwadrat", "title": "Biblioteka Oliwska", "meta": "Oznakowanie, 2025"},
+      {"src": "img/book.svg", "alt": "Koło podzielone na czarną i jasną połowę", "title": "Dwie połowy", "meta": "Książka, 2025"},
+      {"src": "img/fest.svg", "alt": "Jasne łuki na granatowym tle", "title": "Festiwal Fala", "meta": "Identyfikacja i strona, 2024"}
+    ]},
+    {"type": "statement", "text": "Mniej elementów. Większe różnice między nimi.", "action": "Jak pracujemy", "href": "#studio"},
+    {"type": "list", "id": "archiwum", "label": "Archiwum", "items": [
+      {"title": "Teatr Stoczniowy", "meta": "Identyfikacja", "year": "2024"},
+      {"title": "Kwartalnik Brzeg", "meta": "Projekt pisma i skład", "year": "2023"},
+      {"title": "Targi Druku", "meta": "Katalog i plakaty", "year": "2022"},
+      {"title": "Galeria Punkt", "meta": "Strona internetowa", "year": "2021"}
+    ]},
+    {"type": "text", "id": "studio", "label": "Studio", "lead": "Dwie osoby, jedna siatka i żadnych ozdób bez powodu.", "body": "Pracujemy na małej liczbie stopni pisma i jednym kolorze akcentu. Dzięki temu hierarchia wynika z wielkości i światła.\n\nNajpierw porządkujemy treść. Dopiero potem rysujemy."}
+  ],
+  "footer": [["Studio Pion", ["ul. Przykładowa 4", "80-000 Gdańsk"]], ["Napisz", ["studio@example.com"]], ["Godziny", ["pon–pt 10–17"]]]
+}

@@ -130,7 +130,6 @@ export function componentsStep(spec) {
     ["Title/5 column title", "Column title", t(body, fam, w.regular)],
     ["Title/6 italic", "Italic title", t(body, fam, w.regular, { italic: true })],
     ["Title/7 bold, no empty line", "Bold, directly over the text", t(body, fam, w.bold)],
-    ["Title/8 over a rule", "Title over a rule", t(body, fam, w.semibold, { rule: true })],
     ["Text/Subtitle", "Subtitle", t(body, fam, w.semibold)],
     ["Text/Body", "Body text on the line module. The grid makes it possible to bring together all elements of design.", t(body, fam, w.regular)],
     ["Text/Caption", "Caption: light weight on the caption module.", t(caption, fam, w.light)],
@@ -161,15 +160,7 @@ for (const it of items) {
   text.resize(width, s.lineHeightPx);
   text.growType = "auto-height";
   penpotUtils.setParentXY(text, spec.module * 2, y);
-  let main = text;
-  if (s.rule) {
-    const rule = penpot.createRectangle();
-    lib.appendChild(rule);
-    rule.resize(width, 1);
-    penpotUtils.setParentXY(rule, spec.module * 2, y + s.lineHeightPx * 2 - 1);
-    rule.fills = [{ fillColor: spec.colors.ink.toUpperCase(), fillOpacity: 1 }];
-    main = penpot.group([text, rule]);
-  }
+  const main = text;
   main.name = it.name;
   const comp = penpot.library.local.createComponent([main]);
   comp.name = it.name;

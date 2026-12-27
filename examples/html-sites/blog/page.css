@@ -1,5 +1,0 @@
-.essay { max-width: 23rem; }
-.essay h2 { margin-block-start: var(--line-module); }
-.post-list { list-style: none; padding: 0; }
-.post-list li + li { margin-block-start: var(--line-module); }
-.post-list a { color: inherit; }

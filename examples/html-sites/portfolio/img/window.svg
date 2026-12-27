@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
-  <rect width="800" height="800" fill="#cfcabe"/>
-  <rect x="90" y="90" width="620" height="620" fill="#111"/>
-  <rect x="130" y="130" width="250" height="540" fill="#f4f1ea"/>
-  <rect x="420" y="130" width="250" height="250" fill="#d0021b"/>
-  <rect x="420" y="420" width="250" height="250" fill="#f4f1ea"/>
-</svg>

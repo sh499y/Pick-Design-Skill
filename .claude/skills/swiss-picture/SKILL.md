@@ -30,7 +30,7 @@ A field needs a picture and the brief has no photograph. Also when a series of p
 - Closed geometric pictures take the field width ([`media-in-grid.md`](../../../knowledge/packs/media-in-grid.md)).
 - Prefer fewer picture sizes across a page ([`fundamentals.md`](../../../knowledge/packs/fundamentals.md)).
 - A 9-square may plan picture positions; hide it in the finished picture ([`conflicts.md`](../../../knowledge/conflicts.md)).
-- Examples of this language: [`examples/html-sites/`](../../../examples/html-sites/).
+- Examples of this language: [`examples/web-studio/img/`](../../../examples/web-studio/img/).
 
 ## Do not
 - Draw a grey rectangle and call it a picture.

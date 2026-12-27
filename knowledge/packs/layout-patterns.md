@@ -17,7 +17,7 @@ CSS: [templates/patterns.css](../../templates/patterns.css). Presets: [grid-pres
 | 5 | Above the column, same size, one empty line | `.title-5` |
 | 6 | Italic, same size; common for subtitles | `.title-6` |
 | 7 | Like 2, but directly over the text with no empty line | `.title-7` |
-| 8 | Over a rule that separates it from the text | `.title-8` |
+| 8 | Over a rule. **Not used here: no separator lines.** | none |
 
 The title's position follows the overall design of the work. Keep titles the same size and in the same position on every page (scan p.123).
 

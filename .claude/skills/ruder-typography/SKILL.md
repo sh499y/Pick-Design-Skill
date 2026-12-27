@@ -6,6 +6,7 @@ description: >-
   and grey values, black-plus-red proportions, rhythm, and type-with-image.
   Use when designing a poster, judging whitespace or contrast, setting body
   measure, pairing type and pictures, or adding a second colour.
+disable-model-invocation: true
 ---
 
 # Ruder typography

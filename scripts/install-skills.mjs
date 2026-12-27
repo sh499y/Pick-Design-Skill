@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Install the grid skills as personal Cursor skills (~/.cursor/skills) so they work in every
+ * Install the grid skills as personal Claude Code skills (~/.claude/skills) so they work in every
  * project. Relative script and knowledge paths are rewritten to absolute paths into this repo.
  *
  *   node scripts/install-skills.mjs            # install / update
@@ -13,19 +13,18 @@ import path from "node:path";
 import { ROOT, parseArgs, die } from "./lib/cli.mjs";
 
 const MARKER = ".installed-from";
-const args = parseArgs(process.argv, { defaults: { target: path.join(os.homedir(), ".cursor", "skills") } });
+const args = parseArgs(process.argv, { defaults: { target: path.join(os.homedir(), ".claude", "skills") } });
 
 if (args.help) {
   console.log(`Usage: node scripts/install-skills.mjs [--target <dir>] [--dry-run] [--uninstall]
-Default target: ~/.cursor/skills (personal skills, available in every project).
+Default target: ~/.claude/skills (personal skills, available in every project).
 Skills keep pointing at ${ROOT} for scripts and knowledge: do not move this folder,
 or re-run the installer after moving it.`);
   process.exit(0);
 }
 
-const source = path.join(ROOT, ".cursor", "skills");
+const source = path.join(ROOT, ".claude", "skills");
 const target = path.resolve(String(args.target));
-if (target.includes(`${path.sep}skills-cursor`)) die("Refusing to write into skills-cursor (reserved for Cursor built-in skills).");
 const skills = fs.readdirSync(source).filter((d) => fs.existsSync(path.join(source, d, "SKILL.md")));
 
 function rewrite(text, root = ROOT) {

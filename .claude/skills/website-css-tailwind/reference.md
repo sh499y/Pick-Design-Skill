@@ -64,15 +64,6 @@ Use this path when the user asks for HTML, or when the page needs a skip link, s
 
 Site header and footer sit in `.page`, outside the field grid, and share the same centered type-area width as `main`. Nav is a local flex row. Primary controls use `min-height: calc(2 * var(--line-module))`.
 
-`templates/page-shell.css` left-aligns the type area with a wider right margin. That shell is for posters. After loading it, the page sheet overrides the website frame:
-
-```css
-.page { padding-inline: clamp(1rem, 5vw, 4rem); }
-.page .grid-wrap,
-.site-header,
-.site-footer { margin-inline: auto; }
-```
-
 ### Page types
 | Page | Start preset | Reading columns | Pictures |
 |---|---|---|---|
@@ -93,7 +84,7 @@ A product or work card is the grid item. The picture fills the upper part of the
 3. Load [`templates/patterns.css`](../../../templates/patterns.css) and [`templates/page-shell.css`](../../../templates/page-shell.css). Keep spacing on `--line-module`. Override the shell to the centered website frame above.
 4. For a complete static Swiss page whose blocks fit `content.json`, `node scripts/scaffold-page.mjs` is enough. Add skip link, nav, footer, and meta description afterwards if the scaffold omitted them.
 
-Stylesheet order: font tokens → type scale → patterns → page shell → grid CSS → page sheet.
+Stylesheet order: font tokens → type scale → patterns → page shell → grid CSS → [`templates/components.css`](../../../templates/components.css) → page sheet.
 
 ## Tailwind path
 Use the project's Tailwind major version. Tokens still come from the scripts above.
@@ -108,9 +99,10 @@ Use the project's Tailwind major version. Tokens still come from the scripts abo
 ```css
 @import "tailwindcss";
 
-@theme {
+/* Theme names must differ from token names (font-title, not font-display), or the variable refers to itself. */
+@theme inline {
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-title: var(--font-display);
   --spacing-line: var(--line-module);
   --text-body: var(--size-body);
   --text-body--line-height: var(--lh-body);
@@ -122,7 +114,7 @@ Use the project's Tailwind major version. Tokens still come from the scripts abo
   --color-tint: var(--tint, #e9e7e2);
 }
 ```
-Then use `p-line`, `mt-line`, `gap-line`, `text-body`, `font-sans`, `text-ink`, `bg-paper`. Add `--text-display-*` from `--size-display-*` the same way.
+Then use `p-line`, `mt-line`, `gap-line`, `text-body`, `font-sans`, `text-ink`, `bg-paper`. Add `--text-display-*` from `--size-display-*` the same way. Use `font-title` for headings.
 
 ### Tailwind v3 (`tailwind.config`)
 ```js
@@ -158,7 +150,7 @@ export default {
 | Columns | preset grid, `grid-cols-[repeat(var(--cols),minmax(0,1fr))]` | a second 12-col marketing grid on the same page |
 | Type | `text-body`, `text-caption`, display sizes from the scale | `text-lg` / `text-xl` unless they match `--size-*` |
 | Colour | ink / paper / one accent | a rainbow of default palette stops |
-| Page frame | centered type area, equal side padding | poster-style left type area with a wider right margin |
+| Page frame | wide 12 columns, content on columns 1, 4, 7 | a centred narrow column, `container mx-auto` |
 
 Flex is for a local row inside a field (nav, button group, caption + meta). The page itself stays on CSS Grid fields.
 
@@ -222,5 +214,6 @@ Ruder:
 Web:
 - landmarks, headings, labels, alt, focus, contrast;
 - 1440 / 800 / 390;
-- type area centered on the viewport, equal side margins;
+- `audit-web.mjs` reports no errors;
+- no separator lines;
 - Tailwind (if used) still reads the book tokens.

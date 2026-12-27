@@ -93,7 +93,7 @@ export function emitWeb(model, options = {}) {
     }
     if (cols === 1) {
       lines.push(`  ${sel} { grid-template-rows: none; grid-auto-rows: auto; }`);
-      lines.push(`  ${sel} > .field-media { aspect-ratio: var(--media-ratio, 3 / 2); }`);
+      lines.push(`  ${sel} > .field-media { height: calc(round(nearest, 100cqw / var(--media-ratio, 1.5), var(--line-module)) - var(--trim)); }`);
       lines.push(`  ${sel} > .field-empty, ${sel}.grid-overlay > * { display: none; }`);
     }
     lines.push(`}`);
@@ -126,15 +126,19 @@ ${sel} {
 
 ${sel} > * { min-width: 0; }
 
-/* Text inside fields: picture edges meet cap height and baseline.
+/* Text inside fields: half the trim moves up, so picture edges meet cap height and baseline.
+ * A shift (not text-box trim) stays the same whatever element comes first in the field.
  * Zero specificity so caption / title classes can set their own line-height. */
 :where(${sel} .field-text) {
   line-height: var(--line-module);
-  text-box: trim-both cap alphabetic;
+  position: relative;
+  top: calc(var(--trim) / -2);
+  /* Text taller than its field grows the row by whole lines, never by a fraction. */
+  margin-block-end: calc(-1 * var(--trim));
 }
 
 /* Size containment: a picture never grows its field rows; the grid decides its size. */
-${sel} .field-media { margin: 0; overflow: hidden; contain: size; }
+${sel} .field-media { margin: 0; contain: size; }
 ${sel} .field-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 ${model.textColumns ? `\n${sel} > .text-col { grid-column: span ${textSpan}; }\n${sel} > .caption-col { grid-column: span ${model.columns / model.captionColumns}; }\n` : ""}
 ${fields.map((f) => f.rule).join("\n")}

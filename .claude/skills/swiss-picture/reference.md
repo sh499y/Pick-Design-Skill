@@ -12,7 +12,7 @@ Knowledge stays in the packs and JSON. This file is the drawing contract: how th
 | Black, red, proportions | [`knowledge/packs/ruder-colour-proportions.md`](../../../knowledge/packs/ruder-colour-proportions.md), [`knowledge/ruder-typography.json`](../../../knowledge/ruder-typography.json) |
 | Series, type and image, 9-square | [`knowledge/packs/ruder-rhythm-variation-image.md`](../../../knowledge/packs/ruder-rhythm-variation-image.md), [`knowledge/conflicts.md`](../../../knowledge/conflicts.md) |
 | Faces | `swiss-typefaces`, [`knowledge/typefaces.json`](../../../knowledge/typefaces.json) |
-| Worked pictures | [`examples/html-sites/`](../../../examples/html-sites/) |
+| Worked pictures | [`examples/web-studio/img/`](../../../examples/web-studio/img/) |
 
 ## SVG contract
 ```svg

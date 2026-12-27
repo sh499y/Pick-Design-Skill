@@ -8,7 +8,7 @@
  *   node scripts/penpot-mcp.mjs exec snippet.js
  *   node scripts/export-design.mjs --preset 20 --format penpot --step board | node scripts/penpot-mcp.mjs exec -
  *
- * Server URL: $PENPOT_MCP_URL, or the "penpot" entry in ~/.cursor/mcp.json.
+ * Server URL: $PENPOT_MCP_URL, or the "penpot" entry in ~/.claude.json.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -17,9 +17,9 @@ import { die } from "./lib/cli.mjs";
 
 function serverUrl() {
   if (process.env.PENPOT_MCP_URL) return process.env.PENPOT_MCP_URL;
-  const cfg = path.join(os.homedir(), ".cursor", "mcp.json");
+  const cfg = path.join(os.homedir(), ".claude.json");
   const url = fs.existsSync(cfg) ? JSON.parse(fs.readFileSync(cfg, "utf8")).mcpServers?.penpot?.url : null;
-  if (!url) die("Set PENPOT_MCP_URL or add a \"penpot\" server with a url to ~/.cursor/mcp.json");
+  if (!url) die("Set PENPOT_MCP_URL or add a \"penpot\" server with a url to ~/.claude.json");
   return url;
 }
 

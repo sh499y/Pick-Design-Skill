@@ -7,6 +7,7 @@ description: >-
   module, title/caption patterns and a G-key grid overlay. Use when asked to
   build a landing page, article, portfolio, poster-like or "Swiss/International
   style" website, or to lay out content on a grid.
+disable-model-invocation: true
 ---
 
 # Swiss page builder
@@ -33,7 +34,7 @@ Orchestrates the other grid skills into one working page.
    node scripts/scaffold-page.mjs --preset 32 --face garamond --display akzidenz --body-px 18 \
      --content content.json --out site/ --force
    ```
-   Options: `--body-px`, `--line-px` (line module), `--title-style 1-8`, `--alt <family>`, `--max-width`, `--min-col`.
+   Options: `--body-px`, `--line-px` (line module), `--title-style 1-7`, `--alt <family>`, `--max-width`, `--min-col`.
 6. **Verify visually.** Open `index.html`, then press **G** (or add `?grid`) to show the fields and the line module. Check at about 1440, 800 and 390 px. Headless check:
    ```bash
    firefox --headless -no-remote -profile /tmp/ffp --window-size=1440,1300 \
@@ -60,6 +61,7 @@ Orchestrates the other grid skills into one working page.
 To customise, edit the content JSON or override the custom properties. Rerun the scaffold rather than hand-editing the grid CSS.
 
 ## Rules
+- Do not draw separator lines: no `<hr>`, hairlines, dividers or rules under titles. Separate with space, size or a colour block.
 - Do not add arbitrary pixel margins between blocks. Use `.space-N` (whole lines) or empty fields.
 - Do not mix two faces of the same style group. The script refuses.
 - Do not centre the whole composition on an axis. The page shell is asymmetric on purpose.

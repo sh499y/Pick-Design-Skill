@@ -16,12 +16,17 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
 
 .field-media { display: flex; flex-direction: column; }
 .field-media > img, .field-media > .placeholder { flex: 1 1 auto; min-height: 0; }
-.field-media > figcaption { flex: none; margin-block-start: var(--trim); }
+.field-media > figcaption {
+  flex: none;
+  margin-block-start: var(--trim);
+  line-height: var(--line-module);
+  top: calc(mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - var(--line-module) / 2 - var(--cap-height, 0.72) * var(--size-caption, 0.875rem) / 2 + var(--trim) / 2, var(--line-module)) - var(--line-module) / 2);
+}
 .has-gutter-captions .field-media { position: relative; overflow: visible; }
 .has-gutter-captions .field-media > figcaption {
   position: absolute;
-  inset-block-start: 100%;
   inset-inline: 0;
+  top: calc(100% + mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - var(--line-module) / 2 - var(--cap-height, 0.72) * var(--size-caption, 0.875rem) / 2 - var(--trim) / 2, var(--line-module)) - var(--line-module) / 2);
 }
 
 .placeholder {

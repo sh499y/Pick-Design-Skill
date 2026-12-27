@@ -27,7 +27,7 @@ function help() {
   --alt <n|family>     Alternative Google family for the body face
   --body-px <n>        Body size in px [16]
   --line-px <n>        Line module in px [body x 1.5, rounded to a multiple of 4]
-  --title-style <1-8>  Default title placement from the book (scan p.40-41) [3]
+  --title-style <1-7>  Default title placement from the book (scan p.40-41) [3]
   --content <file>     Content JSON (see templates/content.schema.md); demo content if omitted
   --max-width <rem>    Widest type area [72]
   --min-col <rem>      Narrowest column before collapsing [11]

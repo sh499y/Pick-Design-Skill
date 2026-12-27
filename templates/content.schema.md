@@ -21,7 +21,7 @@
 - Blocks are auto-placed in order, left to right and top to bottom. Use `empty` fields for deliberate white space. On one column they disappear.
 - `style` selects the book's title placement 1–8 (scan p.40–41); the default comes from `--title-style`.
 - `class` adds pattern classes from `templates/patterns.css`: `ragged`, `ragged-no-hyphens`, `indent`, `with-marginalia`, `accent`, `space-1`…`space-4`.
-- `headingClass` defaults to `subtitle` (whole empty line before and after). Use `title-2`, `title-6`, `title-7` or `title-8` for other placements.
+- `headingClass` defaults to `subtitle` (whole empty line before and after). Use `title-2`, `title-6` or `title-7` for other placements.
 - Images without `src` render as tinted placeholders labelled with their span.
 - `theme` keys become custom properties on `:root`.
 - `html` is inserted unescaped. Only use trusted markup.

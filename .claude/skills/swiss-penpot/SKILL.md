@@ -14,9 +14,9 @@ description: >-
 The design file and the code come from one model: `scripts/lib/design-spec.mjs` uses the same presets and type scale as `emit-css-grid` and `scaffold-page`.
 
 ## Prerequisites
-- Penpot MCP connected in Cursor. In Penpot: *Your account → Integrations → MCP Server*, add the server URL in Cursor's MCP settings, then in the file choose *File → MCP Server → Connect*.
+- Penpot MCP connected in Claude Code. In Penpot: *Your account → Integrations → MCP Server*, add the server URL with `claude mcp add --transport http penpot <url>`, then in the file choose *File → MCP Server → Connect*.
 - Penpot 2.14+ (tokens in the Plugin API).
-- If the MCP tools are missing but the server is in `~/.cursor/mcp.json`, pipe snippets through `node scripts/penpot-mcp.mjs exec -` (see [reference.md](reference.md), "Without native MCP tools"). Without any server, fall back to the files: `--format dtcg` for a manual token import, and `--format spec` for reference.
+- If the MCP tools are missing but the server is in `~/.claude.json`, pipe snippets through `node scripts/penpot-mcp.mjs exec -` (see [reference.md](reference.md), "Without native MCP tools"). Without any server, fall back to the files: `--format dtcg` for a manual token import, and `--format spec` for reference.
 
 ## Workflow
 1. **Read-only check first.** Call `high_level_overview` to see the pages and boards. The API facts are in [reference.md](reference.md) under "Verified API facts".

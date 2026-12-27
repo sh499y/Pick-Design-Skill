@@ -17,7 +17,7 @@ Candidate books, in order of priority:
 - **Raw material stays local.** PDFs, OCR output, cleaned full text and scans are copyrighted. They live in git-ignored folders. Git holds only our own work: rules, numbers, paraphrases, short quotes (one or two sentences) and figure descriptions.
 - **Every rule points to a page.** A rule without a page anchor is not knowledge, it is an opinion.
 - **Numbers are code.** Measurements, scales, grids and palettes go into JSON and are covered by tests, not only described in prose.
-- **The benchmark decides.** A book is "added" when an evaluation round shows it improved the output without regressions (see `bench/ab/`).
+- **The benchmark decides.** A book is "added" when an evaluation round shows it improved the output without regressions (see `bench/web/`).
 
 ## Layout
 
@@ -173,7 +173,7 @@ Done when: the skill loads, its examples run, and the tests pass.
 
 ### 10. Benchmark
 
-- Run an evaluation round before the change (baseline) and after it, with the same model and the same briefs (`bench/ab/`).
+- Run an evaluation round before the change (baseline) and after it, with the same model and the same briefs (`bench/web/`).
 - Accept the book when the scores improve without new failure patterns. Write the result into `manifest.json` (`impact`).
 
 ### 11. Commit

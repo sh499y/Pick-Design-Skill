@@ -35,7 +35,7 @@ Token set name: `swiss/<preset>-<target>`. The DTCG file uses Penpot's `$type` n
 If a later Penpot version behaves differently, fix `scripts/lib/penpot-code.mjs` and this list.
 
 ## Without native MCP tools
-If the Penpot server is configured in `~/.cursor/mcp.json` but its tools are not loaded in the session, use the bundled client (it reads the URL from `$PENPOT_MCP_URL` or `mcp.json`; never print the user token):
+If the Penpot server is configured in `~/.claude.json` but its tools are not loaded in the session, use the bundled client (it reads the URL from `$PENPOT_MCP_URL` or `mcp.json`; never print the user token):
 ```bash
 node scripts/export-design.mjs --preset 20 --format penpot --step board | node scripts/penpot-mcp.mjs exec -
 node scripts/penpot-mcp.mjs call high_level_overview

@@ -7,6 +7,7 @@ description: >-
   enforces the no-same-style mixing rule, and emits the <link> URL, font-family
   stacks, role weights and cap-height for baseline trim. Use when picking fonts,
   font pairing, Google Fonts, "Helvetica-like" or "Swiss" type for a website.
+disable-model-invocation: true
 ---
 
 # Swiss typefaces → Google Fonts

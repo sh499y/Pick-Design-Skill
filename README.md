@@ -17,18 +17,18 @@ One model drives every output. The web page (CSS), the Penpot file (tokens, guid
 | `knowledge/ruder-typography.json` | Ruder's numbers: 50–60 letter measure, 15 contrasts, 21 Univers founts, 24 picture positions on a 9-square |
 | `knowledge/conflicts.md` | Where Ruder and Müller-Brockmann differ, and which rule to apply |
 | `knowledge/books/ruder-typography/` | Book card, errata and figure descriptions (raw scans stay local) |
-| `.cursor/skills/*` | Cursor agent skills (English) |
+| `.claude/skills/*` | Claude Code agent skills (English) |
 | `scripts/` | Node CLIs (no dependencies) and their libraries in `scripts/lib/` |
 | `templates/` | HTML/CSS template for generated pages |
-| `examples/` | Two generated pages with screenshots, plus `examples/html-sites/` (blog, portfolio, shop) |
+| `examples/` | Two generated pages with screenshots, plus `examples/web-studio/` (screen layout) |
 
 ## Skills
 
 | Skill | Invocation | Purpose |
 |---|---|---|
-| `website-css-tailwind` | auto | Builds a website in CSS or Tailwind: book grid and type rules, semantic HTML, responsive layout, accessibility |
-| `swiss-page-builder` | auto | Builds a complete web page: preset, typeface, responsive grid, type scale, title/caption patterns, grid overlay (G key) |
-| `swiss-typefaces` | auto | Maps the book's faces to Google Fonts and enforces the no-same-style mixing rule |
+| `website-css-tailwind` | auto | The entry skill for websites: screen layout (`scaffold-web`), browser audit, semantic HTML, accessibility, Tailwind |
+| `swiss-page-builder` | manual | Builds a complete web page: preset, typeface, responsive grid, type scale, title/caption patterns, grid overlay (G key) |
+| `swiss-typefaces` | manual | Maps the book's faces to Google Fonts and enforces the no-same-style mixing rule |
 | `swiss-penpot` | auto | Brings the grid into Penpot via MCP: tokens, boards with guides, components, content, audit |
 | `swiss-grid-fundamentals` | manual | Fields, whole-line gutters, choosing a grid |
 | `modular-css-grid-builder` | manual | Grid math and CSS from the presets |
@@ -36,14 +36,23 @@ One model drives every output. The web page (CSS), the Penpot file (tokens, guid
 | `typography-measure-leading` | manual | Measure, leading, type pairing |
 | `page-margins-and-type-area` | manual | Type area and unequal margins |
 | `media-in-grid` | manual | Pictures, captions and tint blocks in fields |
-| `ruder-typography` | auto | Measure, counterform, contrast, grey, colour, rhythm, type and image |
+| `ruder-typography` | manual | Measure, counterform, contrast, grey, colour, rhythm, type and image |
 | `swiss-picture` | auto | Draws a flat geometric picture for a grid field from the book colour, contrast, and counterform rules |
 
-Install them for all projects (copies to `~/.cursor/skills` with absolute paths):
+Install them for all projects (copies to `~/.claude/skills` with absolute paths):
 
 ```bash
 npm run install-skills          # --dry-run, --uninstall
 ```
+
+## Websites
+
+```bash
+node scripts/scaffold-web.mjs --content examples/web-studio/content.json --out /tmp/site
+node scripts/audit-web.mjs --in /tmp/site/index.html --shots /tmp/shots
+```
+
+`scaffold-web` builds a screen-first page from `templates/web.css` ([schema](templates/web.schema.md)). `audit-web` renders it in headless Chrome at 1440, 800 and 390 px and reports overflow, wrong body size, clipped text, contrast, missing alt, separator lines, baselines off the line grid and long measure. Fonts: TeX Gyre Heros (`templates/fonts`, GUST Font License) by default; Safari ignores the metric overrides, so baselines can differ there by a few pixels.
 
 ## Quick start
 
@@ -93,13 +102,13 @@ What it produces:
 
 - **Tokens.** A token set `swiss/<preset>-<target>` with the line module and its multiples, grid gaps and trim, column widths, margins, fonts, weights, the type scale (sizes, line heights, typography composites) and colours.
 - **Board.** Column and row guides, a hidden square guide for the line module, and an inner "Type area (grid layout)" board with fixed tracks and token-bound gaps.
-- **Components.** Titles 1–8 (scan p.40–41), subtitle, body, caption, folio and a picture field.
+- **Components.** Titles 1–7 (scan p.40–41), subtitle, body, caption, folio and a picture field.
 - **Content.** The same `content.json` as `scaffold-page`, placed into grid cells with spans, with captions one trim below pictures.
 - **Audit.** It reads a board back and checks it against the book's rules.
 
 Targets: `web` gives a 1440 px frame identical to the generated CSS. `a4` gives the book page with 9/12 Didot type, in points by default or in pixels with `--dpi 96` (794 × 1123 boards).
 
-If the MCP tools are not loaded in the agent session, `scripts/penpot-mcp.mjs` talks to the server configured in `~/.cursor/mcp.json` (or `$PENPOT_MCP_URL`):
+If the MCP tools are not loaded in the agent session, `scripts/penpot-mcp.mjs` talks to the server configured in `~/.claude.json` (or `$PENPOT_MCP_URL`):
 
 ```bash
 node scripts/export-design.mjs --preset 20 --format penpot --step tokens | node scripts/penpot-mcp.mjs exec -
@@ -141,7 +150,7 @@ sequenceDiagram
     Note over P: board "Swiss 20 · web":<br/>column/row guides, module square,<br/>inner grid-layout board, gaps = tokens
     A->>E: --step components
     A->>P: execute_code
-    Note over P: Title/1–8, Subtitle, Body, Caption,<br/>Folio, Field/Picture
+    Note over P: Title/1–7, Subtitle, Body, Caption,<br/>Folio, Field/Picture
     A->>E: --step content --content content.json
     A->>P: execute_code
     Note over P: blocks in grid cells with spans,<br/>captions one trim below pictures
@@ -177,7 +186,7 @@ Rules the skill follows:
 - Every step and the audit get the same flags (`--preset`, `--target`, `--face`, `--body-px`, `--dpi`). Otherwise the audit compares against a different grid.
 - Fonts are Google Fonts substitutes only. The book's originals are commercial.
 
-Verified Penpot API facts and the audit rule table are in `.cursor/skills/swiss-penpot/reference.md`.
+Verified Penpot API facts and the audit rule table are in `.claude/skills/swiss-penpot/reference.md`.
 
 ## Book source (local only)
 
@@ -187,7 +196,7 @@ The books are copyrighted, so their text and scans are git-ignored. The skills a
 node scripts/ocr-clean-extract.mjs --book ruder-typography
 ```
 
-How a further book is added: [`docs/adding-books.md`](docs/adding-books.md). Round r1 of the A/B bench is in [`bench/ab/rounds/r1/REPORT.md`](bench/ab/rounds/r1/REPORT.md): after Ruder was added, baseline still won 5 of 6 briefs.
+How a further book is added: [`docs/adding-books.md`](docs/adding-books.md). Website briefs for judging changes are in [`bench/web/`](bench/web/README.md).
 
 ## Requirements
 

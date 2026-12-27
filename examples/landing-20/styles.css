@@ -37,11 +37,11 @@ h1, h2, h3, .title { font-family: var(--font-display); font-weight: var(--weight
  *          --weight-* and --font-* (font-stack --css), --row-track/--row-gap/--col-gap (emit-css-grid).
  */
 
-:root {
+/* Defaults only: zero specificity, so generated type tokens win whatever the order. */
+:where(:root) {
   --line-module: 1.5rem;
   --size-body: 1rem;
   --lh-body: var(--line-module);
-  --rule: 1px;
 }
 
 body {
@@ -65,7 +65,7 @@ p + p { margin-block-start: var(--line-module); }
 /* A band reserved above/below a picture grid, e.g. 3 lines for titles, 8 for captions (scan p.95). */
 .band { min-height: calc(var(--band-lines, 3) * var(--line-module)); }
 
-/* --- Title placements, examples 1-8 (scan p.40-41) ------------------------------------ */
+/* --- Title placements, examples 1-7 (scan p.40-41) ------------------------------------ */
 /* 1: same size as text, set apart by white space only. Elegant, restrained. */
 .title-1 { font: inherit; margin-block-end: calc(2 * var(--line-module)); }
 /* 2: bold, same size, one empty line before the text. */
@@ -99,16 +99,6 @@ p + p { margin-block-start: var(--line-module); }
 .title-6 { font: inherit; font-style: italic; margin-block-end: var(--line-module); }
 /* 7: bold, same size, directly over the text with no empty line. */
 .title-7 { font: inherit; font-weight: var(--weight-bold, 700); }
-/* 8: title over a rule that separates it from the text. The rule is painted, not a border,
- * so the block stays a whole number of lines tall. */
-.title-8 {
-  font: inherit;
-  font-weight: var(--weight-semibold, 600);
-  padding-block-end: var(--line-module);
-  margin-block-end: var(--line-module);
-  background: linear-gradient(currentColor, currentColor) left bottom / 100% var(--rule) no-repeat;
-}
-
 /* Subtitle: same size as the text, one whole empty line before and after (scan p.96). */
 .subtitle {
   font: inherit;
@@ -169,6 +159,44 @@ p + p { margin-block-start: var(--line-module); }
 .folio-beside-first { position: absolute; inset-block-start: 0; inset-inline-start: calc(100% + var(--col-gap, 1.5rem)); } /* ex. 6 */
 .folio-top-center   { margin-block-end: var(--line-module); text-align: center; }  /* ex. 8, reference works */
 
+/* --- Baselines ----------------------------------------------------------------------------
+ * A line box of height L holds its baseline at about (L + cap-height) / 2. Larger and smaller
+ * sizes are shifted (without changing the flow) onto the baseline of the body text. */
+.title-3 {
+  letter-spacing: -0.02em;
+  position: relative;
+  top: calc(mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - (var(--lh-display-2, calc(2 * var(--line-module)))) / 2 - var(--display-cap-height, 0.72) * (var(--size-display-2, 2.5rem)) / 2, var(--line-module)) - var(--line-module) / 2);
+}
+.title-4 {
+  letter-spacing: -0.025em;
+  position: relative;
+  top: calc(mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - (var(--lh-display-3, calc(3 * var(--line-module)))) / 2 - var(--display-cap-height, 0.72) * (var(--size-display-3, 3.75rem)) / 2, var(--line-module)) - var(--line-module) / 2);
+}
+@container grid (max-width: 36rem) {
+  .title-4 {
+    position: relative;
+  top: calc(mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - (var(--lh-display-2, calc(2 * var(--line-module)))) / 2 - var(--display-cap-height, 0.72) * (var(--size-display-2, 2.5rem)) / 2, var(--line-module)) - var(--line-module) / 2);
+  }
+}
+.caption, .marginal {
+  position: relative;
+  top: calc(mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - (var(--lh-caption, var(--line-module))) / 2 - var(--cap-height, 0.72) * (var(--size-caption, 0.875rem)) / 2, var(--line-module)) - var(--line-module) / 2);
+}
+/* Intermediate step between text and titles: three lines = four body lines. */
+.lead {
+  font-size: calc(1.5 * var(--size-body));
+  line-height: calc(4 * var(--line-module) / 3);
+  margin-block-end: var(--line-module);
+}
+
+/* A caption set directly as a field needs both shifts: onto the baseline and up by half the trim. */
+.field-text.caption {
+  line-height: var(--line-module);
+  top: calc(mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - var(--line-module) / 2 - var(--cap-height, 0.72) * var(--size-caption, 0.875rem) / 2, var(--line-module)) - var(--line-module) / 2 - var(--trim) / 2);
+}
+/* Readable columns in wide fields. */
+section.field-text p { max-width: 25em; }
+
 
 /* Page shell: asymmetric margins in whole lines (head < foot), type area on the left,
  * not on a central axis. The white background is an active part of the design. */
@@ -188,12 +216,17 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
 
 .field-media { display: flex; flex-direction: column; }
 .field-media > img, .field-media > .placeholder { flex: 1 1 auto; min-height: 0; }
-.field-media > figcaption { flex: none; margin-block-start: var(--trim); }
+.field-media > figcaption {
+  flex: none;
+  margin-block-start: var(--trim);
+  line-height: var(--line-module);
+  top: calc(mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - var(--line-module) / 2 - var(--cap-height, 0.72) * var(--size-caption, 0.875rem) / 2 + var(--trim) / 2, var(--line-module)) - var(--line-module) / 2);
+}
 .has-gutter-captions .field-media { position: relative; overflow: visible; }
 .has-gutter-captions .field-media > figcaption {
   position: absolute;
-  inset-block-start: 100%;
   inset-inline: 0;
+  top: calc(100% + mod(var(--line-module) + var(--cap-height, 0.72) * var(--size-body) / 2 - var(--line-module) / 2 - var(--cap-height, 0.72) * var(--size-caption, 0.875rem) / 2 - var(--trim) / 2, var(--line-module)) - var(--line-module) / 2);
 }
 
 .placeholder {
@@ -252,15 +285,19 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
 
 .grid-20 > * { min-width: 0; }
 
-/* Text inside fields: picture edges meet cap height and baseline.
+/* Text inside fields: half the trim moves up, so picture edges meet cap height and baseline.
+ * A shift (not text-box trim) stays the same whatever element comes first in the field.
  * Zero specificity so caption / title classes can set their own line-height. */
 :where(.grid-20 .field-text) {
   line-height: var(--line-module);
-  text-box: trim-both cap alphabetic;
+  position: relative;
+  top: calc(var(--trim) / -2);
+  /* Text taller than its field grows the row by whole lines, never by a fraction. */
+  margin-block-end: calc(-1 * var(--trim));
 }
 
 /* Size containment: a picture never grows its field rows; the grid decides its size. */
-.grid-20 .field-media { margin: 0; overflow: hidden; contain: size; }
+.grid-20 .field-media { margin: 0; contain: size; }
 .grid-20 .field-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .grid-20 > .field-1x1 { grid-column: span 1; grid-row: span 1; }
@@ -327,6 +364,6 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
   .grid-20 > .span-c3,
   .grid-20 > .span-c4 { grid-column: 1 / -1; }
   .grid-20 { grid-template-rows: none; grid-auto-rows: auto; }
-  .grid-20 > .field-media { aspect-ratio: var(--media-ratio, 3 / 2); }
+  .grid-20 > .field-media { height: calc(round(nearest, 100cqw / var(--media-ratio, 1.5), var(--line-module)) - var(--trim)); }
   .grid-20 > .field-empty, .grid-20.grid-overlay > * { display: none; }
 }

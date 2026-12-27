@@ -16,6 +16,8 @@
   --gap: clamp(0.75rem, 1.8vw, 1.5rem);
   --margin: clamp(1.25rem, 4vw, 4rem);
   --max: 100rem;
+  --pad-l: max(var(--margin), env(safe-area-inset-left, 0px));
+  --pad-r: max(var(--margin), env(safe-area-inset-right, 0px));
   --display: round(down, clamp(3rem, 10.5vw, 10.5rem), var(--line));
   --title: round(down, clamp(3rem, 5.6vw, 6rem), var(--line));
   --lead: 1.25rem;
@@ -38,7 +40,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 ::selection { background: var(--accent); color: #fff; }
 
 /* --- Frame and grid ---------------------------------------------------------------- */
-.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--margin); }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad-l) var(--pad-r); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
 .grid > * { grid-column: 1 / -1; min-width: 0; }
 @media (min-width: 48rem) {
@@ -46,9 +48,13 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   .grid > .c-1-6 { grid-column: 1 / span 6; }
   .grid > .c-4-9 { grid-column: 4 / -1; }
   .grid > .c-7-6 { grid-column: 7 / -1; }
+  .grid > .c-3 { grid-column: span 3; }
+}
+@media (min-width: 36rem) {
   .grid > .c-7 { grid-column: span 7; }
   .grid > .c-5 { grid-column: span 5; }
   .grid > .c-4 { grid-column: span 4; }
+  .cards > .c-1-6 { grid-column: 1 / span 6; }
 }
 
 /* --- Type -------------------------------------------------------------------------- */
@@ -73,9 +79,12 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 /* --- Header ------------------------------------------------------------------------ */
 .masthead { padding-block: var(--line); }
 .masthead .brand { font-weight: var(--weight-bold, 700); text-decoration: none; }
+.masthead nav { display: block; position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0;
+  overflow: visible; background: none; color: inherit; }
+.masthead .menu { display: none; }
 .masthead nav ul { display: flex; flex-wrap: wrap; column-gap: calc(2 * var(--gap)); }
 .masthead nav a { text-decoration: none; display: inline-block; }
-.masthead nav a:hover, .masthead nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.masthead nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
 @media (min-width: 48rem) {
   .masthead .grid > nav { grid-column: 7 / -1; }
   .masthead .grid > .brand { grid-column: 1 / span 6; }
@@ -83,14 +92,16 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 
 /* --- Hero: the title is the picture ------------------------------------------------- */
 .hero { padding-block: calc(3 * var(--line)) calc(4 * var(--line)); }
+.hero.pictured { padding-block-end: 0; }
+.hero.pictured > .section { margin-block-start: calc(4 * var(--line)); }
 .hero .display { margin-block-end: calc(3 * var(--line)); }
 .hero .meta { align-content: start; }
 .hero .meta div + div { margin-block-start: var(--line); }
-@media (max-width: 47.99rem) { .hero .meta { margin-block-start: calc(2 * var(--line)); order: 2; } }
 .hero .intro > .more { display: inline-block; margin-block-start: var(--line); font-weight: var(--weight-bold, 700); }
 
 /* --- Pictures: whole lines high, cropped, never stretched --------------------------- */
 .media { container-type: inline-size; }
+.media picture { display: contents; }
 .media img { width: 100%; height: round(nearest, calc(100cqw / var(--ratio, 1.5)), var(--line)); object-fit: cover; }
 .media figcaption { padding-block-start: var(--line); }
 
@@ -101,20 +112,20 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .cards { row-gap: calc(3 * var(--line)); padding-block-start: calc(2 * var(--line)); }
 .grid > .cards-wrap { display: contents; }
 .card { position: relative; }
-.card .h3 { margin-block-start: var(--line); }
+/* Shifted by margins, not position, so the link's overlay covers the whole card or row. */
+.card .h3, .index .h3 { position: static; margin-block: var(--shift) calc(-1 * var(--shift)); }
+.card .h3 { margin-block-start: calc(var(--line) + var(--shift)); }
 .card a { text-decoration: none; }
 .card a::after { content: ""; position: absolute; inset: 0; }
-.card:hover .h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
 .card img { transition: filter 0.2s; }
-.card:hover img { filter: contrast(1.08) saturate(1.15); }
 
 /* Index list: number, title, note and year on fixed columns, rows set apart by space. */
-.index > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: var(--gap);
+.index > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-content: start; column-gap: var(--gap);
   padding-block-end: var(--line); position: relative; }
-.index > li > .note { grid-column: 2 / -1; color: var(--muted); }
+.index > li > .note { grid-column: 2 / -1; grid-row: 2; color: var(--muted); }
+.index > li > .year { grid-column: 3; grid-row: 1; }
 .index a { text-decoration: none; }
 .index a::after { content: ""; position: absolute; inset: 0; }
-.index li:hover { color: var(--accent); }
 @media (min-width: 64rem) {
   .index > li { grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 4fr) 4rem; }
   .index > li > .note { grid-column: 3; grid-row: 1; }
@@ -132,7 +143,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .button, button, input, select, textarea { font: inherit; min-height: calc(2 * var(--line)); border: 0; border-radius: 0; }
 .button, button { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem;
   padding-inline: 1rem; background: var(--ink); color: var(--paper); font-weight: var(--weight-bold, 700); cursor: pointer; text-decoration: none; }
-.button:hover, button:hover { background: var(--accent); color: #fff; }
 input, select, textarea { width: 100%; padding-inline: 0.75rem; background: var(--tint); color: inherit; }
 label { display: block; }
 
@@ -140,13 +150,122 @@ label { display: block; }
 .colophon .grid { row-gap: calc(2 * var(--line)); }
 .colophon .small { color: #aaa79f; }
 
-.skip { position: absolute; left: var(--margin); top: -10rem; background: var(--ink); color: var(--paper); padding: var(--line); z-index: 9; }
+.skip { position: absolute; left: var(--pad-l); top: -10rem; background: var(--ink); color: var(--paper); padding: var(--line); z-index: 9; }
 .skip:focus { top: 0; }
 
 /* Press G: 12 columns and the line. */
 .show-grid body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
   inset-inline: max(var(--margin), calc((100% - var(--max)) / 2 + var(--margin)));
   background: repeating-linear-gradient(90deg, rgb(255 0 60 / 0.09) 0 calc((100% - 11 * var(--gap)) / 12), transparent 0 calc((100% - 11 * var(--gap)) / 12 + var(--gap))); }
+
+/* --- Pointer and touch -------------------------------------------------------------- */
+/* Hover only decorates. On touch an arrow marks what can be opened and a press changes colour. */
+@media (hover: hover) {
+  .masthead nav a:hover, .card:hover .h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
+  .card:hover img { filter: contrast(1.08) saturate(1.15); }
+  .index li:hover { color: var(--accent); }
+  .button:hover, button:hover { background: var(--accent); color: #fff; }
+}
+@media (hover: none), (max-width: 47.99rem) {
+  :is(.card, .index) .h3:has(> a)::after { content: "\00a0→"; content: "\00a0→" / ""; }
+  .card:active .h3, .index li:has(a):active { color: var(--accent); }
+}
+@media (pointer: coarse), (max-width: 47.99rem) {
+  .masthead .brand, .masthead nav a, .colophon a { display: inline-block; padding: 0.75rem 0.5rem; margin: -0.75rem -0.5rem; }
+  .masthead nav ul { row-gap: var(--line); }
+  .colophon a { position: relative; }
+  .colophon p:has(a) + p:has(a) { margin-block-start: var(--line); }
+  .masthead .brand { justify-self: start; }
+  .hero .intro > .more, .statement .more { padding-block: 0.75rem; margin-block-end: -0.75rem; }
+  .hero .intro > .more { margin-block-start: 0.75rem; }
+  .statement .more { margin-block-start: calc(2 * var(--line) - 0.75rem); }
+}
+
+/* --- Phone (below 48rem) ------------------------------------------------------------ */
+/* A layout of its own, not the wide page in one column: title across the column, picture to the
+ * edges right under it, cards in changing sizes, solid blocks to press. */
+@media (max-width: 47.99rem) {
+  html { scroll-padding-block-start: calc(4 * var(--line) + env(safe-area-inset-top, 0px)); }
+
+  :root { --column: calc(100vw - var(--pad-l) - var(--pad-r)); }
+  .title { --size: min(var(--title), var(--column) / var(--fit, 1)); }
+
+  /* The longest word fills the column (--fit, in em, from the generator); the leading is whole lines. */
+  .display {
+    --fill: clamp(2.25rem, var(--column) / var(--fit, 6), var(--fill-max, 6rem));
+    --lh: max(2 * var(--line), round(down, var(--fill) + 0.6rem, var(--line)));
+    --size: min(var(--fill), 1.04 * var(--lh));
+  }
+
+  .masthead { position: sticky; top: -0.75rem; z-index: 5; background: var(--paper);
+    padding-block: calc(var(--line) + env(safe-area-inset-top, 0px)) var(--line); }
+  .masthead .grid { display: flex; justify-content: space-between; }
+  .masthead .menu { display: block; min-height: 0; padding: 0.75rem 0.5rem; margin: -0.75rem -0.5rem;
+    background: none; color: inherit; line-height: var(--line); }
+  @supports selector(:popover-open) {
+    .masthead nav:not(:popover-open) { display: none; }
+    .masthead nav:popover-open { display: flex; flex-direction: column; position: fixed; inset: 0; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain;
+      background: var(--ink); color: var(--paper);
+      padding: calc(var(--line) + env(safe-area-inset-top, 0px)) var(--pad-r) calc(2 * var(--line) + env(safe-area-inset-bottom, 0px)) var(--pad-l); }
+    .masthead nav .menu { align-self: end; flex: none; margin-block-end: 0; }
+    .masthead nav ul { display: block; flex: none; margin-block-start: auto; padding-block-start: calc(2 * var(--line)); } /* within reach of the thumb */
+    .masthead nav a { display: block; width: fit-content; padding: 0.75rem 0.5rem; margin: 0 -0.5rem;
+      font: var(--weight-display, 700) min(var(--title), var(--column) / var(--fit, 1)) / var(--title) var(--font-display, var(--font-body)); letter-spacing: -0.035em; }
+    .masthead nav a[aria-current="page"] { background: var(--paper); color: var(--ink); text-decoration: none; }
+    .masthead nav :focus-visible { outline-color: currentcolor; }
+  }
+  @supports not selector(:popover-open) { .masthead .menu { display: none; } }
+
+  .hero { display: flex; flex-direction: column; padding-block: calc(2 * var(--line)) calc(5 * var(--line)); }
+  .hero.pictured { padding-block-end: calc(5 * var(--line)); }
+  .hero > .wrap { display: contents; }
+  .hero .display { margin: 0 var(--pad-r) calc(2 * var(--line)) calc(var(--pad-l) - 0.05em); }
+  .hero > .wrap > .grid { order: 2; margin-inline: var(--pad-l) var(--pad-r); row-gap: calc(2 * var(--line)); }
+  .hero.pictured > .section { order: 1; margin: 0; padding-block-end: calc(2 * var(--line)); }
+  .hero .intro { order: -1; }
+  .hero .meta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--line) var(--gap); }
+  .hero .meta div + div { margin: 0; }
+
+  figure.section > .wrap { padding-inline: 0; }
+  figure.section figcaption { text-wrap: balance; padding-inline: var(--pad-l) var(--pad-r); }
+  .section { padding-block-end: calc(5 * var(--line)); }
+
+  /* Solid blocks to press, two lines high, their text still on the line grid. */
+  .hero .intro > .more, .statement .more { display: inline-flex; justify-content: space-between; gap: 2rem;
+    padding: 0.75rem 1rem; margin-block: 2.25rem 0.75rem; background: var(--ink); color: var(--paper); text-decoration: none; }
+  .hero .intro > .more:active { background: var(--accent); color: #fff; }
+
+  .statement { margin-block-end: calc(5 * var(--line)); }
+  .statement > .wrap { display: flex; flex-direction: column; justify-content: space-between; align-items: start; }
+
+  .index > li { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+
+  .colophon { padding-block-end: calc(3 * var(--line) + env(safe-area-inset-bottom, 0px)); }
+  .colophon .grid > * { grid-column: span 6; }
+  .colophon .grid > .contact { grid-column: 1 / -1; order: -1; }
+  .colophon .contact a { overflow-wrap: anywhere; font-size: var(--h3); font-weight: var(--weight-bold, 700); text-decoration: none; }
+}
+@media (max-width: 47.99rem) and (max-height: 30rem) {
+  .display { --fill-max: 4.5rem; }
+  .hero { padding-block-start: var(--line); }
+}
+
+/* Upright phone: crops and card slots of its own. */
+@media (max-width: 35.99rem) {
+  .media img { height: round(nearest, calc(100cqw / var(--ratio-s, var(--ratio, 1))), var(--line)); object-position: var(--focus, 50% 50%); }
+  .hero .intro > .more, .statement .more { display: flex; align-self: stretch; }
+
+  .statement > .wrap:has(.more) { min-height: round(down, 60svh, var(--line)); }
+
+  .cards > .p-full > .media { margin-inline: calc(-1 * var(--pad-l)) calc(-1 * var(--pad-r)); }
+  .cards > .p-half { grid-column: span 6; }
+  .cards > .p-half .h3 { --size: var(--body); letter-spacing: 0; }
+  .cards > .p-right { grid-column: 4 / -1; }
+  .cards > .p-right > .media { margin-inline-end: calc(-1 * var(--pad-r)); }
+  .cards > .p-left { grid-column: 1 / span 9; }
+  .cards > .p-left > .media { margin-inline-start: calc(-1 * var(--pad-l)); }
+}
+
 @media (max-width: 47.99rem) { .show-grid body::after { display: none; } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
